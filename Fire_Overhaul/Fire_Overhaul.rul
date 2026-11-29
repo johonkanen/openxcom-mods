@@ -56,6 +56,22 @@ units:
     fireReaction: flee
   - type: STR_SNAKEMAN_COMMANDER
     fireReaction: flee
+  - type: STR_FLOATER_SOLDIER
+    fireReaction: flee
+  - type: STR_FLOATER_ENGINEER
+    fireReaction: flee
+  - type: STR_FLOATER_NAVIGATOR
+    fireReaction: flee
+  - type: STR_FLOATER_MEDIC
+    fireReaction: flee
+  - type: STR_FLOATER_LEADER
+    fireReaction: flee
+  - type: STR_FLOATER_COMMANDER
+    fireReaction: flee
+  - type: STR_CHRYSSALID_TERRORIST
+    fireReaction: charge
+  - type: STR_REAPER_TERRORIST
+    fireReaction: charge
   - type: STR_MUTON_SOLDIER
     fireReaction: charge
   - type: STR_MUTON_NAVIGATOR
