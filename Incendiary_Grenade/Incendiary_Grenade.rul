@@ -1,0 +1,51 @@
+items:
+  - type: STR_INCENDIARY_GRENADE
+    size: 0.1
+    costBuy: 500          # no "requires:" = buyable from day one
+    costSell: 400
+    weight: 3
+    bigSprite: 19         # reuses the HE grenade's sprites
+    floorSprite: 19
+    power: 60             # halved for fire, -10 per tile -> flames reach ~3 tiles
+    damageType: 2         # DT_IN (incendiary)
+    battleType: 4         # grenade: prime + throw
+    blastRadius: 3
+
+ufopaedia:
+  - id: STR_INCENDIARY_GRENADE
+    type_id: 4
+    section: STR_WEAPONS_AND_EQUIPMENT
+    text: STR_INCENDIARY_GRENADE_UFOPEDIA
+
+# startingBase sections replace the whole list, so all original items are repeated here.
+startingBase:
+  items:
+    STR_AC_AP_AMMO: 6
+    STR_AUTO_CANNON: 1
+    STR_AVALANCHE_LAUNCHER: 1
+    STR_AVALANCHE_MISSILES: 10
+    STR_CANNON: 2
+    STR_CANNON_ROUNDS_X50: 1
+    STR_GRENADE: 5
+    STR_HC_AP_AMMO: 6
+    STR_HEAVY_CANNON: 1
+    STR_PISTOL: 2
+    STR_PISTOL_CLIP: 8
+    STR_RIFLE: 2
+    STR_RIFLE_CLIP: 8
+    STR_ROCKET_LAUNCHER: 1
+    STR_SMALL_ROCKET: 4
+    STR_SMOKE_GRENADE: 5
+    STR_STINGRAY_LAUNCHER: 1
+    STR_STINGRAY_MISSILES: 25
+    STR_INCENDIARY_GRENADE: 5
+
+extraStrings:
+  - type: en-US
+    strings:
+      STR_INCENDIARY_GRENADE: "Incendiary Grenade"
+      STR_INCENDIARY_GRENADE_UFOPEDIA: "A phosphorus grenade that sets the area alight. Fire ignores armor and keeps burning targets for several turns. Especially effective against Reapers. Silacoids are immune."
+  - type: en-GB
+    strings:
+      STR_INCENDIARY_GRENADE: "Incendiary Grenade"
+      STR_INCENDIARY_GRENADE_UFOPEDIA: "A phosphorus grenade that sets the area alight. Fire ignores armour and keeps burning targets for several turns. Especially effective against Reapers. Silacoids are immune."
