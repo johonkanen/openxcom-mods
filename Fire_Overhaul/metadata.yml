@@ -1,0 +1,10 @@
+#
+# metadata.yml for Fire Overhaul
+
+name: "Fire Overhaul"
+version: 0.1
+description: "Stronger fire: power-scaled incendiary damage, harder burn ticks, and anyone hurt by fire always catches fire. Requires OpenXcom Extended."
+author: jari
+requiredExtendedVersion: "8.7"
+
+master: xcom1

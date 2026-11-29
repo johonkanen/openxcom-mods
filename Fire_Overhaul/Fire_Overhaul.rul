@@ -1,0 +1,38 @@
+# Fire Overhaul, ruleset part (step 1 of the Fire Improvement Plan).
+# Engine-side changes (ignite on entering fire, AI fire avoidance, upward spread)
+# come later from the fire-improvements branch of the OXCE fork.
+
+# Burn ticks and standing-in-fire damage roll: stock is [5, 10].
+constants:
+  - fireDamageRange: [8, 15]
+
+# Make incendiary blasts scale with weapon power instead of a flat 5-10.
+# RandomType 2 = 50-150% of the remaining blast power at each tile.
+# Fire blast power is halved and drops 10 per tile, so for power 60:
+# centre tile 15-45, next tile 10-30, edge 5-15. Armor is still ignored.
+items:
+  - type: STR_HC_I_AMMO
+    damageAlter:
+      RandomType: 2
+  - type: STR_INCENDIARY_ROCKET
+    damageAlter:
+      RandomType: 2
+  - type: STR_INCENDIARY_GRENADE    # from the Incendiary_Grenade mod; ignored if it is not loaded
+    damageAlter:
+      RandomType: 2
+
+# Anyone actually hurt by fire (blast hit, or standing in fire at the start of a round)
+# burns for at least 2 turns. Fire-immune units take 0 damage, so they never ignite.
+# The engine's own roll (0 to 5 x armor fire modifier) still applies when it is higher.
+extended:
+  scripts:
+    damageSpecialUnit:
+      - new: FIRE_OVERHAUL_ALWAYS_IGNITE
+        offset: 10
+        code: |
+          if eq damaging_type 2;
+            if gt health_damage 0;
+              limit_lower fire 2;
+            end;
+          end;
+          return;
