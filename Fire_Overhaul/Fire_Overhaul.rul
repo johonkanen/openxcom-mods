@@ -12,7 +12,8 @@ constants:
   - fireAiPathCostScaled: true    # ...times the unit's armor fire modifier: Reaper 68, Snakeman 28, Silacoid 0
   - fireAiEscapePenalty: 200      # AI escape-tile penalty for fire (stock 40)
   - fireAiAvoidStanding: true     # AI walks out of fire first and never shoots or ambushes from it
-  - fireSpreadUpDivisor: 2        # fire climbs to the tile above at half strength (stock 0 = off)
+  - fireSpreadUpDivisor: 2        # fire climbs to the tile above (stock 0 = off)...
+  - fireSpreadUpBonus: 30         # ...+30% so a wooden upper floor catches ~41% per round instead of ~11%
 
 # Make incendiary blasts scale with weapon power instead of a flat 5-10.
 # RandomType 2 = 50-150% of the remaining blast power at each tile.
