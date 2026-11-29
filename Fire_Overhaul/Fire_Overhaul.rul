@@ -12,6 +12,7 @@ constants:
   - fireAiPathCostScaled: true    # ...times the unit's armor fire modifier: Reaper 68, Snakeman 28, Silacoid 0
   - fireAiEscapePenalty: 200      # AI escape-tile penalty for fire (stock 40)
   - fireAiAvoidStanding: true     # AI walks out of fire first and never shoots or ambushes from it
+  - fireTriggersSelfDestruct: true # Cyberdiscs killed by fire still explode (stock: they die quietly)
   - fireSpreadUpDivisor: 2        # fire climbs to the tile above (stock 0 = off)...
   - fireSpreadUpBonus: 30         # ...+30% so a wooden upper floor catches ~41% per round instead of ~11%
 
