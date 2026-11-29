@@ -30,3 +30,35 @@ items:
   - type: STR_INCENDIARY_GRENADE    # from the Incendiary_Grenade mod; load that mod first
     damageAlter:
       RandomType: 2
+
+# How aliens behave while burning or standing in fire (fire-improvements build).
+# flee: usually retreats. charge: never retreats, keeps attacking. Others: normal.
+units:
+  - type: STR_SECTOID_SOLDIER
+    fireReaction: flee
+  - type: STR_SECTOID_ENGINEER
+    fireReaction: flee
+  - type: STR_SECTOID_MEDIC
+    fireReaction: flee
+  - type: STR_SECTOID_NAVIGATOR
+    fireReaction: flee
+  - type: STR_SECTOID_LEADER
+    fireReaction: flee
+  - type: STR_SECTOID_COMMANDER
+    fireReaction: flee
+  - type: STR_SNAKEMAN_SOLDIER
+    fireReaction: flee
+  - type: STR_SNAKEMAN_NAVIGATOR
+    fireReaction: flee
+  - type: STR_SNAKEMAN_ENGINEER
+    fireReaction: flee
+  - type: STR_SNAKEMAN_LEADER
+    fireReaction: flee
+  - type: STR_SNAKEMAN_COMMANDER
+    fireReaction: flee
+  - type: STR_MUTON_SOLDIER
+    fireReaction: charge
+  - type: STR_MUTON_NAVIGATOR
+    fireReaction: charge
+  - type: STR_MUTON_ENGINEER
+    fireReaction: charge
