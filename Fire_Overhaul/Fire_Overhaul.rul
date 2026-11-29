@@ -1,10 +1,18 @@
-# Fire Overhaul, ruleset part (step 1 of the Fire Improvement Plan).
-# Engine-side changes (ignite on entering fire, AI fire avoidance, upward spread)
-# come later from the fire-improvements branch of the OXCE fork.
+# Fire Overhaul. Needs the fire-improvements build of OXCE
+# (https://github.com/johonkanen/OpenXcom/tree/fire-improvements) for the engine settings below;
+# stock OXCE ignores them and only gets the damage changes.
 
-# Burn ticks and standing-in-fire damage roll: stock is [5, 10].
 constants:
-  - fireDamageRange: [8, 15]
+  - fireDamageRange: [8, 15]      # burn ticks and standing-in-fire roll (stock [5, 10])
+  - fireIgniteChance: 100         # % x armor fire modifier to ignite when standing in fire at round start (stock 40)
+  - fireIgniteOnEnter: 100        # % to ignite when stepping into a burning tile (stock 0 = off)
+  - fireStopOnIgnite: true        # catching fire stops the move (panicking units keep running)
+  - fireMinBurnTurns: 2           # anyone who catches fire burns at least this long (stock 0)
+  - fireAiPathCost: 40            # AI path penalty for a burning tile (stock 32)...
+  - fireAiPathCostScaled: true    # ...times the unit's armor fire modifier: Reaper 68, Snakeman 28, Silacoid 0
+  - fireAiEscapePenalty: 200      # AI escape-tile penalty for fire (stock 40)
+  - fireAiAvoidStanding: true     # AI walks out of fire first and never shoots or ambushes from it
+  - fireSpreadUpDivisor: 2        # fire climbs to the tile above at half strength (stock 0 = off)
 
 # Make incendiary blasts scale with weapon power instead of a flat 5-10.
 # RandomType 2 = 50-150% of the remaining blast power at each tile.
@@ -17,22 +25,6 @@ items:
   - type: STR_INCENDIARY_ROCKET
     damageAlter:
       RandomType: 2
-  - type: STR_INCENDIARY_GRENADE    # from the Incendiary_Grenade mod; ignored if it is not loaded
+  - type: STR_INCENDIARY_GRENADE    # from the Incendiary_Grenade mod; load that mod first
     damageAlter:
       RandomType: 2
-
-# Anyone actually hurt by fire (blast hit, or standing in fire at the start of a round)
-# burns for at least 2 turns. Fire-immune units take 0 damage, so they never ignite.
-# The engine's own roll (0 to 5 x armor fire modifier) still applies when it is higher.
-extended:
-  scripts:
-    damageSpecialUnit:
-      - new: FIRE_OVERHAUL_ALWAYS_IGNITE
-        offset: 10
-        code: |
-          if eq damaging_type 2;
-            if gt health_damage 0;
-              limit_lower fire 2;
-            end;
-          end;
-          return;
