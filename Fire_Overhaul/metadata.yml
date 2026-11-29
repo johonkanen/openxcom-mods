@@ -2,7 +2,7 @@
 # metadata.yml for Fire Overhaul
 
 name: "Fire Overhaul"
-version: 0.5
+version: "0.6"
 description: "Stronger, smarter fire: power-scaled incendiary damage, certain ignition, firewalls the AI respects, fire that climbs. Needs the fire-improvements OXCE build."
 author: jari
 requiredExtendedVersion: "8.7"
