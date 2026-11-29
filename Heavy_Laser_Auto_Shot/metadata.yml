@@ -1,0 +1,9 @@
+#
+# metadata.yml for Heavy Laser Auto Shot
+
+name: "Heavy Laser Auto Shot"
+version: 1.0
+description: "Gives the Heavy Laser an auto shot (3 rounds)."
+author: jari
+
+master: xcom1

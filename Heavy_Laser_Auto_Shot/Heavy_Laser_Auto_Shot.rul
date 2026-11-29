@@ -1,0 +1,5 @@
+items:
+  - type: STR_HEAVY_LASER
+    accuracyAuto: 35   # % accuracy per auto-shot round (snap is 50, aimed 84)
+    tuAuto: 45         # % of soldier's TUs for the burst (snap is 33, aimed 75)
+#   autoShots: 3       # rounds per burst; 3 is the default
