@@ -17,7 +17,8 @@ constants:
   - fireSpreadUpBonus: 30         # ...+30% so a wooden upper floor catches ~41% per round instead of ~11%
   - fireBurnTimePercent: 150      # tiles burn fuel * 1.5 + 1 rounds instead of fuel + 1
   - fireIncendiaryMinTurns: 5     # incendiary blasts burn 5 rounds even on bare ground: a flare that lights 9 tiles around
-  - fireSpreadBonus: 10           # +10% sideways spread chance (grass to grass ~24% -> ~34% per side per round)
+  - fireSpreadBonus: 5            # +5% sideways spread chance (grass to grass ~24% -> ~29% per side per round)
+  - fireBurnsWalls: true         # burnt-out fires destroy crop rows, hedges and wooden fences (stock relights them forever)
 
 # Make incendiary blasts scale with weapon power instead of a flat 5-10.
 # RandomType 2 = 50-150% of the remaining blast power at each tile.
