@@ -85,7 +85,8 @@ units:
 
 # Gas pumps (URBAN.MCD object 81, the gas station block URBAN09) burst into fire and smoke instead of an HE blast
 # (stock OXCE: explosive 46 type 0, hurts everyone within ~4 tiles and wrecks terrain, no fire).
-# Needs the fire-improvements build (MCDPatches explosiveType / explosiveSmoke); stock OXCE ignores the two fields.
+# Needs the fire-improvements build (MCDPatches explosiveType / explosiveSmoke). Stock OXCE ignores those two fields
+# but still applies explosive: 100, which there means a much bigger HE blast: do not use this mod on stock OXCE.
 # The burst itself is weak: fire and smoke do no terrain damage and units only take the normal fire roll.
 # The fire is the point: neighbouring pumps catch fire, burn out a few rounds later and go off in turn.
 MCDPatches:
