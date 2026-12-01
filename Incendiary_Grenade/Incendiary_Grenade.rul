@@ -6,10 +6,12 @@ items:
     weight: 3
     bigSprite: 19         # reuses the HE grenade's sprites
     floorSprite: 19
-    power: 60             # halved for fire, -10 per tile -> flames reach ~3 tiles
+    power: 60             # halved for fire (30 at the centre)...
     damageType: 2         # DT_IN (incendiary)
+    damageAlter:
+      RadiusReduction: 7.5  # ...and -7.5 per tile instead of -10: flames reach 3 tiles instead of 2
     battleType: 4         # grenade: prime + throw
-    blastRadius: 3
+    blastRadius: 4        # cap only; the power drop-off above decides the real reach
 
 ufopaedia:
   - id: STR_INCENDIARY_GRENADE
