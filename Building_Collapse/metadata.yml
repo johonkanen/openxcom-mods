@@ -1,0 +1,10 @@
+#
+# metadata.yml for Building Collapse
+
+name: "Building Collapse"
+version: "0.1"
+description: "Buildings come down when their ground floor is destroyed, instead of upper floors hovering in the air. Needs the fire-improvements OXCE build."
+author: jari
+requiredExtendedVersion: "8.7"
+
+master: xcom1

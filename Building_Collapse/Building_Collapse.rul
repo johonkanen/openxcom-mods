@@ -1,0 +1,14 @@
+# Building Collapse. Needs the fire-improvements build of OXCE
+# (https://github.com/johonkanen/OpenXcom/tree/fire-improvements); stock OXCE ignores these settings.
+#
+# After an explosion, a shot that destroys terrain or a fire burning out, anything above ground that
+# nothing holds up anymore falls: units on it drop to the level below, units on it and under it are hit,
+# and dust rises where it lands. A floor is held by walls or objects under it, and carries sideways up to
+# buildingCollapseSpan tiles from them. UFOs, the Skyranger and whatever already hangs when the battle
+# starts (e.g. a big flat roof wider than the span) stay up until they are hit themselves.
+
+constants:
+  - buildingCollapse: true
+  - buildingCollapseSpan: 8     # tiles a floor reaches from its nearest support (8: no stock map hangs at start)
+  - buildingCollapseDamage: 20  # HE damage (randomised as HE) to units on a falling tile or under it
+  - buildingCollapseSmoke: 6    # dust cloud where the rubble lands
