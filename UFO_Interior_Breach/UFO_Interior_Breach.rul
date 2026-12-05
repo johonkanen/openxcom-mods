@@ -8,7 +8,9 @@
 #    U_WALL02 is also used by the Mars and Cydonia base maps, so their interior walls get the same.
 #  - High explosive pack: ToTile 0.8 -> 88 on its own tile, 80 one tile out: interior walls and doors there go,
 #    the hull (100) does not.
-#  - Heavy laser: ToTile 0.68 -> a shot does 0-115 to terrain, the same as heavy plasma.
+#  - Heavy laser: ToTile 0.68 -> a shot does 29-86 to terrain, what stock heavy plasma does (~12% to break armour 80).
+#  - Heavy plasma: ToTile 0.57 -> 32-98: ~28% a shot to break an interior wall, still never the hull (100).
+#  (A shot's damage is 50-150% of its power.)
 
 MCDPatches:
   - type: U_WALL02
@@ -51,3 +53,6 @@ items:
   - type: STR_HEAVY_LASER
     damageAlter:
       ToTile: 0.68
+  - type: STR_HEAVY_PLASMA_CLIP
+    damageAlter:
+      ToTile: 0.57
