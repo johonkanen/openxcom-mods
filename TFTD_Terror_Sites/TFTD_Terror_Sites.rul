@@ -1,0 +1,494 @@
+# TFTD Terror Sites: the port and island terror maps of Terror from the Deep as UFO terror sites, with
+# UFO aliens, weapons and civilians. The TFTD map files are NOT in this repository: run
+#   python3 tools/tftd_import.py --tftd <your TFTD folder> --ufo <your UFO folder>
+# to copy them in from your own copy of Terror from the Deep (and recolour the graphics to the UFO palette).
+#
+# Built from OXCE's xcom1 terror deployment and its xcom2 (TFTD) terrains and map scripts; the
+# terrains drop the TFTD music and ambience (not in UFO) and use UFO civilians.
+
+terrains:
+  - name: PORT
+    mapDataSets:
+      - BLANKS
+      - SEA
+      - PORT01
+      - PORT02
+    civilianTypes:
+      - MALE_CIVILIAN
+      - FEMALE_CIVILIAN
+    mapBlocks:
+      - name: PORT00
+        width: 10
+        length: 10
+        groups: 1
+      - name: PORT01
+        width: 10
+        length: 10
+        groups: 1
+      - name: PORT02
+        width: 10
+        length: 10
+        groups: 3
+      - name: PORT03
+        width: 10
+        length: 10
+        groups: 3
+      - name: PORT04
+        width: 10
+        length: 10
+        groups: 3
+      - name: PORT05
+        width: 10
+        length: 10
+        groups: 3
+      - name: PORT06
+        width: 10
+        length: 10
+        groups: 3
+      - name: PORT07
+        width: 10
+        length: 10
+        groups: 3
+      - name: PORT08
+        width: 10
+        length: 10
+        groups: 3
+      - name: PORT09
+        width: 10
+        length: 10
+        groups: 3
+      - name: PORT10
+        width: 10
+        length: 10
+      - name: PORT11
+        width: 10
+        length: 10
+      - name: PORT12
+        width: 10
+        length: 10
+      - name: PORT13
+        width: 10
+        length: 10
+      - name: PORT14
+        width: 10
+        length: 10
+      - name: PORT15
+        width: 10
+        length: 10
+      - name: PORT16
+        width: 10
+        length: 10
+      - name: PORT17
+        width: 20
+        length: 20
+      - name: PORT18
+        width: 20
+        length: 20
+      - name: PORT19
+        width: 20
+        length: 20
+      - name: PORT20
+        width: 20
+        length: 20
+        groups: 5
+  - name: ISLAND
+    mapDataSets:
+      - BLANKS
+      - SEA
+      - ISLAND1
+      - ISLAND2
+      - ISLAND3
+    civilianTypes:
+      - MALE_CIVILIAN
+      - FEMALE_CIVILIAN
+    mapBlocks:
+      - name: ISLAND00
+        width: 10
+        length: 10
+        groups: 1
+      - name: ISLAND01
+        width: 10
+        length: 10
+        groups: 1
+      - name: ISLAND02
+        width: 20
+        length: 20
+      - name: ISLAND03
+        width: 20
+        length: 20
+      - name: ISLAND04
+        width: 20
+        length: 20
+        groups: 2
+      - name: ISLAND05
+        width: 20
+        length: 20
+        groups: 3
+      - name: ISLAND06
+        width: 20
+        length: 20
+      - name: ISLAND07
+        width: 10
+        length: 10
+        groups: 4
+      - name: ISLAND08
+        width: 10
+        length: 10
+      - name: ISLAND09
+        width: 10
+        length: 10
+      - name: ISLAND10
+        width: 10
+        length: 10
+      - name: ISLAND11
+        width: 10
+        length: 10
+      - name: ISLAND12
+        width: 10
+        length: 10
+      - name: ISLAND13
+        width: 10
+        length: 10
+      - name: ISLAND14
+        width: 10
+        length: 10
+
+mapScripts:
+  - type: PORT_TERROR
+    commands:
+    - type: addBlock
+      rects:
+        - [0,0,4,2]
+      blocks: 20
+    - type: addBlock
+      rects:
+        - [4,0,1,5]
+      executions: 5
+      blocks: [2, 3, 4, 5, 6, 7, 8, 9]
+      maxUses: [1, 1, 1, 1, 1, 1, 1, 1]
+    - type: addCraft
+    - type: addBlock
+      size: 2
+      executions: 2
+    - type: fillArea
+  - type: ISLAND_TERROR
+    commands:
+    - type: addBlock
+      size: 2
+      groups: 2
+      rects:
+        - [0,3,5,2]
+    - type: addBlock
+      size: 2
+      groups: 3
+      rects:
+        - [0,3,5,2]
+    - type: addBlock
+      groups: 4
+      rects:
+        - [0,4,5,1]
+    - type: addCraft
+    - type: addBlock
+      size: 2
+      executions: 4
+    - type: fillArea
+
+alienDeployments:
+  - type: STR_PORT_TERROR
+    data:
+      - alienRank: 5
+        lowQty: 4
+        highQty: 6
+        dQty: 1
+        percentageOutsideUfo: 70
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 4
+        lowQty: 1
+        highQty: 2
+        dQty: 0
+        percentageOutsideUfo: 20
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 3
+        lowQty: 1
+        highQty: 1
+        dQty: 1
+        percentageOutsideUfo: 20
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_SMALL_LAUNCHER
+            - STR_STUN_BOMB
+            - STR_STUN_BOMB
+            - STR_STUN_BOMB
+      - alienRank: 2
+        lowQty: 1
+        highQty: 2
+        dQty: 0
+        percentageOutsideUfo: 20
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 1
+        lowQty: 1
+        highQty: 1
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 6
+        lowQty: 1
+        highQty: 3
+        dQty: 2
+        percentageOutsideUfo: 50
+        itemSets:
+          -
+            []
+          -
+            []
+          -
+            []
+      - alienRank: 7
+        lowQty: 1
+        highQty: 3
+        dQty: 2
+        percentageOutsideUfo: 50
+        itemSets:
+          -
+            []
+          -
+            []
+          -
+            []
+    width: 50
+    length: 50
+    height: 4
+    civilians: 16
+    terrains:
+      - PORT
+    script: PORT_TERROR
+    alert: STR_ALIENS_TERRORISE
+    alertBackground: BACK03.SCR
+    briefing:
+      title: STR_TERROR_MISSION
+      desc: STR_TERROR_MISSION_BRIEFING
+      palette: 2
+      music: GMENBASE
+    markerName: STR_TERROR_SITE
+    duration: [4, 10]
+    despawnPenalty: 1000
+  - type: STR_ISLAND_TERROR
+    data:
+      - alienRank: 5
+        lowQty: 4
+        highQty: 6
+        dQty: 1
+        percentageOutsideUfo: 70
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 4
+        lowQty: 1
+        highQty: 2
+        dQty: 0
+        percentageOutsideUfo: 20
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 3
+        lowQty: 1
+        highQty: 1
+        dQty: 1
+        percentageOutsideUfo: 20
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_SMALL_LAUNCHER
+            - STR_STUN_BOMB
+            - STR_STUN_BOMB
+            - STR_STUN_BOMB
+      - alienRank: 2
+        lowQty: 1
+        highQty: 2
+        dQty: 0
+        percentageOutsideUfo: 20
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 1
+        lowQty: 1
+        highQty: 1
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 6
+        lowQty: 1
+        highQty: 3
+        dQty: 2
+        percentageOutsideUfo: 50
+        itemSets:
+          -
+            []
+          -
+            []
+          -
+            []
+      - alienRank: 7
+        lowQty: 1
+        highQty: 3
+        dQty: 2
+        percentageOutsideUfo: 50
+        itemSets:
+          -
+            []
+          -
+            []
+          -
+            []
+    width: 50
+    length: 50
+    height: 4
+    civilians: 16
+    terrains:
+      - ISLAND
+    script: ISLAND_TERROR
+    alert: STR_ALIENS_TERRORISE
+    alertBackground: BACK03.SCR
+    briefing:
+      title: STR_TERROR_MISSION
+      desc: STR_TERROR_MISSION_BRIEFING
+      palette: 2
+      music: GMENBASE
+    markerName: STR_TERROR_SITE
+    duration: [4, 10]
+    despawnPenalty: 1000
+
+globe:
+  textures:
+    - id: -1                 # terror sites in cities: 3 in 5 urban, 1 in 5 port, 1 in 5 island
+      deployments:
+        STR_TERROR_MISSION: 60
+        STR_PORT_TERROR: 20
+        STR_ISLAND_TERROR: 20
+
+extraStrings:
+  - type: en-US
+    strings:
+      STR_PORT_TERROR: "PORT TERROR MISSION"
+      STR_ISLAND_TERROR: "ISLAND TERROR MISSION"
+  - type: en-GB
+    strings:
+      STR_PORT_TERROR: "PORT TERROR MISSION"
+      STR_ISLAND_TERROR: "ISLAND TERROR MISSION"

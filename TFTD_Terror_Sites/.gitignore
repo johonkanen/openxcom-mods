@@ -1,0 +1,5 @@
+# copied in from your own Terror from the Deep by tools/tftd_import.py: never commit these
+TERRAIN/
+MAPS/
+ROUTES/
+GEODATA/
