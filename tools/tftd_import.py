@@ -15,6 +15,8 @@ What it does, for every terrain set and map block the mod's rules name:
   - TERRAIN/*.MCD: copied, with the voxel shape (LOFT) and minimap (ScanG) numbers renumbered into merged
     tables: TERRAIN/LOFTEMPS.DAT and GEODATA/SCANG.DAT = UFO's own entries, unchanged, plus the TFTD entries
     these maps use. UFO terrain keeps working as before.
+  - SOUND/TFTD_*.wav: TFTD's footstep and door sounds, from SOUND/SAMPLE.CAT; the terrains play them through the
+    rules' walkOffset, doorSound and slidingDoorSound (UFO terrain keeps UFO's sounds).
   - BLANKS is UFO's own (it must have the same number of entries as TFTD's, or the maps would shift).
 """
 import argparse
@@ -28,6 +30,11 @@ LOFT_OFFSET, SCANG_OFFSET = 8, 20
 SCANG_BASE = 35           # the engine draws minimap frame ScanG + 35
 LOFT_SIZE = 32            # 16 rows of 16 bits
 SCANG_FRAME = 16          # 4x4 pixels
+FOOTSTEP_OFFSET = 52      # MCD footstep type: sounds 2*type and 2*type+1 from the walkOffset sound
+# TFTD's battlescape sounds (BATTLE.CAT in OXCE's xcom2 rules) are SAMPLE.CAT entries 49-96 then 99-117
+TFTD_BATTLE_SAMPLE = 49
+TFTD_DOOR, TFTD_SLIDING_DOOR = 47, 46   # xcom2 doorSound and slidingDoorSound
+FOOTSTEP_TYPES = 7        # the mod's rules reserve sounds for footstep types 0-6, then the two doors
 
 
 def find(root, *parts):
@@ -61,6 +68,32 @@ def write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'wb') as f:
         f.write(data)
+
+
+# ---------------------------------------------------------------- sounds
+
+def cat_entries(data):
+    first = struct.unpack_from('<I', data, 0)[0]
+    return [struct.unpack_from('<II', data, i * 8) for i in range(first // 8)]
+
+
+def tftd_wav(data, entry):
+    """One TFTD SAMPLE.CAT sound as an 11025 Hz 8-bit WAV, the way OXCE reads it (name skipped, 5-byte header,
+    signed samples)."""
+    off, size = entry
+    raw = data[off:off + size]
+    raw = raw[1 + raw[0]:]
+    samples = bytes((b + 128) & 0xFF for b in raw[5:len(raw) - 1])
+    fmt = struct.pack('<4sIHHIIHH', b'fmt ', 16, 1, 1, 11025, 11025, 1, 8)
+    return b'RIFF' + struct.pack('<I', 4 + len(fmt) + 8 + len(samples)) + b'WAVE' + fmt + b'data' + struct.pack('<I', len(samples)) + samples
+
+
+def sound_files():
+    """Mod file name -> TFTD BATTLE.CAT index, in the order the rules number them."""
+    files = []
+    for t in range(FOOTSTEP_TYPES):
+        files += [('SOUND/TFTD_STEP_%d_A.wav' % t, 2 * t), ('SOUND/TFTD_STEP_%d_B.wav' % t, 2 * t + 1)]
+    return files + [('SOUND/TFTD_DOOR.wav', TFTD_DOOR), ('SOUND/TFTD_SLIDING_DOOR.wav', TFTD_SLIDING_DOOR)]
 
 
 # ---------------------------------------------------------------- palettes
@@ -314,6 +347,9 @@ def main():
                 sys.exit('BLANKS: UFO has %d entries, TFTD %d: the maps would shift' % (n_ufo, n_tftd))
             continue
         mcd = remap_mcd(read(need(a.tftd, 'TERRAIN', s + '.MCD')), s, tftd_lofts, lofts, tftd_scang, scang, mapping)
+        steps = max(mcd[i + FOOTSTEP_OFFSET] for i in range(0, len(mcd), MCD_SIZE))
+        if steps >= FOOTSTEP_TYPES:
+            sys.exit('%s uses footstep type %d: raise FOOTSTEP_TYPES here and in gen_tftd_rules.py' % (s, steps))
         write(os.path.join(mod, 'TERRAIN', s + '.MCD'), mcd)
         write(os.path.join(mod, 'TERRAIN', s + '.PCK'), remap_pck(read(need(a.tftd, 'TERRAIN', s + '.PCK')), mapping))
         write(os.path.join(mod, 'TERRAIN', s + '.TAB'), read(need(a.tftd, 'TERRAIN', s + '.TAB')))
@@ -331,6 +367,11 @@ def main():
     elif os.path.exists(loft_path):
         os.remove(loft_path)  # UFO's own shapes cover these maps: leave the game's LOFTEMPS alone
     write(os.path.join(mod, 'GEODATA', 'SCANG.DAT'), scang.data())
+    cat = read(need(a.tftd, 'SOUND', 'SAMPLE.CAT'))
+    entries = cat_entries(cat)
+    for name, index in sound_files():
+        write(os.path.join(mod, *name.split('/')), tftd_wav(cat, entries[TFTD_BATTLE_SAMPLE + index]))
+    print('sounds: %d footsteps, 2 doors' % (2 * FOOTSTEP_TYPES))
     print('map blocks: %d; LOFTEMPS %d UFO + %d TFTD entries; SCANG %d UFO + %d TFTD frames'
           % (len(blocks), lofts.ufo_count, len(lofts.entries) - lofts.ufo_count, scang.ufo_count, len(scang.entries) - scang.ufo_count))
     print('done: ' + mod)
