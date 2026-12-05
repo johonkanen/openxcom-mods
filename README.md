@@ -9,7 +9,7 @@ They also work in vanilla OpenXcom unless noted.
 | `Incendiary_Grenade` | Adds an incendiary grenade, buyable from day one; 8 loaded on the starting Skyranger and 5 in base stores. | Any OpenXcom / OXCE |
 | `Fire_Overhaul` | Power-scaled incendiary damage, certain ignition (also on stepping into fire), AI that leaves and routes around fire, fire that climbs, Cyberdiscs that explode when fire kills them, burning Sectoids and Snakemen that flee and burning Mutons that charge. Load after `Incendiary_Grenade`. | `fire-improvements` OXCE build |
 | `Building_Collapse` | Terrain left without support falls: blow out a building's ground floor (or burn it out) and the floors above come down, hurting whoever is on or under them; tree crowns and lamp heads fall with their trunk. | `fire-improvements` OXCE build |
-| `TFTD_Terror_Sites` | Terror from the Deep's port and island maps as UFO terror sites (1 in 5 each), with UFO aliens, weapons and civilians. | Your own copy of TFTD (see below) |
+| `TFTD_Terror_Sites` | Terror from the Deep's port and island maps as UFO terror sites (1 in 5 each), and from month 3 its two-stage cargo ship and cruise liner attacks on the shipping lanes; UFO aliens, weapons and civilians throughout. | Your own copy of TFTD (see below) |
 
 `Fire_Overhaul` is the ruleset half of the fire changes; the engine half lives on the
 `fire-improvements` branch of [johonkanen/OpenXcom](https://github.com/johonkanen/OpenXcom/tree/fire-improvements).
@@ -29,6 +29,7 @@ The TFTD map files are not in this repository. Copy them in from your own Terror
     python3 tools/tftd_import.py --tftd "<TFTD>/TFD" --ufo <UFO data folder>
 
 (Steam: `<TFTD>` is `steamapps/common/X-COM Terror from the Deep`.) The script copies the port and island
-terrain, maps and routes, recolours the graphics from the TFTD to the UFO battlescape palette (keeping the
+terrain, maps and routes (port, island, cargo ship, cruise liner), recolours the graphics from the TFTD to the UFO battlescape palette (keeping the
 night shading bands), and merges TFTD's minimap tiles into a copy of `GEODATA/SCANG.DAT`.
+The rules themselves are generated from OXCE's UFO and TFTD rulesets by `tools/gen_tftd_rules.py`.
 `--preview PORT01,ISLAND1` writes a PNG comparing the original and recoloured sprites (needs Pillow).
