@@ -1,0 +1,10 @@
+#
+# metadata.yml for TFTD Terror Sites
+
+name: "TFTD Terror Sites"
+version: "0.1"
+description: "Terror from the Deep's port and island terror maps as UFO terror sites. Needs your own copy of TFTD: run tools/tftd_import.py to copy the maps in."
+author: jari
+requiredExtendedVersion: "8.7"
+
+master: xcom1
