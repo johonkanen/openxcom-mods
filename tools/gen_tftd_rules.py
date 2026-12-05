@@ -52,9 +52,19 @@ missions_ufo = text('xcom1', 'alienMissions.rul')
 terror_ufo = entry(deploy_ufo, 'type', 'STR_TERROR_MISSION')
 
 
+# TFTD's footstep and door sounds, copied in by tftd_import.py (same order as its sound_files())
+SOUND_BASE = 200          # mod-local BATTLE.CAT index (above UFO's own sounds)
+FOOTSTEP_TYPES = 7
+SOUND_FILES = ['SOUND/TFTD_STEP_%d_%s.wav' % (t, ab) for t in range(FOOTSTEP_TYPES) for ab in 'AB'] + \
+              ['SOUND/TFTD_DOOR.wav', 'SOUND/TFTD_SLIDING_DOOR.wav']
+DOOR = SOUND_BASE + 2 * FOOTSTEP_TYPES
+
+
 def terrain(name):
     t = drop_keys(entry(terrains_tftd, 'name', name), 'music', 'ambience', 'ambientVolume', 'civilianTypes')
-    return t.replace('    mapBlocks:', '    civilianTypes:\n      - MALE_CIVILIAN\n      - FEMALE_CIVILIAN\n    mapBlocks:', 1)
+    t = t.replace('    mapBlocks:', '    civilianTypes:\n      - MALE_CIVILIAN\n      - FEMALE_CIVILIAN\n    walkOffset: %d\n    doorSound: %d\n    slidingDoorSound: %d\n    mapBlocks:'
+                  % (SOUND_BASE, DOOR, DOOR + 1), 1)
+    return t
 
 
 def land_site(dtype, terrain_name, script):
@@ -95,6 +105,8 @@ out = '''# TFTD Terror Sites: Terror from the Deep's terror maps as UFO terror s
 # Land: port and island terror sites replace 2 in 5 city terror sites.
 # Sea: from month 3, aliens attack a cargo ship or cruise liner on TFTD's shipping lanes (60%% chance a month).
 # Two stages: clear the deck, then the decks below; the squad carries over.
+# Sounds: TFTD's own footsteps and doors on these terrains. The terrain keys walkOffset, doorSound and
+# slidingDoorSound need the fire-improvements OXCE build; other builds ignore them and play UFO's sounds.
 
 terrains:
 %(terrains)s
@@ -126,6 +138,11 @@ missionScripts:
     executionOdds: 60
     startDelay: 0
 
+extraSounds:
+  - type: BATTLE.CAT
+    files:
+%(sounds)s
+
 globe:
   textures:
     - id: -1                 # terror sites in cities: 3 in 5 urban, 1 in 5 port, 1 in 5 island
@@ -151,6 +168,7 @@ extraStrings:
         ship_site('STR_UFO_CRUISE_SHIP_P1', 'STR_CRUISE_SHIP_P1'),
         ship_site('STR_UFO_CRUISE_SHIP_P2', 'STR_CRUISE_SHIP_P2'),
     ]),
+    'sounds': '\n'.join('      %d: %s' % (SOUND_BASE + i, f) for i, f in enumerate(SOUND_FILES)),
     'region': entry(regions_tftd, 'type', 'SHIPPING_LANES'),
     'mission': ship_mission,
     'strings': '\n'.join('''  - type: %s

@@ -9,6 +9,8 @@
 # Land: port and island terror sites replace 2 in 5 city terror sites.
 # Sea: from month 3, aliens attack a cargo ship or cruise liner on TFTD's shipping lanes (60% chance a month).
 # Two stages: clear the deck, then the decks below; the squad carries over.
+# Sounds: TFTD's own footsteps and doors on these terrains. The terrain keys walkOffset, doorSound and
+# slidingDoorSound need the fire-improvements OXCE build; other builds ignore them and play UFO's sounds.
 
 terrains:
   - name: PORT
@@ -20,6 +22,9 @@ terrains:
     civilianTypes:
       - MALE_CIVILIAN
       - FEMALE_CIVILIAN
+    walkOffset: 200
+    doorSound: 214
+    slidingDoorSound: 215
     mapBlocks:
       - name: PORT00
         width: 10
@@ -105,6 +110,9 @@ terrains:
     civilianTypes:
       - MALE_CIVILIAN
       - FEMALE_CIVILIAN
+    walkOffset: 200
+    doorSound: 214
+    slidingDoorSound: 215
     mapBlocks:
       - name: ISLAND00
         width: 10
@@ -167,6 +175,9 @@ terrains:
     civilianTypes:
       - MALE_CIVILIAN
       - FEMALE_CIVILIAN
+    walkOffset: 200
+    doorSound: 214
+    slidingDoorSound: 215
     mapBlocks:
       - name: CARGO00
         width: 30
@@ -188,6 +199,9 @@ terrains:
     civilianTypes:
       - MALE_CIVILIAN
       - FEMALE_CIVILIAN
+    walkOffset: 200
+    doorSound: 214
+    slidingDoorSound: 215
     mapBlocks:
       - name: LINERT00
         width: 30
@@ -211,6 +225,9 @@ terrains:
     civilianTypes:
       - MALE_CIVILIAN
       - FEMALE_CIVILIAN
+    walkOffset: 200
+    doorSound: 214
+    slidingDoorSound: 215
     mapBlocks:
       - name: LINERB02
         width: 30
@@ -1223,6 +1240,26 @@ missionScripts:
     firstMonth: 3
     executionOdds: 60
     startDelay: 0
+
+extraSounds:
+  - type: BATTLE.CAT
+    files:
+      200: SOUND/TFTD_STEP_0_A.wav
+      201: SOUND/TFTD_STEP_0_B.wav
+      202: SOUND/TFTD_STEP_1_A.wav
+      203: SOUND/TFTD_STEP_1_B.wav
+      204: SOUND/TFTD_STEP_2_A.wav
+      205: SOUND/TFTD_STEP_2_B.wav
+      206: SOUND/TFTD_STEP_3_A.wav
+      207: SOUND/TFTD_STEP_3_B.wav
+      208: SOUND/TFTD_STEP_4_A.wav
+      209: SOUND/TFTD_STEP_4_B.wav
+      210: SOUND/TFTD_STEP_5_A.wav
+      211: SOUND/TFTD_STEP_5_B.wav
+      212: SOUND/TFTD_STEP_6_A.wav
+      213: SOUND/TFTD_STEP_6_B.wav
+      214: SOUND/TFTD_DOOR.wav
+      215: SOUND/TFTD_SLIDING_DOOR.wav
 
 globe:
   textures:
