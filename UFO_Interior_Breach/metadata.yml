@@ -1,0 +1,9 @@
+#
+# metadata.yml for UFO Interior Breach
+
+name: "UFO Interior Breach"
+version: "0.1"
+description: "High explosive packs blow open UFO interior walls and doors (the hull still holds), and heavy lasers damage terrain like heavy plasma."
+author: jari
+
+master: xcom1

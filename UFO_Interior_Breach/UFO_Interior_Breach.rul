@@ -1,0 +1,53 @@
+# UFO Interior Breach
+#
+# Terrain takes half an attack's power (ToTile 0.5). Stock UFO interior walls and doors have armour 80-130 and
+# the hull 100, so a high explosive pack (110 -> 55) never breaks them, and a heavy laser shot (0-170% of 85 -> 0-85)
+# hardly ever does, while heavy plasma (0-115) sometimes does.
+#
+#  - Interior walls and doors capped at armour 80 (the hull, U_EXT02, stays 100; the 50-80 walls are unchanged).
+#    U_WALL02 is also used by the Mars and Cydonia base maps, so their interior walls get the same.
+#  - High explosive pack: ToTile 0.8 -> 88 on its own tile, 80 one tile out: interior walls and doors there go,
+#    the hull (100) does not.
+#  - Heavy laser: ToTile 0.68 -> a shot does 0-115 to terrain, the same as heavy plasma.
+
+MCDPatches:
+  - type: U_WALL02
+    data:
+      - MCDIndex: 3     # wall, was 130
+        armor: 80
+      - MCDIndex: 6     # UFO door, was 100
+        armor: 80
+      - MCDIndex: 7
+        armor: 80
+      - MCDIndex: 8     # UFO door, was 100
+        armor: 80
+      - MCDIndex: 9
+        armor: 80
+      - MCDIndex: 20
+        armor: 80
+      - MCDIndex: 21
+        armor: 80
+      - MCDIndex: 22
+        armor: 80
+  - type: U_OPER2       # navigation room walls, were 100
+    data:
+      - MCDIndex: 0
+        armor: 80
+      - MCDIndex: 1
+        armor: 80
+      - MCDIndex: 2
+        armor: 80
+      - MCDIndex: 3
+        armor: 80
+      - MCDIndex: 4
+        armor: 80
+      - MCDIndex: 5
+        armor: 80
+
+items:
+  - type: STR_HIGH_EXPLOSIVE
+    damageAlter:
+      ToTile: 0.8
+  - type: STR_HEAVY_LASER
+    damageAlter:
+      ToTile: 0.68
