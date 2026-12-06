@@ -21,20 +21,37 @@ constants:
   - fireBurnsWalls: true         # burnt-out fires destroy crop rows, hedges and wooden fences (stock relights them forever)
   - fireBlastFlow: true          # incendiary blasts flow tile by tile: through a doorway they spread out on the far side (stock: straight rays)
 
-# Make incendiary blasts scale with weapon power instead of a flat 5-10.
-# RandomType 2 = 50-150% of the remaining blast power at each tile.
-# Fire blast power is halved and drops 10 per tile, so for power 60:
-# centre tile 15-45, next tile 10-30, edge 5-15. Armor is still ignored.
+# Fire hurts less than explosives but reaches farther (and leaves the ground burning).
+# Incendiary blast power is halved and drops RadiusReduction per tile (diagonals 50% more); the stock drop is 10,
+# which leaves fire reaching about half as far as the HE round of the same weapon. Lower drops, reach straight out:
+#   autocannon I   48 -> 24, drop 7   -> 3 tiles (AC-HE 2)
+#   heavy cannon I 60 -> 30, drop 7.5 -> 3 tiles (HC-HE 2)
+#   incendiary rocket 90 -> 45, drop 7 -> 6 tiles (small rocket 3, large rocket 5)
+#   incendiary grenade 60 -> 30, drop 5   -> 5 tiles (HE grenade 4)
+# The engine rounds the power left down after every tile, so a drop of 7.5 costs 7 or 8 alternately.
+# blastRadius is only the cap, set to that reach (the stock formula would cut them short).
+# RandomType 2 = 50-150% of the remaining blast power at each tile (stock fire: flat 5-10). Armor is still ignored.
 items:
+  - type: STR_AC_I_AMMO
+    blastRadius: 3
+    damageAlter:
+      RandomType: 2
+      RadiusReduction: 7
   - type: STR_HC_I_AMMO
+    blastRadius: 3
     damageAlter:
       RandomType: 2
+      RadiusReduction: 7.5
   - type: STR_INCENDIARY_ROCKET
+    blastRadius: 6
     damageAlter:
       RandomType: 2
+      RadiusReduction: 7
   - type: STR_INCENDIARY_GRENADE    # from the Incendiary_Grenade mod; load that mod first
+    blastRadius: 5
     damageAlter:
       RandomType: 2
+      RadiusReduction: 5
 
 # How aliens behave while burning or standing in fire (fire-improvements build).
 # flee: usually retreats. charge: never retreats, keeps attacking. Others: normal.
