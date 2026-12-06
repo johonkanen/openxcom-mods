@@ -6,7 +6,7 @@ They also work in vanilla OpenXcom unless noted.
 | Mod | What it does | Needs |
 | --- | --- | --- |
 | `Heavy_Laser_Auto_Shot` | Gives the Heavy Laser a 3-round auto shot (35% accuracy, 45% TUs). | Any OpenXcom / OXCE |
-| `Incendiary_Grenade` | Adds an incendiary grenade, buyable from day one; 8 loaded on the starting Skyranger and 5 in base stores. | Any OpenXcom / OXCE |
+| `Incendiary_Grenade` | Adds an orange incendiary grenade, buyable from day one (8 loaded on the starting Skyranger, 5 in base stores), and a late-game Incendiary Blaster Bomb researched from the Blaster Bomb. Needs its sprites made once (see below). | OXCE |
 | `Fire_Overhaul` | Power-scaled incendiary damage, certain ignition (also on stepping into fire), AI that leaves and routes around fire, fire that climbs, incendiary blasts that reach farther than their HE counterparts (but hurt less) and spread out past doorways, green grass that only carries a fire a few tiles, Cyberdiscs that explode when fire kills them, burning Sectoids and Snakemen that flee and burning Mutons that charge. Load after `Incendiary_Grenade`. | `fire-improvements` OXCE build |
 | `Building_Collapse` | Terrain left without support falls: blow out a building's ground floor (or burn it out) and the floors above come down, hurting whoever is on or under them; tree crowns and lamp heads fall with their trunk. | `fire-improvements` OXCE build |
 | `TFTD_Terror_Sites` | Terror from the Deep's port and island maps as UFO terror sites (1 in 5 each), and from month 3 its two-stage cargo ship and cruise liner attacks on the shipping lanes; UFO aliens, weapons and civilians throughout; TFTD's own footstep and door sounds on its terrain. | Your own copy of TFTD (see below) |
@@ -22,6 +22,15 @@ Options → Mods.
 
 - Windows: `Documents\OpenXcom\mods\`
 - Linux: `~/.local/share/openxcom/mods/`
+
+## Incendiary_Grenade: making the sprites
+
+The orange grenade and blaster bomb sprites are recoloured from UFO's own, so they are not in this
+repository. Make them once from your copy of UFO (needs Python 3 and Pillow):
+
+    python3 tools/incendiary_sprites.py --ufo <UFO data folder>
+
+This writes `Incendiary_Grenade/Resources/`, which the mod needs.
 
 ## TFTD_Terror_Sites: importing the maps
 

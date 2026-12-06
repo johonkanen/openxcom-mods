@@ -2,8 +2,8 @@
 # metadata.yml for Incendiary Grenade
 
 name: "Incendiary Grenade"
-version: 1.1
-description: "Adds an incendiary grenade that can be bought from the start of the game. 5 come in the starting base."
+version: 1.2
+description: "Adds an incendiary grenade that can be bought from the start of the game (5 in the starting base), and a late-game Incendiary Blaster Bomb researched from the Blaster Bomb. Run tools/incendiary_sprites.py once for the orange sprites."
 author: jari
 
 master: xcom1

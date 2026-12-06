@@ -4,20 +4,98 @@ items:
     costBuy: 500          # no "requires:" = buyable from day one
     costSell: 400
     weight: 3
-    bigSprite: 19         # reuses the HE grenade's sprites
-    floorSprite: 19
+    bigSprite: 100        # orange copies of the HE grenade's sprites (Resources/, made by tools/incendiary_sprites.py)
+    floorSprite: 100
+    handSprite: 200
     power: 60             # halved for fire (30 at the centre)...
     damageType: 2         # DT_IN (incendiary)
     damageAlter:
       RadiusReduction: 7.5  # ...and -7.5 per tile instead of -10: flames reach 3 tiles instead of 2
     battleType: 4         # grenade: prime + throw
     blastRadius: 4        # cap only; the power drop-off above decides the real reach
+  # Late-game incendiary round for the Blaster Launcher: researched from the Blaster Bomb, built like one.
+  # Fire is halved (100 at the centre), drops 9 per tile and reaches 11 tiles, one more than the
+  # Blaster Bomb's 10: it hurts less than the bomb but burns farther. Armor is ignored.
+  - type: STR_INCENDIARY_BLASTER_BOMB
+    requires:
+      - STR_INCENDIARY_BLASTER_BOMB
+    size: 0.2
+    costSell: 15000
+    weight: 3
+    bigSprite: 101        # orange copy of the Blaster Bomb
+    floorSprite: 101
+    hitSound: 0
+    hitAnimation: 0
+    power: 200
+    damageType: 2         # DT_IN (incendiary)
+    damageAlter:
+      RadiusReduction: 9
+    clipSize: 1
+    battleType: 2
+    invWidth: 1
+    invHeight: 2
+    recoveryPoints: 1
+    blastRadius: 11
+  - type: STR_BLASTER_LAUNCHER
+    compatibleAmmo:
+      - STR_BLASTER_BOMB
+      - STR_INCENDIARY_BLASTER_BOMB
+
+research:
+  - name: STR_INCENDIARY_BLASTER_BOMB
+    cost: 450
+    points: 20
+    dependencies:
+      - STR_BLASTER_BOMB
+
+manufacture:
+  - name: STR_INCENDIARY_BLASTER_BOMB
+    category: STR_AMMUNITION
+    requires:
+      - STR_INCENDIARY_BLASTER_BOMB
+    space: 3
+    time: 220
+    cost: 8000
+    requiredItems:
+      STR_ELERIUM_115: 3
+
+extraSprites:
+  - type: BIGOBS.PCK
+    width: 32
+    height: 48
+    files:
+      100: Resources/INC_GRENADE_BIG.png
+      101: Resources/INC_BLASTER_BOMB_BIG.png
+  - type: FLOOROB.PCK
+    width: 32
+    height: 40
+    files:
+      100: Resources/INC_GRENADE_FLOOR.png
+      101: Resources/INC_BLASTER_BOMB_FLOOR.png
+  - type: HANDOB.PCK
+    width: 32
+    height: 40
+    files:
+      200: Resources/INC_GRENADE_HAND_0.png
+      201: Resources/INC_GRENADE_HAND_1.png
+      202: Resources/INC_GRENADE_HAND_2.png
+      203: Resources/INC_GRENADE_HAND_3.png
+      204: Resources/INC_GRENADE_HAND_4.png
+      205: Resources/INC_GRENADE_HAND_5.png
+      206: Resources/INC_GRENADE_HAND_6.png
+      207: Resources/INC_GRENADE_HAND_7.png
 
 ufopaedia:
   - id: STR_INCENDIARY_GRENADE
     type_id: 4
     section: STR_WEAPONS_AND_EQUIPMENT
     text: STR_INCENDIARY_GRENADE_UFOPEDIA
+  - id: STR_INCENDIARY_BLASTER_BOMB
+    type_id: 4
+    section: STR_WEAPONS_AND_EQUIPMENT
+    requires:
+      - STR_INCENDIARY_BLASTER_BOMB
+    text: STR_INCENDIARY_BLASTER_BOMB_UFOPEDIA
 
 # startingBase sections replace whole lists, so the original crafts and items are repeated here.
 # 8 incendiary grenades are loaded on the starting Skyranger, so they are in the first battle.
@@ -83,7 +161,11 @@ extraStrings:
     strings:
       STR_INCENDIARY_GRENADE: "Incendiary Grenade"
       STR_INCENDIARY_GRENADE_UFOPEDIA: "A phosphorus grenade that sets the area alight. Fire ignores armor and keeps burning targets for several turns. Especially effective against Reapers. Silacoids are immune."
+      STR_INCENDIARY_BLASTER_BOMB: "Incendiary Blaster Bomb"
+      STR_INCENDIARY_BLASTER_BOMB_UFOPEDIA: "A Blaster Bomb refitted with an Elerium-fed incendiary charge. Guided by waypoints like the original, it bursts into a firestorm that reaches farther than the Blaster Bomb's blast, though the flames hit less hard. Fire ignores armor; the ground keeps burning for several turns. Silacoids are immune."
   - type: en-GB
     strings:
       STR_INCENDIARY_GRENADE: "Incendiary Grenade"
       STR_INCENDIARY_GRENADE_UFOPEDIA: "A phosphorus grenade that sets the area alight. Fire ignores armour and keeps burning targets for several turns. Especially effective against Reapers. Silacoids are immune."
+      STR_INCENDIARY_BLASTER_BOMB: "Incendiary Blaster Bomb"
+      STR_INCENDIARY_BLASTER_BOMB_UFOPEDIA: "A Blaster Bomb refitted with an Elerium-fed incendiary charge. Guided by waypoints like the original, it bursts into a firestorm that reaches farther than the Blaster Bomb's blast, though the flames hit less hard. Fire ignores armour; the ground keeps burning for several turns. Silacoids are immune."
