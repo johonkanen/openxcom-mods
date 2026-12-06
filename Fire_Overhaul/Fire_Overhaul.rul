@@ -116,3 +116,74 @@ MCDPatches:
         explosiveType: 5    # incendiary (stock 0 = HE)
         explosiveSmoke: 120 # plus a smoke cloud of radius 12 around it
         burnTurns: [2, 5]   # a burning pump goes off 2-5 rounds after catching fire (stock: fuel 7 -> 8 rounds)
+
+# Green grass smoulders instead of carrying a fire across the whole map. Stock grass has flammability 25-55 and
+# fuel 1-4; with fireSpreadBonus and the longer burn times above, every burning grass tile lit its neighbours and
+# the fire swept most of a 40x40 farm, forest or jungle map. Grass now catches less easily and burns out after
+# 2 rounds (1 round to spread), so a fire spreads a few tiles past the blast and dies out.
+# Crops, hay, hedges, trees and wooden buildings are not touched and still burn as before.
+  - type: CULTIVAT
+    data:
+      - MCDIndex: 0
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 6
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 7
+        flammability: 100
+        fuel: 1
+  - type: FOREST
+    data:
+      - MCDIndex: 0
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 1
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 2
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 6
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 7
+        flammability: 100
+        fuel: 1
+  - type: JUNGLE
+    data:
+      - MCDIndex: 0
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 43
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 44
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 45
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 46
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 52
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 53
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 54
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 55
+        flammability: 100
+        fuel: 1
+  - type: URBITS
+    data:
+      - MCDIndex: 16
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 21
+        flammability: 100
+        fuel: 1
