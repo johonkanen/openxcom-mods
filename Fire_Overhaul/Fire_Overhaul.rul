@@ -28,6 +28,7 @@ constants:
 #   heavy cannon I 60 -> 30, drop 7.5 -> 3 tiles (HC-HE 2)
 #   incendiary rocket 90 -> 45, drop 7 -> 6 tiles (small rocket 3, large rocket 5)
 #   incendiary grenade 60 -> 30, drop 5   -> 5 tiles (HE grenade 4)
+#   incendiary blaster bomb 200 -> 100, drop 9 -> 11 tiles (Blaster Bomb 10)
 # The engine rounds the power left down after every tile, so a drop of 7.5 costs 7 or 8 alternately.
 # blastRadius is only the cap, set to that reach (the stock formula would cut them short).
 # RandomType 2 = 50-150% of the remaining blast power at each tile (stock fire: flat 5-10). Armor is still ignored.
@@ -47,6 +48,11 @@ items:
     damageAlter:
       RandomType: 2
       RadiusReduction: 7
+  - type: STR_INCENDIARY_BLASTER_BOMB   # from the Incendiary_Grenade mod: 200 -> 100, drop 9 -> 11 tiles (Blaster Bomb 10)
+    blastRadius: 11
+    damageAlter:
+      RandomType: 2
+      RadiusReduction: 9
   - type: STR_INCENDIARY_GRENADE    # from the Incendiary_Grenade mod; load that mod first
     blastRadius: 5
     damageAlter:
@@ -122,6 +128,7 @@ MCDPatches:
 # the fire swept most of a 40x40 farm, forest or jungle map. Grass now catches less easily and burns out after
 # 2 rounds (1 round to spread), so a fire spreads a few tiles past the blast and dies out.
 # Crops, hay, hedges, trees and wooden buildings are not touched and still burn as before.
+# ISLAND2 is TFTD's island grass (TFTD_Terror_Sites); without that mod the entry is simply unused.
   - type: CULTIVAT
     data:
       - MCDIndex: 0
@@ -185,5 +192,31 @@ MCDPatches:
         flammability: 100
         fuel: 1
       - MCDIndex: 21
+        flammability: 100
+        fuel: 1
+  - type: ISLAND2
+    data:
+      - MCDIndex: 0
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 1
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 2
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 3
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 4
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 5
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 6
+        flammability: 100
+        fuel: 1
+      - MCDIndex: 7
         flammability: 100
         fuel: 1
