@@ -19,6 +19,7 @@ constants:
   - fireIncendiaryMinTurns: 5     # incendiary blasts burn 5 rounds even on bare ground: a flare that lights 9 tiles around
   - fireSpreadBonus: 15           # +15% sideways spread chance (grass to grass ~24% -> ~39% per side per round)
   - fireBurnsWalls: true         # burnt-out fires destroy crop rows, hedges and wooden fences (stock relights them forever)
+  - fireBlastFlow: true          # incendiary blasts flow tile by tile: through a doorway they spread out on the far side (stock: straight rays)
 
 # Make incendiary blasts scale with weapon power instead of a flat 5-10.
 # RandomType 2 = 50-150% of the remaining blast power at each tile.
