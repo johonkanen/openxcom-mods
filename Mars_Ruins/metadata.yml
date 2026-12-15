@@ -2,8 +2,8 @@
 # metadata.yml for Mars Ruins
 
 name: "Mars Ruins"
-version: "0.2"
-description: "Phase 0 of a Mars campaign: ancient Martian ruins (TFTD maps recoloured to rust and sandstone) appear after The Martian Solution; their glyph tablets lead to a step pyramid and its vault, whose keystone gives the Cydonia Shield Key that Cydonia or Bust now needs. Needs your own copy of TFTD: run tools/tftd_import.py to copy the maps in."
+version: "0.3"
+description: "The Mars campaign: after The Martian Solution, X-COM leaves Earth for a base on Mars (a real Mars map from NASA data) while Earth holds out for a limited time; Martian ruins (TFTD maps recoloured) lead through a step pyramid and its vault to the Cydonia Shield Key that Cydonia or Bust now needs. Needs the fire-improvements OXCE build and your own TFTD and UFO files: run tools/tftd_import.py."
 author: jari
 requiredExtendedVersion: "8.7"
 

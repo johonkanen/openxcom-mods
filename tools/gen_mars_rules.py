@@ -13,6 +13,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mars_globe  # noqa: E402
+
 std = sys.argv[1] if len(sys.argv) > 1 else '/home/jari/dev/openxcom/OXCE/bin/standard'
 out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'Mars_Ruins', 'Mars_Ruins.rul')
 PREFIX = 'MR_'
@@ -124,22 +127,17 @@ DEPLOYMENTS = [
     deployment('STR_MARS_PYRAMID_P2', cydonia_data, 'MARS_CRYPT', 'TLETH_P2_P3', (60, 60, 2), VAULT),
 ]
 
-# Phase 0: until the campaign moves to Mars, the ruins are Martian outposts on Earth, at old American sites
-# (OXCE latitudes: negative = north)
-SITES = [(261.2, -19.7, 'STR_TEOTIHUACAN'), (271.4, -20.7, 'STR_CHICHEN_ITZA'), (270.4, -17.2, 'STR_TIKAL'),
-         (268.0, -17.5, 'STR_PALENQUE'), (263.3, -17.0, 'STR_MONTE_ALBAN'), (287.5, 13.2, 'STR_MACHU_PICCHU'),
-         (291.3, 16.6, 'STR_TIWANAKU'), (285.0, 14.7, 'STR_NAZCA')]
-REGION = ('  - type: MARTIAN_RUINS        # not a country region: only where the ruin sites appear\n'
-          '    missionZones:\n      -\n' +
-          '\n'.join('        - [%s, %s, %s, %s, -1, %s]' % (lon, lon, lat, lat, name) for lon, lat, name in SITES))
-
+# the exodus world: the Mars map (MOLA elevation), its regions and the Earth Council that funds X-COM there
+MARS_POLYGONS, _ = mars_globe.polygons()
+MARS_REGIONS = [r[0] for r in mars_globe.REGIONS]
+MARS_REGION_WEIGHTS = '\n'.join('        %s: 10' % r for r in MARS_REGIONS)
 
 def site_mission(mtype, deployment_type):
     """A mission that only places a site (no UFO flies): the wave names the deployment."""
     return '\n'.join(['  - type: ' + mtype,
                       '    points: 0',
                       '    objective: 3',
-                      '    spawnZone: 0',
+                      '    spawnZone: %d                 # the named spots of the Mars regions' % mars_globe.RUIN_ZONE,
                       race_weights,
                       '    waves:',
                       '      - ufo: ' + deployment_type,
@@ -153,29 +151,54 @@ MISSIONS = [site_mission('STR_MARTIAN_RUINS_MU', 'STR_MARS_RUINS_MU'),
             site_mission('STR_MARTIAN_RUINS_ATLAN', 'STR_MARS_RUINS_ATLAN'),
             site_mission('STR_MARTIAN_PYRAMID_MISSION', 'STR_MARS_PYRAMID_P1')]
 
-MISSION_SCRIPTS = '''  - type: martianRuins         # a ruin site every month from The Martian Solution until the shield key
+MISSION_SCRIPTS = '''  - type: martianRuins         # on Mars: a ruin site every month until the shield key
     missionWeights:
       0:
         STR_MARTIAN_RUINS_MU: 50
         STR_MARTIAN_RUINS_ATLAN: 50
     regionWeights:
       0:
-        MARTIAN_RUINS: 100
+%(regions)s
     researchTriggers:
-      STR_THE_MARTIAN_SOLUTION: true
+      STR_MARS_EXODUS: true
       STR_CYDONIA_SHIELD_KEY: false
     useTable: false
-  - type: martianPyramid       # the pyramid every month from the glyph tablets until the keystone is studied
+  - type: martianPyramid       # on Mars: the pyramid every month from the glyph tablets until the keystone is studied
     missionWeights:
       0:
         STR_MARTIAN_PYRAMID_MISSION: 100
     regionWeights:
       0:
-        MARTIAN_RUINS: 100
+%(regions)s
     researchTriggers:
+      STR_MARS_EXODUS: true
       STR_MARTIAN_GLYPH_TABLET: true
       STR_MARTIAN_KEYSTONE: false
-    useTable: false'''
+    useTable: false
+  - type: marsPatrols          # on Mars: UFOs patrol over the Mars regions (two missions most months)
+    missionWeights:
+      0:
+        STR_ALIEN_RESEARCH: 100
+    regionWeights:
+      0:
+%(regions)s
+    researchTriggers:
+      STR_MARS_EXODUS: true
+    useTable: false
+  - type: marsPatrols2
+    missionWeights:
+      0:
+        STR_ALIEN_RESEARCH: 100
+    regionWeights:
+      0:
+%(regions)s
+    executionOdds: 70
+    researchTriggers:
+      STR_MARS_EXODUS: true
+    useTable: false
+  - type: recurringTerror      # UFO's own: terror on Earth's cities ends with the exodus
+    researchTriggers:
+      STR_MARS_EXODUS: false''' % {'regions': MARS_REGION_WEIGHTS}
 
 # recovered as mission bounty only: no sprites, not equipment
 ITEMS = '''  - type: STR_MARTIAN_GLYPH_TABLET
@@ -187,12 +210,17 @@ ITEMS = '''  - type: STR_MARTIAN_GLYPH_TABLET
     weight: 6
     recoveryPoints: 50'''
 
-RESEARCH = '''  - name: STR_MARTIAN_GLYPH_TABLET
+RESEARCH = '''  - name: STR_MARS_EXODUS        # finishing it starts the exodus (see exodus: below)
+    cost: 450
+    points: 50
+    dependencies:
+      - STR_THE_MARTIAN_SOLUTION
+  - name: STR_MARTIAN_GLYPH_TABLET
     cost: 300
     points: 30
     needItem: true
     dependencies:
-      - STR_THE_MARTIAN_SOLUTION
+      - STR_MARS_EXODUS
   - name: STR_MARTIAN_KEYSTONE
     cost: 400
     points: 40
@@ -215,7 +243,7 @@ ARTICLES = '\n'.join('''  - id: %s
     listOrder: %d
     requires:
       - %s
-    text: %s_UFOPEDIA''' % (t, 1900 + i, t, t) for i, t in enumerate(('STR_MARTIAN_GLYPH_TABLET', 'STR_MARTIAN_KEYSTONE', 'STR_CYDONIA_SHIELD_KEY')))
+    text: %s_UFOPEDIA''' % (t, 1900 + i, t, t) for i, t in enumerate(('STR_MARS_EXODUS', 'STR_MARTIAN_GLYPH_TABLET', 'STR_MARTIAN_KEYSTONE', 'STR_CYDONIA_SHIELD_KEY')))
 
 STRINGS = {
     'STR_MARTIAN_RUINS': 'Martian Ruins',
@@ -239,43 +267,83 @@ STRINGS = {
     'STR_MARTIAN_GLYPH_TABLET_UFOPEDIA': 'The tablets are not alien. They were carved by a people who lived on Mars long before the aliens came, and who built outposts on Earth: the ruins the aliens are digging up. Read together, the glyphs are a map. They point to a step pyramid, the largest of the outposts, and to something sealed in the vault beneath it.',
     'STR_MARTIAN_KEYSTONE_UFOPEDIA': 'The keystone from the pyramid vault is a lattice of crystal and metal that still holds a charge. Its pattern repeats in the alien signals from Cydonia: the builders of the pyramid sealed the place the aliens now use as their base, and this stone was one of its keys.',
     'STR_CYDONIA_SHIELD_KEY_UFOPEDIA': 'From the keystone we can rebuild the code that opens the ancient shield around Cydonia. With it, a craft can land at the alien base without being destroyed on approach. The way to Mars is open.',
-    'STR_TEOTIHUACAN': 'Teotihuacan',
-    'STR_CHICHEN_ITZA': 'Chichen Itza',
-    'STR_TIKAL': 'Tikal',
-    'STR_PALENQUE': 'Palenque',
-    'STR_MONTE_ALBAN': 'Monte Alban',
-    'STR_MACHU_PICCHU': 'Machu Picchu',
-    'STR_TIWANAKU': 'Tiwanaku',
-    'STR_NAZCA': 'Nazca',
+    'STR_MARS_EXODUS': 'Exodus to Mars',
+    'STR_MARS_EXODUS_UFOPEDIA': 'The war on Earth cannot be won from Earth. The Council has agreed to the last plan left: X-COM leaves. Every soldier, scientist and engineer, every craft and every crate in our stores goes to Mars, to a base within reach of the alien stronghold, while Earth holds the line as long as it can. There is no coming back: the bases on Earth are abandoned.',
+    'STR_EXODUS': 'EXODUS TO MARS',
+    'STR_EXODUS_DESCRIPTION': 'The ships are ready. Every soldier, scientist and engineer, every craft and all our stores go to Mars; the bases on Earth are abandoned, and research and production under way are lost. Without X-COM, Earth will hold out for about {0} days. Choose the site of our base on Mars.',
+    'STR_EXODUS_LAUNCH': 'LAUNCH',
+    'STR_EXODUS_BASE': 'Mars Base',
+    'STR_EARTH_FALLS_SOON': 'EARTH IS FALLING',
+    'STR_EARTH_FALLS_SOON_DESCRIPTION': 'Reports from Earth grow desperate. The Council estimates that Earth can hold out for {0} more days.',
+    'STR_EARTH_HAS_FALLEN': 'EARTH HAS FALLEN',
+    'STR_EARTH_HAS_FALLEN_DESCRIPTION': 'The last cities have gone silent. Earth belongs to the aliens, and X-COM on Mars is alone.',
+    'STR_EARTH_FALLS_IN_DAYS': 'Earth can hold out for {0} more days.',
+    'STR_EARTH_COUNCIL': 'Earth Council',
 }
+STRINGS.update(mars_globe.REGION_STRINGS)
+STRINGS.update(mars_globe.SPOT_STRINGS)
 
-HEADER = """# Mars Ruins (Phase 0 of the Mars campaign): ancient Martian ruins built from Terror from the Deep's sunken
-# cities, artefact site and T'leth's crypt, recoloured to rust and sandstone. The TFTD files are NOT in this
-# repository: run
+EXODUS = '\n'.join([
+    '  research: STR_MARS_EXODUS',
+    '  earthDays: 180              # Earth holds out this long with every country still on X-COM\'s side...',
+    '  earthDaysMin: 30            # ...proportionally less with fewer, never less than this',
+    '  geoscapeBand: %d             # this geoscape palette band is rust while on Mars (Earth\'s greens are not shown)' % mars_globe.MARS_BAND,
+    '  geoscapeColors:',
+] + ['    - [%d, %d, %d]' % c for c in mars_globe.MARS_COLORS] + [
+    '  base:                       # the Mars base: UFO\'s starting base, plus room for everyone who comes along',
+    '    facilities:',
+] + ['      - type: %s\n        x: %d\n        y: %d' % f for f in [
+    ('STR_ACCESS_LIFT', 2, 2), ('STR_HANGAR', 2, 0), ('STR_HANGAR', 0, 4), ('STR_HANGAR', 4, 4),
+    ('STR_LIVING_QUARTERS', 3, 2), ('STR_LIVING_QUARTERS', 1, 2), ('STR_LIVING_QUARTERS', 4, 2), ('STR_LIVING_QUARTERS', 1, 1),
+    ('STR_GENERAL_STORES', 2, 3), ('STR_GENERAL_STORES', 0, 3), ('STR_GENERAL_STORES', 2, 4),
+    ('STR_LABORATORY', 3, 3), ('STR_LABORATORY', 5, 2), ('STR_LABORATORY', 4, 1),
+    ('STR_WORKSHOP', 4, 3), ('STR_WORKSHOP', 5, 3), ('STR_SMALL_RADAR_SYSTEM', 1, 3)]] + [
+    '  globe:',
+    '    textureSet: MARSTEX.DAT     # made by tools/tftd_import.py from UFO\'s globe textures',
+    '    oceanPalette: %d             # no oceans: what shows between polygons is rust too' % mars_globe.MARS_BAND,
+    '    oceanShading: false         # ...and is shaded like land (the ocean shading would take the whole rust band for sea)',
+    '    textures:                   # UFOs brought down on Mars are fought on UFO\'s Mars terrain',
+] + ['      - id: %d                   # %s\n        terrain:\n          - name: MARS' % (i, n) for i, n in enumerate(mars_globe.TEXTURE_NAMES)] + [
+    '    polygons:                   # %d polygons from NASA\'s MOLA elevation data (tools/mars_globe.py)' % len(MARS_POLYGONS),
+] + MARS_POLYGONS)
+
+EXTRA_SPRITES = '\n'.join(['  - type: MARSTEX.DAT          # the Mars globe textures, made by tools/tftd_import.py',
+                            '    width: 32', '    height: 32', '    files:'] +
+                           ['      %d: Resources/MarsGlobe/MARSTEX_%02d.png' % (i, i) for i in range(3 * len(mars_globe.TEXTURE_SOURCES))])
+
+HEADER = """# Mars Ruins: the Mars campaign. Needs the fire-improvements OXCE build (the exodus: a second world) and your
+# own Terror from the Deep and UFO files: run
 #   python3 tools/tftd_import.py --tftd <your TFTD folder> --ufo <your UFO folder>
-# to copy them in from your own copy of Terror from the Deep.
+# to copy in the ruin maps (TFTD's, recoloured to rust and sandstone) and make the Mars globe textures (UFO's,
+# recoloured). The Mars map itself is generated from NASA's MOLA elevation data (tools/mars_globe.py).
 #
 # GENERATED by tools/gen_mars_rules.py from OXCE's xcom1 (UFO) and xcom2 (TFTD) rulesets: edit that script,
 # not this file.
 #
-# The way to Cydonia:
-#   The Martian Solution -> a ruin site every month (Mu or Atlantis map) at old American sites; a win brings a
+# The campaign:
+#   The Martian Solution -> Exodus to Mars (research). When it is done X-COM leaves Earth: every base is
+#   abandoned, everyone and everything moves to one new base on Mars (placed like the first base), and Earth
+#   holds out for 180 days (less if countries have already left X-COM); when it falls, the game is lost.
+#   The Earth Council funds X-COM on Mars, as Earth's countries did.
+#   On Mars: UFO patrols, and a ruin site every month (Mu or Atlantis map) at named places; a win brings a
 #   Martian Glyph Tablet -> researched: a step pyramid every month -> the surface (artefact site map), then the
 #   vault (crypt map); a win brings the Martian Keystone -> researched: Cydonia Shield Key -> Cydonia or Bust
 #   (which now needs the shield key as well as the Commander).
-# Until Phase 1 adds a Mars map, the ruins sit on Earth's map.
 """
 
 sections = [
     ('terrains', '\n'.join(terrain(n) for n in TERRAINS)),
     ('mapScripts', '\n'.join(script(n) for n in ('DEFAULT', 'ARTIFACT_P1', 'TLETH_P2_P3'))),
     ('alienDeployments', '\n'.join(DEPLOYMENTS)),
-    ('regions', REGION),
+    ('regions', '\n'.join(mars_globe.regions())),
+    ('countries', '\n'.join(mars_globe.COUNTRY)),
     ('alienMissions', '\n'.join(MISSIONS)),
     ('missionScripts', MISSION_SCRIPTS),
     ('items', ITEMS),
     ('research', RESEARCH),
     ('ufopaedia', ARTICLES),
+    ('exodus', EXODUS),
+    ('extraSprites', EXTRA_SPRITES),
     ('extraSounds', '  - type: BATTLE.CAT\n    files:\n' +
      '\n'.join('      %d: %s' % (SOUND_BASE + i, f) for i, f in enumerate(SOUND_FILES))),
     ('extraStrings', '\n'.join('  - type: %s\n    strings:\n' % lang +

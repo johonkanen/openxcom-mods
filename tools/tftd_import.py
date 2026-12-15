@@ -331,6 +331,37 @@ def mod_lists(rul):
     return sets, blocks
 
 
+def mars_globe_textures(ufo, mod):
+    """The Mars map's globe textures (Mars_Ruins, exodus): UFO's own globe textures (GEOGRAPH/TEXTURE.DAT, 13
+    textures x 3 zoom levels of 32x32) with their pattern kept and recoloured into the Mars bands, as 8-bit PNGs
+    (palette indices are what OXCE reads; the PNG palette is the geoscape palette with the Mars band, for viewing).
+    Frame = texture + zoom level x 7, like UFO's (texture + zoom level x 13)."""
+    import zlib
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mars_globe
+    data = read(need(ufo, 'GEOGRAPH', 'TEXTURE.DAT'))
+    pal_data = read(need(ufo, 'GEODATA', 'PALETTES.DAT'))
+    pal = [tuple(min(255, v * 4) for v in pal_data[i * 3:i * 3 + 3]) for i in range(256)]
+    for i, c in enumerate(mars_globe.MARS_COLORS):
+        pal[mars_globe.MARS_BAND * 16 + i] = c
+    n = len(mars_globe.TEXTURE_SOURCES)
+
+    def png(path, pixels):
+        raw = b''.join(b'\x00' + bytes(pixels[y * 32:(y + 1) * 32]) for y in range(32))
+        def chunk(t, d):
+            return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+        write(path, b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 32, 32, 8, 3, 0, 0, 0))
+              + chunk(b'PLTE', b''.join(bytes(c) for c in pal)) + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b''))
+
+    for level in range(3):
+        for tex, (src, band, offset) in enumerate(mars_globe.TEXTURE_SOURCES):
+            frame = data[(src + level * 13) * 1024:(src + level * 13 + 1) * 1024]
+            base = min(p & 0x0F for p in frame)   # the source's brightest shade becomes the band's start + offset
+            pixels = [band * 16 + max(0, min(15, (p & 0x0F) - base + offset)) for p in frame]
+            png(os.path.join(mod, 'Resources', 'MarsGlobe', 'MARSTEX_%02d.png' % (tex + level * n)), pixels)
+    print('Mars_Ruins: %d Mars globe textures' % (3 * n))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--tftd', required=True)
@@ -403,6 +434,8 @@ def main():
         for fname, index in sound_files():
             write(os.path.join(mod, *fname.split('/')), tftd_wav(cat, entries[TFTD_BATTLE_SAMPLE + index]))
         print('%s: %d map blocks, sounds: %d footsteps, 2 doors' % (name, len(blocks), 2 * FOOTSTEP_TYPES))
+        if name == 'Mars_Ruins':
+            mars_globe_textures(a.ufo, mod)
 
     # one merged table for all the mods: identical files, so any load order works
     for mod in mods:
