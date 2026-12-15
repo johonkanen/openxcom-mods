@@ -132,12 +132,12 @@ MARS_POLYGONS, _ = mars_globe.polygons()
 MARS_REGIONS = [r[0] for r in mars_globe.REGIONS]
 MARS_REGION_WEIGHTS = '\n'.join('        %s: 10' % r for r in MARS_REGIONS)
 
-def site_mission(mtype, deployment_type):
+def site_mission(mtype, deployment_type, zone=mars_globe.RUIN_ZONE):
     """A mission that only places a site (no UFO flies): the wave names the deployment."""
     return '\n'.join(['  - type: ' + mtype,
                       '    points: 0',
                       '    objective: 3',
-                      '    spawnZone: %d                 # the named spots of the Mars regions' % mars_globe.RUIN_ZONE,
+                      '    spawnZone: %d' % zone,
                       race_weights,
                       '    waves:',
                       '      - ufo: ' + deployment_type,
@@ -149,7 +149,30 @@ def site_mission(mtype, deployment_type):
 
 MISSIONS = [site_mission('STR_MARTIAN_RUINS_MU', 'STR_MARS_RUINS_MU'),
             site_mission('STR_MARTIAN_RUINS_ATLAN', 'STR_MARS_RUINS_ATLAN'),
-            site_mission('STR_MARTIAN_PYRAMID_MISSION', 'STR_MARS_PYRAMID_P1')]
+            site_mission('STR_MARTIAN_PYRAMID_MISSION', 'STR_MARS_PYRAMID_P1'),
+            site_mission('STR_MARS_CYDONIA_MISSION', 'STR_MARS_CYDONIA_LANDING', mars_globe.CYDONIA_ZONE)]
+
+# Cydonia on the Mars map: Cydonia or Bust raises an event that places UFO's own final mission (both stages) as a
+# site at Cydonia Mensae; the destination screen has no Cydonia button on Mars (fire-improvements)
+CYDONIA_DEPLOYMENT = '''  - type: STR_MARS_CYDONIA_LANDING   # UFO's own final mission: on Mars a place on the map that stays
+    markerName: STR_CYDONIA_SITE
+    alert: STR_CYDONIA_LOCATED
+    alertBackground: BACK03.SCR
+    duration: [100000, 100000]'''
+ADHOC_SCRIPTS = '''  - type: cydonia
+    adhocMissionScriptTags: [CYDONIA]
+    missionWeights:
+      0:
+        STR_MARS_CYDONIA_MISSION: 100
+    regionWeights:
+      0:
+        STR_MARS_ACIDALIA: 100
+    useTable: false'''
+EVENTS = '''  - name: STR_CYDONIA_LOCATED_EVENT
+    description: STR_CYDONIA_LOCATED_EVENT_DESCRIPTION
+    background: BACK13.SCR
+    timer: 60
+    adhocMissionScriptTags: [CYDONIA]'''
 
 MISSION_SCRIPTS = '''  - type: martianRuins         # on Mars: a ruin site every month until the shield key
     missionWeights:
@@ -196,6 +219,19 @@ MISSION_SCRIPTS = '''  - type: martianRuins         # on Mars: a ruin site every
     researchTriggers:
       STR_MARS_EXODUS: true
     useTable: false
+  - type: marsAlienBase        # on Mars: the aliens dig in (up to 3 bases, from the second month there)
+    missionWeights:
+      0:
+        STR_ALIEN_BASE: 100
+    regionWeights:
+      0:
+%(regions)s
+    executionOdds: 40
+    maxRuns: 3
+    varName: marsAlienBases
+    researchTriggers:
+      STR_MARS_EXODUS: true
+    useTable: false
   - type: recurringTerror      # UFO's own: terror on Earth's cities ends with the exodus
     researchTriggers:
       STR_MARS_EXODUS: false''' % {'regions': MARS_REGION_WEIGHTS}
@@ -233,6 +269,7 @@ RESEARCH = '''  - name: STR_MARS_EXODUS        # finishing it starts the exodus 
     dependencies:
       - STR_MARTIAN_KEYSTONE
   - name: STR_CYDONIA_OR_BUST     # stock: Commander only; now also the shield key from the ruins
+    spawnedEvent: STR_CYDONIA_LOCATED_EVENT   # ...and it finds Cydonia on the Mars map
     dependencies:
       - STR_COMMANDER_PLUS
       - STR_CYDONIA_SHIELD_KEY'''
@@ -279,6 +316,11 @@ STRINGS = {
     'STR_EARTH_HAS_FALLEN_DESCRIPTION': 'The last cities have gone silent. Earth belongs to the aliens, and X-COM on Mars is alone.',
     'STR_EARTH_FALLS_IN_DAYS': 'Earth can hold out for {0} more days.',
     'STR_EARTH_COUNCIL': 'Earth Council',
+    'STR_MARS_CYDONIA_MISSION': 'Cydonia',
+    'STR_CYDONIA_SITE': 'Cydonia',
+    'STR_CYDONIA_LOCATED': 'THE ALIEN STRONGHOLD{NEWLINE}AT CYDONIA',
+    'STR_CYDONIA_LOCATED_EVENT': 'CYDONIA',
+    'STR_CYDONIA_LOCATED_EVENT_DESCRIPTION': 'With the shield key we can see through the ancient defences at Cydonia Mensae: the alien stronghold is marked on our map. Send our best team in a fully armed craft. There will be no second chance.',
 }
 STRINGS.update(mars_globe.REGION_STRINGS)
 STRINGS.update(mars_globe.SPOT_STRINGS)
@@ -328,17 +370,20 @@ HEADER = """# Mars Ruins: the Mars campaign. Needs the fire-improvements OXCE bu
 #   On Mars: UFO patrols, and a ruin site every month (Mu or Atlantis map) at named places; a win brings a
 #   Martian Glyph Tablet -> researched: a step pyramid every month -> the surface (artefact site map), then the
 #   vault (crypt map); a win brings the Martian Keystone -> researched: Cydonia Shield Key -> Cydonia or Bust
-#   (which now needs the shield key as well as the Commander).
+#   (which now needs the shield key as well as the Commander) -> Cydonia appears on the Mars map at Cydonia
+#   Mensae: UFO's own two-stage final mission, flown to like any site. Alien bases go up on Mars too.
 """
 
 sections = [
     ('terrains', '\n'.join(terrain(n) for n in TERRAINS)),
     ('mapScripts', '\n'.join(script(n) for n in ('DEFAULT', 'ARTIFACT_P1', 'TLETH_P2_P3'))),
-    ('alienDeployments', '\n'.join(DEPLOYMENTS)),
+    ('alienDeployments', '\n'.join(DEPLOYMENTS + [CYDONIA_DEPLOYMENT])),
     ('regions', '\n'.join(mars_globe.regions())),
     ('countries', '\n'.join(mars_globe.COUNTRY)),
     ('alienMissions', '\n'.join(MISSIONS)),
     ('missionScripts', MISSION_SCRIPTS),
+    ('adhocScripts', ADHOC_SCRIPTS),
+    ('events', EVENTS),
     ('items', ITEMS),
     ('research', RESEARCH),
     ('ufopaedia', ARTICLES),

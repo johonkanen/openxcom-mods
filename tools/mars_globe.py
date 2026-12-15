@@ -32,8 +32,8 @@ TEXTURE_SOURCES = [(8, MARS_BAND, 5),    # deep basin: dark rust
                    (5, MARS_BAND, 7),    # volcano: dark red
                    (9, 10, 0)]           # polar cap: Earth's polar grey-white
 
-CELL = 4             # polygon grid, degrees
-MERGE = 4            # at most this many cells of the same texture joined east-west in one polygon
+CELL = 3             # polygon grid, degrees
+MERGE = 6            # at most this many cells of the same texture joined east-west in one polygon
 
 # globe textures of the Mars map (ids), lowest to highest; the polar caps come from latitude
 BASIN, LOWLAND, PLAIN, HIGHLAND, UPLAND, VOLCANO, POLAR = range(7)
@@ -123,6 +123,8 @@ REGIONS = [
      [('STR_VALLES_MARINERIS', 300, -13.9), ('STR_ARGYRE_PLANITIA', 317.5, -49.7), ('STR_EOS_CHASMA', 318, -11), ('STR_MARGARITIFER_TERRA', 335, -5)]),
 ]
 RUIN_ZONE = 6   # zone 0-5: normal UFO missions; zone 6: the named spots, for ruin sites
+CYDONIA_ZONE = 7  # Acidalia only: Cydonia Mensae, the alien stronghold (the final mission)
+CYDONIA = (350.5, 40.7)  # lon east, lat north
 
 
 def regions():
@@ -146,6 +148,8 @@ def regions():
         lines.append('      -')
         for name, lon, lat_n in spots:
             lines.append('        - [%g, %g, %g, %g, 2, %s]' % (lon, lon, -lat_n, -lat_n, name))
+        if rtype == 'STR_MARS_ACIDALIA':
+            lines += ['      -', '        - [%g, %g, %g, %g, 2, STR_CYDONIA_MENSAE]' % (CYDONIA[0], CYDONIA[0], -CYDONIA[1], -CYDONIA[1])]
     return lines
 
 
@@ -159,7 +163,7 @@ COUNTRY = ['  - type: STR_EARTH_COUNCIL',
            '      - [0, 360, -90, 90]']
 
 REGION_STRINGS = {r[0]: r[1] for r in REGIONS}
-SPOT_STRINGS = {}
+SPOT_STRINGS = {'STR_CYDONIA_MENSAE': 'Cydonia Mensae'}
 for r in REGIONS:
     for name, _, _ in r[5]:
         SPOT_STRINGS[name] = name[4:].replace('_', ' ').title()
