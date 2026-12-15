@@ -2,8 +2,8 @@
 # metadata.yml for Mars Ruins
 
 name: "Mars Ruins"
-version: "0.1"
-description: "Phase 0 of a Mars campaign: ancient Martian ruins built from Terror from the Deep's sunken cities, artefact site and T'leth, recoloured to rust and sandstone. Needs your own copy of TFTD: run tools/tftd_import.py to copy the maps in."
+version: "0.2"
+description: "Phase 0 of a Mars campaign: ancient Martian ruins (TFTD maps recoloured to rust and sandstone) appear after The Martian Solution; their glyph tablets lead to a step pyramid and its vault, whose keystone gives the Cydonia Shield Key that Cydonia or Bust now needs. Needs your own copy of TFTD: run tools/tftd_import.py to copy the maps in."
 author: jari
 requiredExtendedVersion: "8.7"
 

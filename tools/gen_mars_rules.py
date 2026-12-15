@@ -3,10 +3,11 @@
 
     python3 tools/gen_mars_rules.py <OXCE>/bin/standard
 
-Phase 0 of the Mars campaign: TFTD's sunken cities, artefact site and T'leth as ancient Martian ruins. The
-terrain sets are renamed with an MR_ prefix (tools/tftd_import.py copies them in recoloured to rust and
-sandstone, as different files from the TFTD_Terror_Sites ones); the map scripts come from TFTD; the aliens
-are UFO's Cydonia garrison.
+Phase 0 of the Mars campaign: TFTD's sunken cities (Mu, Atlantis), artefact site (pyramid) and T'leth's crypt
+as ancient Martian ruins, with the missions and research that lead to Cydonia. The terrain sets are renamed
+with an MR_ prefix (tools/tftd_import.py copies them in recoloured to rust and sandstone, as different files
+from the TFTD_Terror_Sites ones); the map scripts come from TFTD; the aliens are UFO's terror squads (ruins)
+and Cydonia garrison (pyramid).
 """
 import os
 import re
@@ -36,11 +37,18 @@ def drop_keys(block, *keys):
     return block
 
 
+def data_block(deployment):
+    return re.search(r'^    data:\n.*?(?=^    \w)', deployment, re.S | re.M).group(0).rstrip('\n')
+
+
 terrains_tftd = text('xcom2', 'terrains.rul')
 scripts_tftd = text('xcom2', 'mapScripts.rul')
 deploy_ufo = text('xcom1', 'alienDeployments.rul')
-cydonia = entry(deploy_ufo, 'type', 'STR_MARS_CYDONIA_LANDING')
-cydonia_data = re.search(r'^    data:\n.*?(?=^    \w)', cydonia, re.S | re.M).group(0)
+missions_ufo = text('xcom1', 'alienMissions.rul')
+cydonia_data = data_block(entry(deploy_ufo, 'type', 'STR_MARS_CYDONIA_LANDING'))
+terror_data = data_block(entry(deploy_ufo, 'type', 'STR_TERROR_MISSION'))
+race_weights = re.search(r'^    raceWeights:\n(?:      .*\n)+', entry(missions_ufo, 'type', 'STR_ALIEN_TERROR') + '\n',
+                         re.M).group(0).rstrip('\n')
 
 # TFTD's footstep and door sounds, copied in by tftd_import.py (same numbering as TFTD_Terror_Sites)
 SOUND_BASE = 200
@@ -54,11 +62,7 @@ TERRAINS = {
     'MARS_MU': ('MU', 'sunken city of Mu'),
     'MARS_ATLAN': ('ATLAN', 'sunken city of Atlantis'),
     'MARS_ALART': ('ALART', 'artefact site, surface (pyramid)'),
-    'MARS_GRUNGE': ('GRUNGE', 'artefact site, the vault below'),
-    'MARS_A_BASE': ('A_BASE', 'alien colony, inside'),
-    'MARS_ALSHIP': ('ALSHIP', "T'leth, stage 1"),
-    'MARS_LEVEL': ('LEVEL', "T'leth, stage 2"),
-    'MARS_CRYPT': ('CRYPT', "T'leth, stage 3"),
+    'MARS_CRYPT': ('CRYPT', "T'leth, stage 3 (crypt)"),
 }
 
 
@@ -83,79 +87,202 @@ def script(name):
     return s.replace('    - type: addUFO\n', '')
 
 
-def deployment(dtype, terrain_name, script_name, size, shade=None, next_stage=None, objective=None):
-    lines = ['  - type: ' + dtype, cydonia_data.rstrip('\n'),
-             '    width: %d\n    length: %d\n    height: %d' % size,
-             '    terrains:\n      - ' + terrain_name,
-             '    script: MARS_' + script_name]
-    if shade is not None:
-        lines.append('    shade: %d' % shade)
-    if next_stage:
-        lines.append('    nextStage: ' + next_stage)
-    if objective is not None:
-        lines.append('    objectiveType: %d' % objective)
-    lines.append('    briefing:\n      title: %s\n      desc: STR_MARS_RUINS_BRIEFING\n      palette: 2\n      textOffset: 34' % dtype)
-    return '\n'.join(lines)
+def deployment(dtype, data, terrain_name, script_name, size, extra):
+    return '\n'.join(['  - type: ' + dtype, data,
+                      '    width: %d\n    length: %d\n    height: %d' % size,
+                      '    terrains:\n      - ' + terrain_name,
+                      '    script: MARS_' + script_name] + extra)
 
 
+def briefing(title, desc, music='GMNEWMAR'):
+    return '    briefing:\n      title: %s\n      desc: %s\n      palette: 2\n      textOffset: 34\n      music: %s' % (title, desc, music)
+
+
+RUINS = ['    markerName: STR_MARTIAN_RUINS',
+         '    alert: STR_MARTIAN_RUINS_DETECTED',
+         '    alertBackground: BACK03.SCR',
+         '    duration: [240, 336]       # hours: 10-14 days to get there',
+         '    despawnPenalty: 200',
+         '    missionBountyItem: STR_MARTIAN_GLYPH_TABLET',
+         briefing('STR_MARTIAN_RUINS', 'STR_MARTIAN_RUINS_BRIEFING')]
+PYRAMID = ['    markerName: STR_MARTIAN_PYRAMID',
+           '    alert: STR_MARTIAN_PYRAMID_DETECTED',
+           '    alertBackground: BACK03.SCR',
+           '    duration: [336, 504]       # hours: 14-21 days',
+           '    despawnPenalty: 400',
+           '    nextStage: STR_MARS_PYRAMID_P2',
+           briefing('STR_MARTIAN_PYRAMID', 'STR_MARTIAN_PYRAMID_BRIEFING')]
+VAULT = ['    shade: 15',
+         '    missionBountyItem: STR_MARTIAN_KEYSTONE',
+         briefing('STR_MARTIAN_PYRAMID_VAULT', 'STR_MARTIAN_PYRAMID_VAULT_BRIEFING')]
+
+# the ruins: UFO's terror squad (terrorists included) without civilians; the pyramid: the Cydonia garrison
 DEPLOYMENTS = [
-    deployment('STR_MARS_RUINS_MU', 'MARS_MU', 'DEFAULT', (50, 50, 4)),
-    deployment('STR_MARS_RUINS_ATLAN', 'MARS_ATLAN', 'DEFAULT', (50, 50, 4)),
-    deployment('STR_MARS_PYRAMID_P1', 'MARS_ALART', 'ARTIFACT_P1', (50, 50, 4), next_stage='STR_MARS_PYRAMID_P2'),
-    deployment('STR_MARS_PYRAMID_P2', 'MARS_GRUNGE', 'ARTIFACT_P2', (40, 40, 4), shade=15),
-    deployment('STR_MARS_HIVE', 'MARS_A_BASE', 'ALIEN_COLONY_P2', (60, 60, 4)),
-    deployment('STR_MARS_TEMPLE_P1', 'MARS_ALSHIP', 'TLETH_P1', (60, 60, 2), shade=15, next_stage='STR_MARS_TEMPLE_P2'),
-    deployment('STR_MARS_TEMPLE_P2', 'MARS_LEVEL', 'TLETH_P2_P3', (60, 60, 2), shade=15, next_stage='STR_MARS_TEMPLE_P3'),
-    deployment('STR_MARS_TEMPLE_P3', 'MARS_CRYPT', 'TLETH_P2_P3', (60, 60, 2), shade=15),
+    deployment('STR_MARS_RUINS_MU', terror_data, 'MARS_MU', 'DEFAULT', (50, 50, 4), RUINS),
+    deployment('STR_MARS_RUINS_ATLAN', terror_data, 'MARS_ATLAN', 'DEFAULT', (50, 50, 4), RUINS),
+    deployment('STR_MARS_PYRAMID_P1', cydonia_data, 'MARS_ALART', 'ARTIFACT_P1', (50, 50, 4), PYRAMID),
+    deployment('STR_MARS_PYRAMID_P2', cydonia_data, 'MARS_CRYPT', 'TLETH_P2_P3', (60, 60, 2), VAULT),
 ]
+
+# Phase 0: until the campaign moves to Mars, the ruins are Martian outposts on Earth, at old American sites
+# (OXCE latitudes: negative = north)
+SITES = [(261.2, -19.7, 'STR_TEOTIHUACAN'), (271.4, -20.7, 'STR_CHICHEN_ITZA'), (270.4, -17.2, 'STR_TIKAL'),
+         (268.0, -17.5, 'STR_PALENQUE'), (263.3, -17.0, 'STR_MONTE_ALBAN'), (287.5, 13.2, 'STR_MACHU_PICCHU'),
+         (291.3, 16.6, 'STR_TIWANAKU'), (285.0, 14.7, 'STR_NAZCA')]
+REGION = ('  - type: MARTIAN_RUINS        # not a country region: only where the ruin sites appear\n'
+          '    missionZones:\n      -\n' +
+          '\n'.join('        - [%s, %s, %s, %s, -1, %s]' % (lon, lon, lat, lat, name) for lon, lat, name in SITES))
+
+
+def site_mission(mtype, deployment_type):
+    """A mission that only places a site (no UFO flies): the wave names the deployment."""
+    return '\n'.join(['  - type: ' + mtype,
+                      '    points: 0',
+                      '    objective: 3',
+                      '    spawnZone: 0',
+                      race_weights,
+                      '    waves:',
+                      '      - ufo: ' + deployment_type,
+                      '        count: 1',
+                      '        trajectory: P0',
+                      '        timer: 0',
+                      '        objective: true'])
+
+
+MISSIONS = [site_mission('STR_MARTIAN_RUINS_MU', 'STR_MARS_RUINS_MU'),
+            site_mission('STR_MARTIAN_RUINS_ATLAN', 'STR_MARS_RUINS_ATLAN'),
+            site_mission('STR_MARTIAN_PYRAMID_MISSION', 'STR_MARS_PYRAMID_P1')]
+
+MISSION_SCRIPTS = '''  - type: martianRuins         # a ruin site every month from The Martian Solution until the shield key
+    missionWeights:
+      0:
+        STR_MARTIAN_RUINS_MU: 50
+        STR_MARTIAN_RUINS_ATLAN: 50
+    regionWeights:
+      0:
+        MARTIAN_RUINS: 100
+    researchTriggers:
+      STR_THE_MARTIAN_SOLUTION: true
+      STR_CYDONIA_SHIELD_KEY: false
+    useTable: false
+  - type: martianPyramid       # the pyramid every month from the glyph tablets until the keystone is studied
+    missionWeights:
+      0:
+        STR_MARTIAN_PYRAMID_MISSION: 100
+    regionWeights:
+      0:
+        MARTIAN_RUINS: 100
+    researchTriggers:
+      STR_MARTIAN_GLYPH_TABLET: true
+      STR_MARTIAN_KEYSTONE: false
+    useTable: false'''
+
+# recovered as mission bounty only: no sprites, not equipment
+ITEMS = '''  - type: STR_MARTIAN_GLYPH_TABLET
+    size: 0.1
+    weight: 3
+    recoveryPoints: 20
+  - type: STR_MARTIAN_KEYSTONE
+    size: 0.2
+    weight: 6
+    recoveryPoints: 50'''
+
+RESEARCH = '''  - name: STR_MARTIAN_GLYPH_TABLET
+    cost: 300
+    points: 30
+    needItem: true
+    dependencies:
+      - STR_THE_MARTIAN_SOLUTION
+  - name: STR_MARTIAN_KEYSTONE
+    cost: 400
+    points: 40
+    needItem: true
+    dependencies:
+      - STR_MARTIAN_GLYPH_TABLET
+  - name: STR_CYDONIA_SHIELD_KEY
+    cost: 500
+    points: 50
+    dependencies:
+      - STR_MARTIAN_KEYSTONE
+  - name: STR_CYDONIA_OR_BUST     # stock: Commander only; now also the shield key from the ruins
+    dependencies:
+      - STR_COMMANDER_PLUS
+      - STR_CYDONIA_SHIELD_KEY'''
+
+ARTICLES = '\n'.join('''  - id: %s
+    type_id: 8
+    section: STR_ALIEN_RESEARCH_UC
+    listOrder: %d
+    requires:
+      - %s
+    text: %s_UFOPEDIA''' % (t, 1900 + i, t, t) for i, t in enumerate(('STR_MARTIAN_GLYPH_TABLET', 'STR_MARTIAN_KEYSTONE', 'STR_CYDONIA_SHIELD_KEY')))
+
 STRINGS = {
+    'STR_MARTIAN_RUINS': 'Martian Ruins',
+    'STR_MARTIAN_RUINS_DETECTED': 'ALIEN ACTIVITY AT{NEWLINE}ANCIENT RUINS',
+    'STR_MARTIAN_RUINS_BRIEFING': "The aliens are digging in ruins far older than any city around them. The carvings match those in the alien records of Mars. Eliminate the aliens and recover whatever they came for. To abort, return your soldiers to the transport and click on the 'Abort Mission' icon.",
+    'STR_MARTIAN_PYRAMID': 'Martian Pyramid',
+    'STR_MARTIAN_PYRAMID_DETECTED': 'ALIENS GUARD{NEWLINE}A STEP PYRAMID',
+    'STR_MARTIAN_PYRAMID_BRIEFING': 'The glyph tablets led us here: a step pyramid the aliens hold in strength. Clear the surface; the way down to the vault is inside the pyramid.',
+    'STR_MARTIAN_PYRAMID_VAULT': 'The Vault',
+    'STR_MARTIAN_PYRAMID_VAULT_BRIEFING': 'The vault under the pyramid. Whatever the aliens are guarding down here is the key to their base on Mars. Eliminate all aliens on this level.',
     'STR_MARS_RUINS_MU': 'MARTIAN RUINS',
     'STR_MARS_RUINS_ATLAN': 'MARTIAN RUINS',
-    'STR_MARS_PYRAMID_P1': 'STEP PYRAMID',
-    'STR_MARS_PYRAMID_P2': 'STEP PYRAMID - THE VAULT',
-    'STR_MARS_HIVE': 'ALIEN HIVE',
-    'STR_MARS_TEMPLE_P1': 'BURIED TEMPLE - THE APPROACH',
-    'STR_MARS_TEMPLE_P2': 'BURIED TEMPLE - THE HALLS',
-    'STR_MARS_TEMPLE_P3': 'BURIED TEMPLE - THE CRYPT',
-    'STR_MARS_RUINS_BRIEFING': 'Ruins older than any human city. The aliens are here for what was left inside: eliminate them and recover what you can.',
+    'STR_MARS_PYRAMID_P1': 'MARTIAN PYRAMID',
+    'STR_MARS_PYRAMID_P2': 'MARTIAN PYRAMID - THE VAULT',
+    'STR_MARTIAN_RUINS_MU': 'Martian Ruins',
+    'STR_MARTIAN_RUINS_ATLAN': 'Martian Ruins',
+    'STR_MARTIAN_PYRAMID_MISSION': 'Martian Pyramid',
+    'STR_MARTIAN_GLYPH_TABLET': 'Martian Glyph Tablet',
+    'STR_MARTIAN_KEYSTONE': 'Martian Keystone',
+    'STR_CYDONIA_SHIELD_KEY': 'Cydonia Shield Key',
+    'STR_MARTIAN_GLYPH_TABLET_UFOPEDIA': 'The tablets are not alien. They were carved by a people who lived on Mars long before the aliens came, and who built outposts on Earth: the ruins the aliens are digging up. Read together, the glyphs are a map. They point to a step pyramid, the largest of the outposts, and to something sealed in the vault beneath it.',
+    'STR_MARTIAN_KEYSTONE_UFOPEDIA': 'The keystone from the pyramid vault is a lattice of crystal and metal that still holds a charge. Its pattern repeats in the alien signals from Cydonia: the builders of the pyramid sealed the place the aliens now use as their base, and this stone was one of its keys.',
+    'STR_CYDONIA_SHIELD_KEY_UFOPEDIA': 'From the keystone we can rebuild the code that opens the ancient shield around Cydonia. With it, a craft can land at the alien base without being destroyed on approach. The way to Mars is open.',
+    'STR_TEOTIHUACAN': 'Teotihuacan',
+    'STR_CHICHEN_ITZA': 'Chichen Itza',
+    'STR_TIKAL': 'Tikal',
+    'STR_PALENQUE': 'Palenque',
+    'STR_MONTE_ALBAN': 'Monte Alban',
+    'STR_MACHU_PICCHU': 'Machu Picchu',
+    'STR_TIWANAKU': 'Tiwanaku',
+    'STR_NAZCA': 'Nazca',
 }
 
-out = '''# Mars Ruins (Phase 0 of the Mars campaign): ancient Martian ruins built from Terror from the Deep's sunken
-# cities, artefact site and T'leth, recoloured to rust and sandstone. The TFTD files are NOT in this repository:
-# run
+HEADER = """# Mars Ruins (Phase 0 of the Mars campaign): ancient Martian ruins built from Terror from the Deep's sunken
+# cities, artefact site and T'leth's crypt, recoloured to rust and sandstone. The TFTD files are NOT in this
+# repository: run
 #   python3 tools/tftd_import.py --tftd <your TFTD folder> --ufo <your UFO folder>
 # to copy them in from your own copy of Terror from the Deep.
 #
 # GENERATED by tools/gen_mars_rules.py from OXCE's xcom1 (UFO) and xcom2 (TFTD) rulesets: edit that script,
 # not this file.
 #
-# Look test only so far: terrains, map scripts and deployments (UFO's Cydonia garrison). Nothing spawns these
-# missions in a campaign yet.
+# The way to Cydonia:
+#   The Martian Solution -> a ruin site every month (Mu or Atlantis map) at old American sites; a win brings a
+#   Martian Glyph Tablet -> researched: a step pyramid every month -> the surface (artefact site map), then the
+#   vault (crypt map); a win brings the Martian Keystone -> researched: Cydonia Shield Key -> Cydonia or Bust
+#   (which now needs the shield key as well as the Commander).
+# Until Phase 1 adds a Mars map, the ruins sit on Earth's map.
+"""
 
-terrains:
-%(terrains)s
-
-mapScripts:
-%(scripts)s
-
-alienDeployments:
-%(deployments)s
-
-extraSounds:
-  - type: BATTLE.CAT
-    files:
-%(sounds)s
-
-extraStrings:
-%(strings)s
-''' % {
-    'terrains': '\n'.join(terrain(n) for n in TERRAINS),
-    'scripts': '\n'.join(script(n) for n in ('DEFAULT', 'ARTIFACT_P1', 'ARTIFACT_P2', 'ALIEN_COLONY_P2', 'TLETH_P1', 'TLETH_P2_P3')),
-    'deployments': '\n'.join(DEPLOYMENTS),
-    'sounds': '\n'.join('      %d: %s' % (SOUND_BASE + i, f) for i, f in enumerate(SOUND_FILES)),
-    'strings': '\n'.join('  - type: %s\n    strings:\n' % lang + '\n'.join('      %s: "%s"' % kv for kv in STRINGS.items())
-                         for lang in ('en-US', 'en-GB')),
-}
+sections = [
+    ('terrains', '\n'.join(terrain(n) for n in TERRAINS)),
+    ('mapScripts', '\n'.join(script(n) for n in ('DEFAULT', 'ARTIFACT_P1', 'TLETH_P2_P3'))),
+    ('alienDeployments', '\n'.join(DEPLOYMENTS)),
+    ('regions', REGION),
+    ('alienMissions', '\n'.join(MISSIONS)),
+    ('missionScripts', MISSION_SCRIPTS),
+    ('items', ITEMS),
+    ('research', RESEARCH),
+    ('ufopaedia', ARTICLES),
+    ('extraSounds', '  - type: BATTLE.CAT\n    files:\n' +
+     '\n'.join('      %d: %s' % (SOUND_BASE + i, f) for i, f in enumerate(SOUND_FILES))),
+    ('extraStrings', '\n'.join('  - type: %s\n    strings:\n' % lang +
+                               '\n'.join('      %s: "%s"' % (k, v.replace('"', '\\"')) for k, v in STRINGS.items())
+                               for lang in ('en-US', 'en-GB'))),
+]
+out = HEADER + ''.join('\n%s:\n%s\n' % s for s in sections)
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 with open(out_path, 'w', encoding='utf-8') as f:
     f.write(out)
