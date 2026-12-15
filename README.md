@@ -10,6 +10,7 @@ They also work in vanilla OpenXcom unless noted.
 | `Fire_Overhaul` | Power-scaled incendiary damage, certain ignition (also on stepping into fire), AI that leaves and routes around fire, fire that climbs, incendiary blasts that reach farther than their HE counterparts (but hurt less) and spread out past doorways, green grass that only carries a fire a few tiles, Cyberdiscs that explode when fire kills them, burning Sectoids and Snakemen that flee and burning Mutons that charge. Load after `Incendiary_Grenade`. | `fire-improvements` OXCE build |
 | `Building_Collapse` | Terrain left without support falls: blow out a building's ground floor (or burn it out) and the floors above come down, hurting whoever is on or under them; tree crowns and lamp heads fall with their trunk. | `fire-improvements` OXCE build |
 | `TFTD_Terror_Sites` | Terror from the Deep's port and island maps as UFO terror sites (1 in 5 each), and from month 3 its two-stage cargo ship and cruise liner attacks on the shipping lanes; UFO aliens, weapons and civilians throughout; TFTD's own footstep and door sounds on its terrain. | Your own copy of TFTD (see below) |
+| `Mars_Ruins` | Phase 0 of a Mars campaign, look test so far: TFTD's sunken cities (Mu, Atlantis), artefact site and T'leth as ancient Martian ruins, recoloured to rust and sandstone, as 8 mission maps with UFO's Cydonia garrison. Nothing spawns them in a campaign yet. | Your own copy of TFTD (see below) |
 | `UFO_Interior_Breach` | High explosive packs blow open UFO interior walls and doors (interior capped at armour 80, packs hit terrain at 0.8: 88 on their own tile, 80 one tile out); the hull (100) still holds. Heavy lasers hit terrain at 0.68 (a shot does what stock heavy plasma does: about 12% to break an interior wall); heavy plasma at 0.57 (about 28%, still never the hull). Mars and Cydonia interior walls share the cap. | OXCE |
 
 `Fire_Overhaul` is the ruleset half of the fire changes; the engine half lives on the
@@ -32,7 +33,7 @@ repository. Make them once from your copy of UFO (needs Python 3 and Pillow):
 
 This writes `Incendiary_Grenade/Resources/`, which the mod needs.
 
-## TFTD_Terror_Sites: importing the maps
+## TFTD_Terror_Sites and Mars_Ruins: importing the maps
 
 The TFTD map files are not in this repository. Copy them in from your own Terror from the Deep:
 
@@ -43,5 +44,9 @@ terrain, maps and routes (port, island, cargo ship, cruise liner), recolours the
 night shading bands), merges TFTD's minimap tiles into a copy of `GEODATA/SCANG.DAT`, and copies TFTD's
 footstep and door sounds into `SOUND/`. The terrain sounds need the fire-improvements OXCE build (terrain keys
 `walkOffset`, `doorSound`, `slidingDoorSound`); other builds play UFO's sounds on these maps.
-The rules themselves are generated from OXCE's UFO and TFTD rulesets by `tools/gen_tftd_rules.py`.
-`--preview PORT01,ISLAND1` writes a PNG comparing the original and recoloured sprites (needs Pillow).
+The same run fills `Mars_Ruins`: its terrain sets (named `MR_` + the TFTD name) are recoloured to rust and
+sandstone, using only UFO's brown, orange and sandstone palette bands. Both mods get the same merged
+`LOFTEMPS.DAT` and `SCANG.DAT`, so they can be loaded together in any order.
+The rules themselves are generated from OXCE's UFO and TFTD rulesets by `tools/gen_tftd_rules.py` and
+`tools/gen_mars_rules.py`.
+`--preview PORT01,ISLAND1` (add `--tint mars` for the Mars colours) writes a PNG comparing the original and recoloured sprites (needs Pillow).

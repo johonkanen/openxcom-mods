@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Copy the Terror from the Deep terror maps into the TFTD_Terror_Sites mod, from your own copy of TFTD.
 
-    python3 tools/tftd_import.py --tftd <TFTD data folder> --ufo <UFO data folder> [--mod TFTD_Terror_Sites]
+    python3 tools/tftd_import.py --tftd <TFTD data folder> --ufo <UFO data folder>
+
+Fills every mod in MODS below that is in this repository: TFTD_Terror_Sites (terror maps, plain recolour) and
+Mars_Ruins (ruins, recoloured to rust and sandstone; its terrain sets carry an MR_ prefix, so they are files of
+their own next to the TFTD_Terror_Sites ones).
 
 <TFTD data folder> holds TFTD's TERRAIN, MAPS, ROUTES, GEODATA and UFOGRAPH folders (Steam: the TFD folder
 inside "X-COM Terror from the Deep"); <UFO data folder> the same for UFO: Enemy Unknown. Nothing from TFTD
@@ -18,6 +22,8 @@ What it does, for every terrain set and map block the mod's rules name:
   - SOUND/TFTD_*.wav: TFTD's footstep and door sounds, from SOUND/SAMPLE.CAT; the terrains play them through the
     rules' walkOffset, doorSound and slidingDoorSound (UFO terrain keeps UFO's sounds).
   - BLANKS is UFO's own (it must have the same number of entries as TFTD's, or the maps would shift).
+  - LOFTEMPS.DAT and SCANG.DAT are one merged table for all the mods, written identically into each, so the
+    mods can be loaded together in any order.
 """
 import argparse
 import os
@@ -35,6 +41,8 @@ FOOTSTEP_OFFSET = 52      # MCD footstep type: sounds 2*type and 2*type+1 from t
 TFTD_BATTLE_SAMPLE = 49
 TFTD_DOOR, TFTD_SLIDING_DOOR = 47, 46   # xcom2 doorSound and slidingDoorSound
 FOOTSTEP_TYPES = 7        # the mod's rules reserve sounds for footstep types 0-6, then the two doors
+# mod folder: (prefix of its terrain set names in front of the TFTD name, palette tint)
+MODS = {'TFTD_Terror_Sites': ('', None), 'Mars_Ruins': ('MR_', 'mars')}
 
 
 def find(root, *parts):
@@ -120,6 +128,23 @@ def lbm_palette(path):
     sys.exit(path + ': no CMAP chunk')
 
 
+def tint_mars(pal):
+    """TFTD's sea blues and greens as Martian rust and sandstone: each colour keeps its brightness and takes a
+    warm hue (mostly), so the shading bands still match UFO bands of the same steps."""
+    out = []
+    for r, g, b in pal:
+        lum = 0.3 * r + 0.59 * g + 0.11 * b
+        warm = (min(255, lum * 1.3 + 8), lum * 0.62, lum * 0.3)
+        out.append(tuple(int(0.9 * w + 0.1 * o) for w, o in zip(warm, (r, g, b))))
+    return out
+
+
+TINTS = {None: lambda pal: pal, 'mars': tint_mars}
+# UFO bands a tint may use (whole bands, so night shading stays right): Mars gets the browns, oranges and the
+# pinkish sandstone band only (UFO's own Mars ground is 90% band 1)
+TINT_BANDS = {None: range(15), 'mars': (1, 5, 6, 10)}
+
+
 def dist(a, b):
     """'Redmean' colour distance (squared), cheap and closer to the eye than plain RGB."""
     rm = (a[0] + b[0]) / 2
@@ -132,19 +157,19 @@ def shade(i, s):
     return (i & 0xF0) | min(15, (i & 0x0F) + s)
 
 
-def colour_map(src, dst):
+def colour_map(src, dst, bands=range(15)):
     """Index map src palette -> dst palette that keeps 16-colour shading bands together, so the colours stay
     right from day (shade 0) to night (shade 15): a TFTD band is matched to the UFO band and offset whose
     colours AND darker shades are closest. Never maps to 0 (transparent), 254/255 (PCK control codes) or the
     240+ greys OXCE overwrites."""
-    usable = list(range(1, 240))
+    usable = [j for j in range(1, 240) if j // 16 in bands]
     nearest = {i: min(usable, key=lambda j: dist(src[i], dst[j])) for i in range(1, 256)}
     shades = (0, 0, 2, 4, 6, 8, 11, 15)  # daylight counted twice: it matters most
     mapping = [0] * 256
     report = []
     for band in range(16):
         best = None
-        for ub in range(15):  # UFO bands 0-14 (15 holds the greys)
+        for ub in bands:  # UFO bands 0-14 (15 holds the greys)
             for shift in range(-8, 9):
                 err = 0
                 for k in range(16):
@@ -310,25 +335,26 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--tftd', required=True)
     ap.add_argument('--ufo', required=True)
-    here = os.path.dirname(os.path.abspath(__file__))
-    ap.add_argument('--mod', default=os.path.join(here, '..', 'TFTD_Terror_Sites'))
-    ap.add_argument('--preview', metavar='SET[,SET...]', help='only write tftd_preview.png comparing colours of these terrain sets (needs Pillow)')
+    ap.add_argument('--preview', metavar='SET[,SET...]', help='only write tftd_preview.png comparing colours of these TFTD terrain sets (needs Pillow)')
+    ap.add_argument('--tint', choices=[t for t in TINTS if t], help='with --preview: the tint to preview')
     a = ap.parse_args()
-    mod = os.path.abspath(a.mod)
-    sets, blocks = mod_lists(need(mod, 'TFTD_Terror_Sites.rul'))
+    here = os.path.dirname(os.path.abspath(__file__))
 
     ufo_pal = ufo_battlescape_palette(a.ufo)
     tftd_pal = lbm_palette(need(a.tftd, 'UFOGRAPH', 'D0.LBM'))
-    mapping, report = colour_map(tftd_pal, ufo_pal)
-    day, night = night_error(tftd_pal, ufo_pal, mapping)
-    print('palette: TFTD band -> UFO band (shift, colours that fell back to nearest):')
-    print('  ' + ', '.join('%d->%d(%+d,%d)' % r for r in report))
-    print('  mean colour error day %.0f, night (shade 10) %.0f (0 = exact; ~1000 = barely visible)' % (day, night))
+    mappings = {}
+    for tint in TINTS:
+        mapping, report = colour_map(TINTS[tint](tftd_pal), ufo_pal, TINT_BANDS[tint])
+        mappings[tint] = mapping
+        day, night = night_error(TINTS[tint](tftd_pal), ufo_pal, mapping)
+        print('palette%s: TFTD band -> UFO band (shift, colours that fell back to nearest):' % (' (tint %s)' % tint if tint else ''))
+        print('  ' + ', '.join('%d->%d(%+d,%d)' % r for r in report))
+        print('  mean colour error day %.0f, night (shade 10) %.0f (0 = exact; ~1000 = barely visible)' % (day, night))
     if a.preview:
         sheets = [(s, decode_pck(read(need(a.tftd, 'TERRAIN', s + '.PCK')), read(need(a.tftd, 'TERRAIN', s + '.TAB'))))
                   for s in a.preview.split(',')]
         out = os.path.abspath('tftd_preview.png')
-        preview(out, sheets, tftd_pal, ufo_pal, mapping)
+        preview(out, sheets, tftd_pal, ufo_pal, mappings[a.tint])
         print('preview: ' + out)
         return
 
@@ -338,43 +364,57 @@ def main():
     tftd_scang_data = read(need(a.tftd, 'GEODATA', 'SCANG.DAT'))  # the copy OXCE loads
     tftd_scang = [tftd_scang_data[i:i + SCANG_FRAME] for i in range(0, len(tftd_scang_data), SCANG_FRAME)]
     scang = Table(read(need(a.ufo, 'GEODATA', 'SCANG.DAT')), SCANG_FRAME)
-
-    for s in sets:
-        if s == 'BLANKS':
-            n_ufo = len(read(need(a.ufo, 'TERRAIN', 'BLANKS.MCD'))) // MCD_SIZE
-            n_tftd = len(read(need(a.tftd, 'TERRAIN', 'BLANKS.MCD'))) // MCD_SIZE
-            if n_ufo != n_tftd:
-                sys.exit('BLANKS: UFO has %d entries, TFTD %d: the maps would shift' % (n_ufo, n_tftd))
-            continue
-        mcd = remap_mcd(read(need(a.tftd, 'TERRAIN', s + '.MCD')), s, tftd_lofts, lofts, tftd_scang, scang, mapping)
-        steps = max(mcd[i + FOOTSTEP_OFFSET] for i in range(0, len(mcd), MCD_SIZE))
-        if steps >= FOOTSTEP_TYPES:
-            sys.exit('%s uses footstep type %d: raise FOOTSTEP_TYPES here and in gen_tftd_rules.py' % (s, steps))
-        write(os.path.join(mod, 'TERRAIN', s + '.MCD'), mcd)
-        write(os.path.join(mod, 'TERRAIN', s + '.PCK'), remap_pck(read(need(a.tftd, 'TERRAIN', s + '.PCK')), mapping))
-        write(os.path.join(mod, 'TERRAIN', s + '.TAB'), read(need(a.tftd, 'TERRAIN', s + '.TAB')))
-        print('terrain %-8s %3d objects' % (s, len(mcd) // MCD_SIZE))
-    for b in blocks:
-        write(os.path.join(mod, 'MAPS', b + '.MAP'), read(need(a.tftd, 'MAPS', b + '.MAP')))
-        rmp = find(a.tftd, 'ROUTES', b + '.RMP')
-        if rmp:
-            write(os.path.join(mod, 'ROUTES', b + '.RMP'), read(rmp))
-        else:
-            print('warning: no route file for ' + b)
-    loft_path = os.path.join(mod, 'TERRAIN', 'LOFTEMPS.DAT')
-    if len(lofts.entries) > lofts.ufo_count:
-        write(loft_path, lofts.data())
-    elif os.path.exists(loft_path):
-        os.remove(loft_path)  # UFO's own shapes cover these maps: leave the game's LOFTEMPS alone
-    write(os.path.join(mod, 'GEODATA', 'SCANG.DAT'), scang.data())
     cat = read(need(a.tftd, 'SOUND', 'SAMPLE.CAT'))
     entries = cat_entries(cat)
-    for name, index in sound_files():
-        write(os.path.join(mod, *name.split('/')), tftd_wav(cat, entries[TFTD_BATTLE_SAMPLE + index]))
-    print('sounds: %d footsteps, 2 doors' % (2 * FOOTSTEP_TYPES))
-    print('map blocks: %d; LOFTEMPS %d UFO + %d TFTD entries; SCANG %d UFO + %d TFTD frames'
-          % (len(blocks), lofts.ufo_count, len(lofts.entries) - lofts.ufo_count, scang.ufo_count, len(scang.entries) - scang.ufo_count))
-    print('done: ' + mod)
+
+    mods = []
+    for name, (prefix, tint) in MODS.items():
+        mod = os.path.abspath(os.path.join(here, '..', name))
+        if not os.path.isdir(mod):
+            continue
+        mods.append(mod)
+        mapping = mappings[tint]
+        sets, blocks = mod_lists(need(mod, name + '.rul'))
+        for s in sets:
+            if s == 'BLANKS':
+                n_ufo = len(read(need(a.ufo, 'TERRAIN', 'BLANKS.MCD'))) // MCD_SIZE
+                n_tftd = len(read(need(a.tftd, 'TERRAIN', 'BLANKS.MCD'))) // MCD_SIZE
+                if n_ufo != n_tftd:
+                    sys.exit('BLANKS: UFO has %d entries, TFTD %d: the maps would shift' % (n_ufo, n_tftd))
+                continue
+            if not s.startswith(prefix):
+                sys.exit('%s: terrain set %s should start with %s' % (name, s, prefix))
+            src = s[len(prefix):]
+            mcd = remap_mcd(read(need(a.tftd, 'TERRAIN', src + '.MCD')), src, tftd_lofts, lofts, tftd_scang, scang, mapping)
+            steps = max(mcd[i + FOOTSTEP_OFFSET] for i in range(0, len(mcd), MCD_SIZE))
+            if steps >= FOOTSTEP_TYPES:
+                sys.exit('%s uses footstep type %d: raise FOOTSTEP_TYPES here and in the rules generators' % (src, steps))
+            write(os.path.join(mod, 'TERRAIN', s + '.MCD'), mcd)
+            write(os.path.join(mod, 'TERRAIN', s + '.PCK'), remap_pck(read(need(a.tftd, 'TERRAIN', src + '.PCK')), mapping))
+            write(os.path.join(mod, 'TERRAIN', s + '.TAB'), read(need(a.tftd, 'TERRAIN', src + '.TAB')))
+            print('%s: terrain %-12s %3d objects' % (name, s, len(mcd) // MCD_SIZE))
+        for b in blocks:
+            write(os.path.join(mod, 'MAPS', b + '.MAP'), read(need(a.tftd, 'MAPS', b + '.MAP')))
+            rmp = find(a.tftd, 'ROUTES', b + '.RMP')
+            if rmp:
+                write(os.path.join(mod, 'ROUTES', b + '.RMP'), read(rmp))
+            else:
+                print('warning: no route file for ' + b)
+        for fname, index in sound_files():
+            write(os.path.join(mod, *fname.split('/')), tftd_wav(cat, entries[TFTD_BATTLE_SAMPLE + index]))
+        print('%s: %d map blocks, sounds: %d footsteps, 2 doors' % (name, len(blocks), 2 * FOOTSTEP_TYPES))
+
+    # one merged table for all the mods: identical files, so any load order works
+    for mod in mods:
+        loft_path = os.path.join(mod, 'TERRAIN', 'LOFTEMPS.DAT')
+        if len(lofts.entries) > lofts.ufo_count:
+            write(loft_path, lofts.data())
+        elif os.path.exists(loft_path):
+            os.remove(loft_path)  # UFO's own shapes cover these maps: leave the game's LOFTEMPS alone
+        write(os.path.join(mod, 'GEODATA', 'SCANG.DAT'), scang.data())
+    print('LOFTEMPS %d UFO + %d TFTD entries; SCANG %d UFO + %d TFTD frames'
+          % (lofts.ufo_count, len(lofts.entries) - lofts.ufo_count, scang.ufo_count, len(scang.entries) - scang.ufo_count))
+    print('done: ' + ', '.join(mods))
 
 
 if __name__ == '__main__':
