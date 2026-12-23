@@ -165,7 +165,23 @@ EVENTS = '''  - name: STR_CYDONIA_LOCATED_EVENT
     description: STR_CYDONIA_LOCATED_EVENT_DESCRIPTION
     background: BACK13.SCR
     timer: 60
-    adhocMissionScriptTags: [CYDONIA]'''
+    adhocMissionScriptTags: [CYDONIA]
+  - name: STR_RUINS_REVEALED_EVENT       # an alien interrogated on Mars: every ruin is on the map
+    description: STR_RUINS_REVEALED_EVENT_DESCRIPTION
+    background: BACK13.SCR
+  - name: STR_RUINS_CAPTURED_EVENT       # a crew lands at a ruin without aliens: the loot, sent to the base
+    description: STR_RUINS_CAPTURED_EVENT_DESCRIPTION
+    background: BACK13.SCR
+    points: 100
+    everyMultiItemList:
+      STR_ALIEN_ALLOYS: 30
+      STR_MARTIAN_GLYPH_TABLET: 1
+    randomMultiItemList:                 # one of these
+      - {STR_PLASMA_PISTOL: 4, STR_PLASMA_PISTOL_CLIP: 12, STR_ALIEN_ALLOYS: 20}
+      - {STR_PLASMA_RIFLE: 3, STR_PLASMA_RIFLE_CLIP: 9}
+      - {STR_HEAVY_PLASMA: 2, STR_HEAVY_PLASMA_CLIP: 6}
+      - {STR_SMALL_LAUNCHER: 1, STR_STUN_BOMB: 6, STR_ALIEN_GRENADE: 6}
+      - {STR_PLASMA_RIFLE: 1, STR_PLASMA_RIFLE_CLIP: 3, STR_HEAVY_PLASMA: 1, STR_HEAVY_PLASMA_CLIP: 3, STR_ALIEN_GRENADE: 4}'''
 
 MISSION_SCRIPTS = '''  - type: martianRuins         # on Mars: a ruin site every month until the shield key
     missionWeights:
@@ -261,7 +277,9 @@ RESEARCH = '''  - name: STR_MARS_EXODUS        # finishing it starts the exodus 
     points: 50
     dependencies:
       - STR_MARTIAN_KEYSTONE
-  - name: STR_CYDONIA_OR_BUST     # stock: Commander only; now also the shield key from the ruins
+  - name: STR_COMMANDER_PLUS      # stock: opens Cydonia or Bust at once, also on Earth, where it would be wasted
+    unlocks: []
+  - name: STR_CYDONIA_OR_BUST     # on Mars it is granted by entering any ruin or interrogating a commander (see exodus:)
     spawnedEvent: STR_CYDONIA_LOCATED_EVENT   # ...and it finds Cydonia on the Mars map
     dependencies:
       - STR_COMMANDER_PLUS
@@ -296,7 +314,7 @@ STRINGS = {
     'STR_CYDONIA_SHIELD_KEY': 'Cydonia Shield Key',
     'STR_MARTIAN_GLYPH_TABLET_UFOPEDIA': 'The tablets are not alien. They were carved by a people who lived on Mars long before the aliens came, and who built outposts on Earth: the ruins the aliens are digging up. Read together, the glyphs are a map. They point to a step pyramid, the largest of the outposts, and to something sealed in the vault beneath it.',
     'STR_MARTIAN_KEYSTONE_UFOPEDIA': 'The keystone from the pyramid vault is a lattice of crystal and metal that still holds a charge. Its pattern repeats in the alien signals from Cydonia: the builders of the pyramid sealed the place the aliens now use as their base, and this stone was one of its keys.',
-    'STR_CYDONIA_SHIELD_KEY_UFOPEDIA': 'From the keystone we can rebuild the code that opens the ancient shield around Cydonia. With it, a craft can land at the alien base without being destroyed on approach. The way to Mars is open.',
+    'STR_CYDONIA_SHIELD_KEY_UFOPEDIA': 'The keystone is one of the keys to the ancient shield around Cydonia. The aliens dug through the ruins to find it before we did. Without it they cannot raise the shield again, and they have given up the ruins.',
     'STR_MARS_EXODUS': 'Exodus to Mars',
     'STR_MARS_EXODUS_UFOPEDIA': 'The war on Earth cannot be won from Earth. The Council has agreed to the last plan left: X-COM leaves. Every soldier, scientist and engineer, every craft and every crate in our stores goes to Mars, to a base within reach of the alien stronghold, while Earth holds the line as long as it can. There is no coming back: the bases on Earth are abandoned.',
     'STR_EXODUS': 'EXODUS TO MARS',
@@ -309,11 +327,16 @@ STRINGS = {
     'STR_EARTH_HAS_FALLEN_DESCRIPTION': 'The last cities have gone silent. Earth belongs to the aliens, and X-COM on Mars is alone.',
     'STR_EARTH_FALLS_IN_DAYS': 'Earth can hold out for {0} more days.',
     'STR_EARTH_COUNCIL': 'Earth Council',
+    'STR_RUINS_FOUND': 'ANCIENT RUINS FOUND{NEWLINE}NO ALIEN ACTIVITY',
+    'STR_RUINS_REVEALED_EVENT': 'MARTIAN RUINS',
+    'STR_RUINS_REVEALED_EVENT_DESCRIPTION': 'The prisoner knows the old colony. Its ruins are now marked on our map. Reach them before the aliens do: ruins without aliens are ours to take.',
+    'STR_RUINS_CAPTURED_EVENT': 'RUINS CAPTURED',
+    'STR_RUINS_CAPTURED_EVENT_DESCRIPTION': 'No aliens here. Our soldiers walked through halls buried for millennia and found alien alloys, weapons that still work and a carved tablet. Everything is on its way to our base. One carving is everywhere on the walls: a face, and the hills around it.',
     'STR_MARS_CYDONIA_MISSION': 'Cydonia',
     'STR_CYDONIA_SITE': 'Cydonia',
     'STR_CYDONIA_LOCATED': 'THE ALIEN STRONGHOLD{NEWLINE}AT CYDONIA',
     'STR_CYDONIA_LOCATED_EVENT': 'CYDONIA',
-    'STR_CYDONIA_LOCATED_EVENT_DESCRIPTION': 'With the shield key we can see through the ancient defences at Cydonia Mensae: the alien stronghold is marked on our map. Send our best team in a fully armed craft. There will be no second chance.',
+    'STR_CYDONIA_LOCATED_EVENT_DESCRIPTION': 'Everything points to one place: Cydonia Mensae. The alien stronghold is marked on our map. Send our best team in a fully armed craft. There will be no second chance.',
 }
 STRINGS.update(mars_globe.REGION_STRINGS)
 STRINGS.update(mars_globe.SPOT_STRINGS)
@@ -322,6 +345,16 @@ EXODUS = '\n'.join([
     '  research: STR_MARS_EXODUS',
     '  earthDays: 180              # Earth holds out this long with every country still on X-COM\'s side...',
     '  earthDaysMin: 30            # ...proportionally less with fewer, never less than this',
+    '  finalSiteResearch: STR_CYDONIA_OR_BUST # granted by entering any ruin (fought or not) or interrogating a commander on Mars',
+    '  ruins:                      # hidden at random on Mars; crafts in flight find them, any alien interrogated there tells of them all',
+    '    count: 8',
+    '    sites:                    # a ruins mission occupies one of them, as long as there are any',
+    '      STR_MARTIAN_RUINS_MU: STR_MARS_RUINS_MU',
+    '      STR_MARTIAN_RUINS_ATLAN: STR_MARS_RUINS_ATLAN',
+    '    sightRange: 1000          # nautical miles; up to 50% every 10 minutes, less with distance',
+    '    foundAlert: STR_RUINS_FOUND',
+    '    captureEvent: STR_RUINS_CAPTURED_EVENT',
+    '    revealEvent: STR_RUINS_REVEALED_EVENT',
     '  geoscapeBand: %d             # this geoscape palette band is rust while on Mars (Earth\'s greens are not shown)' % mars_globe.MARS_BAND,
     '  geoscapeColors:',
 ] + ['    - [%d, %d, %d]' % c for c in mars_globe.MARS_COLORS] + [
@@ -332,7 +365,7 @@ EXODUS = '\n'.join([
     ('STR_LIVING_QUARTERS', 3, 2), ('STR_LIVING_QUARTERS', 1, 2), ('STR_LIVING_QUARTERS', 4, 2), ('STR_LIVING_QUARTERS', 1, 1),
     ('STR_GENERAL_STORES', 2, 3), ('STR_GENERAL_STORES', 0, 3), ('STR_GENERAL_STORES', 2, 4),
     ('STR_LABORATORY', 3, 3), ('STR_LABORATORY', 5, 2), ('STR_LABORATORY', 4, 1),
-    ('STR_WORKSHOP', 4, 3), ('STR_WORKSHOP', 5, 3), ('STR_SMALL_RADAR_SYSTEM', 1, 3)]] + [
+    ('STR_WORKSHOP', 4, 3), ('STR_WORKSHOP', 5, 3), ('STR_SMALL_RADAR_SYSTEM', 1, 3), ('STR_ALIEN_CONTAINMENT', 0, 2)]] + [
     '  globe:',
     '    textureSet: MARSTEX.DAT     # made by tools/tftd_import.py from UFO\'s globe textures',
     '    oceanPalette: %d             # no oceans: what shows between polygons is rust too' % mars_globe.MARS_BAND,
@@ -360,11 +393,13 @@ HEADER = """# Mars Ruins: the Mars campaign. Needs the fire-improvements OXCE bu
 #   abandoned, everyone and everything moves to one new base on Mars (placed like the first base), and Earth
 #   holds out for 180 days (less if countries have already left X-COM); when it falls, the game is lost.
 #   The Earth Council funds X-COM on Mars, as Earth's countries did.
-#   On Mars: UFO patrols, and a ruin site every month (Mu or Atlantis map) at named places; a win brings a
-#   Martian Glyph Tablet -> researched: a step pyramid every month -> the surface (artefact site map), then the
-#   vault (crypt map); a win brings the Martian Keystone -> researched: Cydonia Shield Key -> Cydonia or Bust
-#   (which now needs the shield key as well as the Commander) -> Cydonia appears on the Mars map at Cydonia
-#   Mensae: UFO's own two-stage final mission, flown to like any site. Alien bases go up on Mars too.
+#   On Mars: UFO patrols, alien bases, and 8 ruins hidden at random. Crafts in flight find them, and any alien
+#   interrogated on Mars gives them all away. A crew landing at an empty ruin takes it without a battle (alloys,
+#   weapons, a glyph tablet). Every month the aliens occupy one of the ruins (Mu or Atlantis map): a battle.
+#   Entering any ruin, fought or not, or interrogating a commander on Mars finds Cydonia (Cydonia or Bust): it
+#   appears on the Mars map at Cydonia Mensae: UFO's own two-stage final mission, flown to like any site.
+#   Optional: glyph tablet researched -> a step pyramid every month: the surface (artefact site map), then the
+#   vault (crypt map) -> Martian Keystone -> Cydonia Shield Key, after which the aliens leave the ruins alone.
 """
 
 sections = [
