@@ -452,6 +452,8 @@ def main():
             print('%s: %d map blocks, sounds: %d footsteps, 2 doors' % (name, len(blocks), 2 * FOOTSTEP_TYPES))
         if name == 'Mars_Ruins':
             mars_globe_textures(a.ufo, mod)
+            import mars_aliens
+            mars_aliens.run(sys.modules[__name__], a.tftd, a.ufo, mod, mappings, tftd_pal, ufo_pal)
 
     # one merged table for all the mods: identical files, so any load order works
     for mod in mods:

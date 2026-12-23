@@ -7,13 +7,14 @@ Phase 0 of the Mars campaign: TFTD's sunken cities (Mu, Atlantis), artefact site
 as ancient Martian ruins, with the missions and research that lead to Cydonia. The terrain sets are renamed
 with an MR_ prefix (tools/tftd_import.py copies them in, repainted by tools/mars_ruins_art.py, as different files
 from the TFTD_Terror_Sites ones); the map scripts come from TFTD; the aliens are UFO's terror squads (ruins)
-and Cydonia garrison (pyramid).
+and the old colony's guardians, from TFTD (pyramid, see mars_alien_rules.py).
 """
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mars_alien_rules  # noqa: E402
 import mars_globe  # noqa: E402
 
 std = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'OXCE', 'bin', 'standard')
@@ -48,7 +49,6 @@ terrains_tftd = text('xcom2', 'terrains.rul')
 scripts_tftd = text('xcom2', 'mapScripts.rul')
 deploy_ufo = text('xcom1', 'alienDeployments.rul')
 missions_ufo = text('xcom1', 'alienMissions.rul')
-cydonia_data = data_block(entry(deploy_ufo, 'type', 'STR_MARS_CYDONIA_LANDING'))
 terror_data = data_block(entry(deploy_ufo, 'type', 'STR_TERROR_MISSION'))
 race_weights = re.search(r'^    raceWeights:\n(?:      .*\n)+', entry(missions_ufo, 'type', 'STR_ALIEN_TERROR') + '\n',
                          re.M).group(0).rstrip('\n')
@@ -110,12 +110,12 @@ VAULT = ['    shade: 15',
          '    missionBountyItem: STR_MARTIAN_KEYSTONE',
          briefing('STR_MARTIAN_PYRAMID_VAULT', 'STR_MARTIAN_PYRAMID_VAULT_BRIEFING')]
 
-# the ruins: UFO's terror squad (terrorists included) without civilians; the pyramid: the Cydonia garrison
+# the ruins: UFO's terror squad (terrorists included) without civilians; the pyramid: the old colony's guardians
 DEPLOYMENTS = [
     deployment('STR_MARS_RUINS_MU', terror_data, 'MARS_MU', 'DEFAULT', (50, 50, 4), RUINS),
     deployment('STR_MARS_RUINS_ATLAN', terror_data, 'MARS_ATLAN', 'DEFAULT', (50, 50, 4), RUINS),
-    deployment('STR_MARS_PYRAMID_P1', cydonia_data, 'MARS_ALART', 'ARTIFACT_P1', (50, 50, 4), PYRAMID),
-    deployment('STR_MARS_PYRAMID_P2', cydonia_data, 'MARS_CRYPT', 'TLETH_P2_P3', (60, 60, 2), VAULT),
+    deployment('STR_MARS_PYRAMID_P1', mars_alien_rules.PYRAMID, 'MARS_ALART', 'ARTIFACT_P1', (50, 50, 4), PYRAMID),
+    deployment('STR_MARS_PYRAMID_P2', mars_alien_rules.VAULT, 'MARS_CRYPT', 'TLETH_P2_P3', (60, 60, 2), VAULT),
 ]
 
 # the exodus world: the Mars map (MOLA elevation), its regions and the Earth Council that funds X-COM there
@@ -311,10 +311,10 @@ STRINGS = {
     'STR_MARTIAN_RUINS_DETECTED': 'ALIEN ACTIVITY AT{NEWLINE}ANCIENT RUINS',
     'STR_MARTIAN_RUINS_BRIEFING': "The aliens are digging in ruins far older than any city around them. The carvings match those in the alien records of Mars. Eliminate the aliens and recover whatever they came for: a carved tablet is lying somewhere in these ruins. If we have to retreat, a soldier can carry it back. To abort, return your soldiers to the transport and click on the 'Abort Mission' icon.",
     'STR_MARTIAN_PYRAMID': 'Martian Pyramid',
-    'STR_MARTIAN_PYRAMID_DETECTED': 'ALIENS GUARD{NEWLINE}A STEP PYRAMID',
-    'STR_MARTIAN_PYRAMID_BRIEFING': 'A step pyramid, the largest building of the old colony, and the aliens hold it in strength. Clear the surface; the way down to the vault is inside the pyramid. If we fail, the pyramid will still be here, and so will they.',
+    'STR_MARTIAN_PYRAMID_DETECTED': 'A STEP PYRAMID,{NEWLINE}STILL GUARDED',
+    'STR_MARTIAN_PYRAMID_BRIEFING': 'A step pyramid, the largest building of the old colony. Even the invaders keep out of it: the guards its builders left behind are still at their posts. Clear the surface; the way down to the vault is inside the pyramid. If we fail, the pyramid will still be here, and so will they.',
     'STR_MARTIAN_PYRAMID_VAULT': 'The Vault',
-    'STR_MARTIAN_PYRAMID_VAULT_BRIEFING': 'The vault under the pyramid. Whatever the aliens are guarding down here is the key to Cydonia. Eliminate all aliens on this level.',
+    'STR_MARTIAN_PYRAMID_VAULT_BRIEFING': 'The vault under the pyramid. The builders of the colony never left it, and neither did the things they made to keep watch. What they guard down here is the key to Cydonia. Eliminate all aliens on this level.',
     'STR_MARS_RUINS_MU': 'MARTIAN RUINS',
     'STR_MARS_RUINS_ATLAN': 'MARTIAN RUINS',
     'STR_MARS_PYRAMID_P1': 'MARTIAN PYRAMID',
@@ -409,9 +409,10 @@ EXODUS = '\n'.join([
     '    polygons:                   # %d polygons from NASA\'s MOLA elevation data (tools/mars_globe.py)' % len(MARS_POLYGONS),
 ] + MARS_POLYGONS)
 
+ALIEN_BIG, ALIEN_FLOOR, ALIEN_PICTURES = mars_alien_rules.sprites()
 EXTRA_SPRITES = '\n'.join(['  - type: BIGOBS.PCK            # the glyph tablet, drawn by tools/mars_tablet_sprites.py',
-                            '    width: 32', '    height: 48', '    files:', '      100: Sprites/TABLET_BIG.png',
-                            '  - type: FLOOROB.PCK', '    width: 32', '    height: 40', '    files:', '      100: Sprites/TABLET_FLOOR.png',
+                            '    width: 32', '    height: 48', '    files:', '      100: Sprites/TABLET_BIG.png'] + ALIEN_BIG + [
+                            '  - type: FLOOROB.PCK', '    width: 32', '    height: 40', '    files:', '      100: Sprites/TABLET_FLOOR.png'] + ALIEN_FLOOR + ALIEN_PICTURES + [
                            '  - type: MARSTEX.DAT          # the Mars globe textures, made by tools/tftd_import.py',
                             '    width: 32', '    height: 32', '    files:'] +
                            ['      %d: Resources/MarsGlobe/MARSTEX_%02d.png' % (i, i) for i in range(3 * len(mars_globe.TEXTURE_SOURCES))])
@@ -437,6 +438,8 @@ HEADER = """# Mars Ruins: the Mars campaign. Needs the fire-improvements OXCE bu
 #     glyph tablet -> researched: the pyramid is found -> surface and vault won: a keystone
 #     a navigator or leader interrogated on Mars -> the pyramid is found -> a keystone
 #     a commander interrogated on Mars (alien base, or defending ours) -> a keystone, no pyramid
+#   The pyramid's garrison is the old colony's own (from TFTD): Tasoth and a Triscene above, Aquatoids, Bio-Drones
+#   and Tentaculats in the vault.
 #   Cydonia is on the map once the pyramid is found or a commander talks, but shielded until the keystone is
 #   researched: UFO's own two-stage final mission. Without a ruin entered for six weeks the aliens attack the base.
 """
@@ -451,13 +454,16 @@ sections = [
     ('missionScripts', MISSION_SCRIPTS),
     ('adhocScripts', ADHOC_SCRIPTS),
     ('events', EVENTS),
-    ('items', ITEMS),
-    ('research', RESEARCH),
-    ('ufopaedia', ARTICLES),
+    ('units', mars_alien_rules.units()),
+    ('armors', mars_alien_rules.armors()),
+    ('items', ITEMS + '\n' + mars_alien_rules.items()),
+    ('research', RESEARCH + '\n' + mars_alien_rules.research()),
+    ('ufopaedia', ARTICLES + '\n' + mars_alien_rules.articles()),
     ('exodus', EXODUS),
     ('extraSprites', EXTRA_SPRITES),
+    ('extraSounds', mars_alien_rules.sounds()),
     ('extraStrings', '\n'.join('  - type: %s\n    strings:\n' % lang +
-                               '\n'.join('      %s: "%s"' % (k, v.replace('"', '\\"')) for k, v in STRINGS.items())
+                               '\n'.join('      %s: "%s"' % (k, v.replace('"', '\\"')) for k, v in dict(STRINGS, **mars_alien_rules.STRINGS).items())
                                for lang in ('en-US', 'en-GB'))),
 ]
 out = HEADER + ''.join('\n%s:\n%s\n' % s for s in sections)

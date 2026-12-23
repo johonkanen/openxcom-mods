@@ -19,6 +19,8 @@
 #     glyph tablet -> researched: the pyramid is found -> surface and vault won: a keystone
 #     a navigator or leader interrogated on Mars -> the pyramid is found -> a keystone
 #     a commander interrogated on Mars (alien base, or defending ours) -> a keystone, no pyramid
+#   The pyramid's garrison is the old colony's own (from TFTD): Tasoth and a Triscene above, Aquatoids, Bio-Drones
+#   and Tentaculats in the vault.
 #   Cydonia is on the map once the pyramid is found or a commander talks, but shielded until the keystone is
 #   researched: UFO's own two-stage final mission. Without a ruin entered for six weeks the aliens attack the base.
 
@@ -536,67 +538,37 @@ alienDeployments:
       textOffset: 34
       music: GMNEWMAR
   - type: STR_MARS_PYRAMID_P1
-    data:
-      - alienRank: 5
-        lowQty: 4
-        highQty: 6
-        dQty: 0
-        percentageOutsideUfo: 60
-        itemSets:
-          -
-            - STR_PLASMA_PISTOL
-            - STR_PLASMA_PISTOL_CLIP
-          -
-            - STR_PLASMA_RIFLE
-            - STR_PLASMA_RIFLE_CLIP
-          -
-            - STR_HEAVY_PLASMA
-            - STR_HEAVY_PLASMA_CLIP
-            - STR_ALIEN_GRENADE
-      - alienRank: 1
-        lowQty: 3
-        highQty: 5
+    data:                      # fixed units, whatever race the site has
+      - customUnitType: STR_TRISCENE_TERRORIST
+        alienRank: 6
+        lowQty: 1
+        highQty: 1
         dQty: 0
         percentageOutsideUfo: 0
         itemSets:
-          -
-            - STR_PLASMA_PISTOL
-            - STR_PLASMA_PISTOL_CLIP
-          -
-            - STR_PLASMA_RIFLE
-            - STR_PLASMA_RIFLE_CLIP
-          -
-            - STR_HEAVY_PLASMA
-            - STR_HEAVY_PLASMA_CLIP
-            - STR_ALIEN_GRENADE
-      - alienRank: 0
-        lowQty: 3
-        highQty: 5
-        dQty: 0
-        percentageOutsideUfo: 0
-        itemSets:
-          -
-            - STR_PLASMA_PISTOL
-            - STR_PLASMA_PISTOL_CLIP
-          -
-            - STR_PLASMA_RIFLE
-            - STR_PLASMA_RIFLE_CLIP
-          -
-            - STR_HEAVY_PLASMA
-            - STR_HEAVY_PLASMA_CLIP
-            - STR_ALIEN_GRENADE
-      - alienRank: 6
+          - []
+          - []
+          - []
+      - customUnitType: STR_TASOTH_HIGH_GUARD
+        alienRank: 1
         lowQty: 2
-        highQty: 4
+        highQty: 3
         dQty: 0
-        percentageOutsideUfo: 100
+        percentageOutsideUfo: 0
         itemSets:
-          -
-            []
-          -
-            []
-          -
-            []
+          - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
+          - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
+          - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
+      - customUnitType: STR_TASOTH_SOLDIER
+        alienRank: 5
+        lowQty: 8
+        highQty: 11
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
+          - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
+          - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
     width: 50
     length: 50
     height: 4
@@ -614,67 +586,47 @@ alienDeployments:
       textOffset: 34
       music: GMNEWMAR
   - type: STR_MARS_PYRAMID_P2
-    data:
-      - alienRank: 5
-        lowQty: 4
-        highQty: 6
-        dQty: 0
-        percentageOutsideUfo: 60
-        itemSets:
-          -
-            - STR_PLASMA_PISTOL
-            - STR_PLASMA_PISTOL_CLIP
-          -
-            - STR_PLASMA_RIFLE
-            - STR_PLASMA_RIFLE_CLIP
-          -
-            - STR_HEAVY_PLASMA
-            - STR_HEAVY_PLASMA_CLIP
-            - STR_ALIEN_GRENADE
-      - alienRank: 1
-        lowQty: 3
-        highQty: 5
-        dQty: 0
-        percentageOutsideUfo: 0
-        itemSets:
-          -
-            - STR_PLASMA_PISTOL
-            - STR_PLASMA_PISTOL_CLIP
-          -
-            - STR_PLASMA_RIFLE
-            - STR_PLASMA_RIFLE_CLIP
-          -
-            - STR_HEAVY_PLASMA
-            - STR_HEAVY_PLASMA_CLIP
-            - STR_ALIEN_GRENADE
-      - alienRank: 0
-        lowQty: 3
-        highQty: 5
-        dQty: 0
-        percentageOutsideUfo: 0
-        itemSets:
-          -
-            - STR_PLASMA_PISTOL
-            - STR_PLASMA_PISTOL_CLIP
-          -
-            - STR_PLASMA_RIFLE
-            - STR_PLASMA_RIFLE_CLIP
-          -
-            - STR_HEAVY_PLASMA
-            - STR_HEAVY_PLASMA_CLIP
-            - STR_ALIEN_GRENADE
-      - alienRank: 6
+    data:                      # fixed units, whatever race the site has
+      - customUnitType: STR_BIODRONE_TERRORIST
+        alienRank: 6
         lowQty: 2
-        highQty: 4
+        highQty: 3
         dQty: 0
-        percentageOutsideUfo: 100
+        percentageOutsideUfo: 0
         itemSets:
-          -
-            []
-          -
-            []
-          -
-            []
+          - []
+          - []
+          - []
+      - customUnitType: STR_TENTACULAT_TERRORIST
+        alienRank: 6
+        lowQty: 1
+        highQty: 2
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          - []
+          - []
+          - []
+      - customUnitType: STR_AQUATOID_SEER
+        alienRank: 1
+        lowQty: 2
+        highQty: 2
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
+          - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
+          - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
+      - customUnitType: STR_AQUATOID_SOLDIER
+        alienRank: 5
+        lowQty: 7
+        highQty: 10
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
+          - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
+          - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
     width: 60
     length: 60
     height: 2
@@ -1415,6 +1367,290 @@ events:
       - {STR_SMALL_LAUNCHER: 1, STR_STUN_BOMB: 6, STR_ALIEN_GRENADE: 6}
       - {STR_PLASMA_RIFLE: 1, STR_PLASMA_RIFLE_CLIP: 3, STR_HEAVY_PLASMA: 1, STR_HEAVY_PLASMA_CLIP: 3, STR_ALIEN_GRENADE: 4}
 
+units:
+  - type: STR_AQUATOID_SOLDIER
+    race: STR_AQUATOID
+    rank: STR_LIVE_SOLDIER
+    stats:
+      tu: 54
+      stamina: 90
+      health: 35
+      bravery: 80
+      reactions: 63
+      firing: 58
+      throwing: 58
+      strength: 30
+      psiStrength: 40
+      psiSkill: 0
+      melee: 76
+    armor: AQUATOID_ARMOR0
+    standHeight: 16
+    kneelHeight: 12
+    value: 12
+    deathSound: 200
+    intelligence: 4
+    aggression: 2
+    energyRecovery: 30
+    fireReaction: flee
+  - type: STR_AQUATOID_SEER
+    race: STR_AQUATOID
+    rank: STR_LIVE_SEER
+    stats:
+      tu: 54
+      stamina: 90
+      health: 40
+      bravery: 80
+      reactions: 63
+      firing: 52
+      throwing: 58
+      strength: 30
+      psiStrength: 50
+      psiSkill: 40
+      melee: 76
+    armor: AQUATOID_ARMOR0
+    standHeight: 16
+    kneelHeight: 12
+    value: 20
+    deathSound: 200
+    intelligence: 7
+    aggression: 0
+    energyRecovery: 30
+    fireReaction: flee
+  - type: STR_TASOTH_SOLDIER
+    race: STR_TASOTH
+    rank: STR_LIVE_SOLDIER
+    stats:
+      tu: 56
+      stamina: 100
+      health: 110
+      bravery: 60
+      reactions: 75
+      firing: 54
+      throwing: 62
+      strength: 70
+      psiStrength: 30
+      psiSkill: 0
+      melee: 78
+    armor: TASOTH_ARMOR0
+    standHeight: 22
+    kneelHeight: 14
+    value: 18
+    deathSound: 201
+    intelligence: 4
+    aggression: 2
+    energyRecovery: 40
+  - type: STR_TASOTH_HIGH_GUARD
+    race: STR_TASOTH
+    rank: STR_LIVE_HIGH_GUARD
+    stats:
+      tu: 66
+      stamina: 100
+      health: 130
+      bravery: 80
+      reactions: 80
+      firing: 65
+      throwing: 62
+      strength: 70
+      psiStrength: 50
+      psiSkill: 30
+      melee: 78
+    armor: TASOTH_ARMOR0
+    standHeight: 22
+    kneelHeight: 14
+    value: 24
+    deathSound: 201
+    intelligence: 8
+    aggression: 2
+    energyRecovery: 40
+  - type: STR_TRISCENE_TERRORIST
+    race: STR_TRISCENE
+    rank: STR_LIVE_TERRORIST
+    stats:
+      tu: 72
+      stamina: 90
+      health: 158
+      bravery: 90
+      reactions: 64
+      firing: 70
+      throwing: 0
+      strength: 120
+      psiStrength: 100
+      psiSkill: 0
+      melee: 80
+    armor: TRISCENE_ARMOR0
+    standHeight: 23
+    kneelHeight: 16
+    value: 40
+    deathSound: 202
+    moveSound: 203
+    intelligence: 3
+    aggression: 2
+    energyRecovery: 40
+    livingWeapon: true
+    fireReaction: charge
+    builtInWeapons: [MARS_TRISCENE_BITE, MARS_TRISCENE_CANNON]
+  - type: STR_BIODRONE_TERRORIST
+    race: STR_BIODRONE
+    rank: STR_LIVE_TERRORIST
+    stats:
+      tu: 80
+      stamina: 120
+      health: 110
+      bravery: 100
+      reactions: 40
+      firing: 80
+      throwing: 0
+      strength: 80
+      psiStrength: 90
+      psiSkill: 0
+      melee: 1
+    armor: BIODRONE_ARMOR0
+    standHeight: 17
+    kneelHeight: 12
+    floatHeight: 2
+    value: 25
+    deathSound: 206
+    moveSound: 207
+    intelligence: 7
+    aggression: 1
+    energyRecovery: 50
+    specab: 1
+    livingWeapon: true
+  - type: STR_TENTACULAT_TERRORIST
+    race: STR_TENTACULAT
+    rank: STR_LIVE_TERRORIST
+    stats:
+      tu: 99
+      stamina: 140
+      health: 96
+      bravery: 110
+      reactions: 80
+      firing: 0
+      throwing: 0
+      strength: 100
+      psiStrength: 100
+      psiSkill: 0
+      melee: 80
+    armor: TENTACULAT_ARMOR0
+    standHeight: 22
+    kneelHeight: 18
+    floatHeight: 2
+    value: 30
+    deathSound: 204
+    moveSound: 205
+    intelligence: 8
+    aggression: 2
+    energyRecovery: 40
+    livingWeapon: true
+    fireReaction: charge
+  - type: STR_MARS_ZOMBIE
+    race: STR_MARS_ZOMBIE
+    rank: STR_LIVE_TERRORIST
+    stats:
+      tu: 40
+      stamina: 110
+      health: 84
+      bravery: 110
+      reactions: 40
+      firing: 0
+      throwing: 0
+      strength: 84
+      psiStrength: 80
+      psiSkill: 0
+      melee: 80
+    armor: MARS_ZOMBIE_ARMOR
+    standHeight: 18
+    kneelHeight: 18
+    value: 18
+    intelligence: 3
+    aggression: 2
+    energyRecovery: 20
+    spawnUnit: STR_TENTACULAT_TERRORIST
+    livingWeapon: true
+
+armors:
+  - type: AQUATOID_ARMOR0
+    spriteSheet: MR_AQUA.PCK
+    drawingRoutine: 15
+    size: 1
+    corpseBattle: [STR_AQUATOID_CORPSE]
+    corpseGeo: STR_AQUATOID_CORPSE
+    frontArmor: 4
+    sideArmor: 3
+    rearArmor: 2
+    underArmor: 2
+    damageModifier: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.4, 1.5, 0.0]
+    loftempsSet: [2]
+  - type: TASOTH_ARMOR0
+    spriteSheet: MR_TASOTHS.PCK
+    drawingRoutine: 14
+    size: 1
+    corpseBattle: [STR_TASOTH_CORPSE]
+    corpseGeo: STR_TASOTH_CORPSE
+    frontArmor: 20
+    sideArmor: 20
+    rearArmor: 20
+    underArmor: 10
+    damageModifier: [1.0, 0.8, 0.4, 0.9, 0.7, 1.2, 1.1, 0.9, 1.0, 0.0]
+    loftempsSet: [3]
+  - type: TRISCENE_ARMOR0
+    spriteSheet: MR_TRISCEN.PCK
+    drawingRoutine: 20
+    size: 2
+    corpseBattle: [TRISCENE_CORPSE_1, TRISCENE_CORPSE_2, TRISCENE_CORPSE_3, TRISCENE_CORPSE_4]
+    corpseGeo: STR_TRISCENE_CORPSE
+    frontArmor: 80
+    sideArmor: 70
+    rearArmor: 60
+    underArmor: 8
+    damageModifier: [1.0, 0.9, 0.9, 0.9, 0.8, 0.9, 0.9, 1.1, 1.0, 0.0]
+    loftempsSet: [92, 89, 90, 91]
+    allowInv: false
+  - type: TENTACULAT_ARMOR0
+    spriteSheet: MR_TENTAC.PCK
+    drawingRoutine: 19
+    size: 1
+    corpseBattle: [STR_TENTACULAT_CORPSE]
+    corpseGeo: STR_TENTACULAT_CORPSE
+    frontArmor: 40
+    sideArmor: 25
+    rearArmor: 15
+    underArmor: 5
+    damageModifier: [1.0, 0.8, 1.0, 1.5, 0.9, 1.1, 1.1, 1.1, 1.0, 0.0]
+    loftempsSet: [2]
+    allowInv: false
+    movementType: 1
+  - type: BIODRONE_ARMOR0
+    spriteSheet: MR_BIODRON.PCK
+    drawingRoutine: 16
+    size: 1
+    corpseBattle: [STR_BIODRONE_CORPSE]
+    corpseGeo: STR_BIODRONE_CORPSE
+    frontArmor: 25
+    sideArmor: 15
+    rearArmor: 10
+    underArmor: 5
+    damageModifier: [1.0, 1.0, 0.6, 0.6, 0.7, 0.9, 0.9, 1.4, 1.0, 0.0]
+    loftempsSet: [2]
+    allowInv: false
+    movementType: 1
+    constantAnimation: true
+  - type: MARS_ZOMBIE_ARMOR
+    spriteSheet: ZOMBIE.PCK
+    drawingRoutine: 4
+    size: 1
+    corpseBattle: [STR_TENTACULAT_CORPSE]
+    corpseGeo: STR_TENTACULAT_CORPSE
+    frontArmor: 4
+    sideArmor: 4
+    rearArmor: 4
+    underArmor: 4
+    damageModifier: [1.0, 0.6, 1.0, 0.8, 0.7, 0.7, 0.0, 1.0, 1.0, 0.0]
+    loftempsSet: [3]
+    allowInv: false
+    painImmune: true
+    deathFrames: 18
+
 items:
   - type: STR_MARTIAN_GLYPH_TABLET
     size: 0.1
@@ -1429,6 +1665,207 @@ items:
     size: 0.2
     weight: 6
     recoveryPoints: 50
+  - type: STR_AQUATOID_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 30
+    bigSprite: 101
+    floorSprite: 101
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
+  - type: STR_TASOTH_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 40
+    bigSprite: 102
+    floorSprite: 102
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
+  - type: STR_TRISCENE_CORPSE
+    size: 1
+    costSell: 20000
+    battleType: 11
+  - type: TRISCENE_CORPSE_1
+    floorSprite: 103
+    invWidth: 0
+    invHeight: 0
+    battleType: 11
+    name: STR_TRISCENE_CORPSE
+    recoveryPoints: 3
+  - type: TRISCENE_CORPSE_2
+    floorSprite: 104
+    invWidth: 0
+    invHeight: 0
+    battleType: 11
+    recover: false
+  - type: TRISCENE_CORPSE_3
+    floorSprite: 105
+    invWidth: 0
+    invHeight: 0
+    battleType: 11
+    recover: false
+  - type: TRISCENE_CORPSE_4
+    floorSprite: 106
+    invWidth: 0
+    invHeight: 0
+    battleType: 11
+    recover: false
+  - type: STR_TENTACULAT_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 40
+    bigSprite: 103
+    floorSprite: 107
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
+  - type: STR_BIODRONE_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 30
+    bigSprite: 104
+    floorSprite: 108
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
+    power: 100
+    blastRadius: 5
+  - type: MARS_TRISCENE_BITE
+    weight: 3
+    bigSprite: 60
+    floorSprite: 31
+    handSprite: 104
+    clipSize: -1
+    fixedWeapon: true
+    invWidth: 2
+    invHeight: 3
+    recover: false
+    strengthApplied: true
+    damageType: 7
+    accuracyMelee: 100
+    tuMelee: 15
+    battleType: 3
+    meleeSound: 208
+  - type: MARS_TRISCENE_CANNON
+    weight: 3
+    bigSprite: 60
+    floorSprite: 31
+    handSprite: 104
+    clipSize: -1
+    fixedWeapon: true
+    invWidth: 2
+    invHeight: 3
+    recover: false
+    bulletSprite: 8
+    hitSound: 19
+    hitAnimation: 46
+    damageType: 5
+    accuracySnap: 75
+    accuracyAimed: 100
+    tuSnap: 30
+    tuAimed: 60
+    battleType: 1
+    power: 100
+    fireSound: 18
+  - type: BIODRONE_WEAPON
+    weight: 3
+    bigSprite: 60
+    floorSprite: 31
+    handSprite: 104
+    clipSize: -1
+    fixedWeapon: true
+    invWidth: 2
+    invHeight: 3
+    recover: false
+    bulletSprite: 8
+    hitSound: 19
+    hitAnimation: 46
+    damageType: 5
+    accuracySnap: 75
+    accuracyAimed: 100
+    tuSnap: 30
+    tuAimed: 60
+    battleType: 1
+    power: 85
+    fireSound: 210
+  - type: TENTACULAT_WEAPON
+    weight: 3
+    bigSprite: 60
+    floorSprite: 31
+    handSprite: 104
+    clipSize: -1
+    fixedWeapon: true
+    invWidth: 2
+    invHeight: 3
+    recover: false
+    strengthApplied: true
+    damageType: 7
+    accuracyMelee: 100
+    tuMelee: 15
+    battleType: 3
+    meleeSound: 209
+    zombieUnit: STR_MARS_ZOMBIE
+  - type: MARS_ZOMBIE_WEAPON
+    weight: 3
+    bigSprite: 60
+    floorSprite: 31
+    handSprite: 104
+    clipSize: -1
+    fixedWeapon: true
+    invWidth: 2
+    invHeight: 3
+    recover: false
+    strengthApplied: true
+    damageType: 7
+    accuracyMelee: 100
+    tuMelee: 15
+    battleType: 3
+    meleeSound: 209
+  - type: STR_AQUATOID_SOLDIER
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 40000
+  - type: STR_AQUATOID_SEER
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 60000
+  - type: STR_TASOTH_SOLDIER
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 40000
+  - type: STR_TASOTH_HIGH_GUARD
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 60000
+  - type: STR_TRISCENE_TERRORIST
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 60000
+  - type: STR_BIODRONE_TERRORIST
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 60000
+  - type: STR_TENTACULAT_TERRORIST
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 60000
 
 research:
   - name: STR_MARS_EXODUS        # finishing it starts the exodus (see exodus: below)
@@ -1455,6 +1892,103 @@ research:
     dependencies:
       - STR_COMMANDER_PLUS
       - STR_MARTIAN_KEYSTONE
+  - name: STR_AQUATOID_CORPSE
+    cost: 180
+    points: 50
+    needItem: true
+    lookup: STR_AQUATOID_AUTOPSY
+  - name: STR_AQUATOID_SOLDIER
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_AQUATOID
+    destroyItem: true
+  - name: STR_AQUATOID_SEER
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_AQUATOID
+    destroyItem: true
+  - name: STR_AQUATOID_AUTOPSY
+    points: 50
+    needItem: true
+  - name: STR_AQUATOID
+    points: 50
+    needItem: true
+  - name: STR_TASOTH_CORPSE
+    cost: 180
+    points: 50
+    needItem: true
+    lookup: STR_TASOTH_AUTOPSY
+  - name: STR_TASOTH_SOLDIER
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_TASOTH
+    destroyItem: true
+  - name: STR_TASOTH_HIGH_GUARD
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_TASOTH
+    destroyItem: true
+  - name: STR_TASOTH_AUTOPSY
+    points: 50
+    needItem: true
+  - name: STR_TASOTH
+    points: 50
+    needItem: true
+  - name: STR_TRISCENE_CORPSE
+    cost: 180
+    points: 50
+    needItem: true
+    lookup: STR_TRISCENE_AUTOPSY
+  - name: STR_TRISCENE_TERRORIST
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_TRISCENE
+    destroyItem: true
+  - name: STR_TRISCENE_AUTOPSY
+    points: 50
+    needItem: true
+  - name: STR_TRISCENE
+    points: 50
+    needItem: true
+  - name: STR_TENTACULAT_CORPSE
+    cost: 180
+    points: 50
+    needItem: true
+    lookup: STR_TENTACULAT_AUTOPSY
+  - name: STR_TENTACULAT_TERRORIST
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_TENTACULAT
+    destroyItem: true
+  - name: STR_TENTACULAT_AUTOPSY
+    points: 50
+    needItem: true
+  - name: STR_TENTACULAT
+    points: 50
+    needItem: true
+  - name: STR_BIODRONE_CORPSE
+    cost: 180
+    points: 50
+    needItem: true
+    lookup: STR_BIODRONE_AUTOPSY
+  - name: STR_BIODRONE_TERRORIST
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_BIODRONE
+    destroyItem: true
+  - name: STR_BIODRONE_AUTOPSY
+    points: 50
+    needItem: true
+  - name: STR_BIODRONE
+    points: 50
+    needItem: true
 
 ufopaedia:
   - id: STR_MARS_EXODUS
@@ -1478,6 +2012,76 @@ ufopaedia:
     requires:
       - STR_MARTIAN_KEYSTONE
     text: STR_MARTIAN_KEYSTONE_UFOPEDIA
+  - id: STR_AQUATOID
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_AQUATOID
+    image_id: MARS_AQUATOID_CPAL
+    text: STR_AQUATOID_UFOPEDIA
+  - id: STR_AQUATOID_AUTOPSY
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_AQUATOID_AUTOPSY
+    image_id: MARS_AQUATOID_AUTOPSY_CPAL
+    text: STR_AQUATOID_AUTOPSY_UFOPEDIA
+  - id: STR_TASOTH
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_TASOTH
+    image_id: MARS_TASOTH_CPAL
+    text: STR_TASOTH_UFOPEDIA
+  - id: STR_TASOTH_AUTOPSY
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_TASOTH_AUTOPSY
+    image_id: MARS_TASOTH_AUTOPSY_CPAL
+    text: STR_TASOTH_AUTOPSY_UFOPEDIA
+  - id: STR_TRISCENE
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_TRISCENE
+    image_id: MARS_TRISCENE_CPAL
+    text: STR_TRISCENE_UFOPEDIA
+  - id: STR_TRISCENE_AUTOPSY
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_TRISCENE_AUTOPSY
+    image_id: MARS_TRISCENE_AUTOPSY_CPAL
+    text: STR_TRISCENE_AUTOPSY_UFOPEDIA
+  - id: STR_TENTACULAT
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_TENTACULAT
+    image_id: MARS_TENTACULAT_CPAL
+    text: STR_TENTACULAT_UFOPEDIA
+  - id: STR_TENTACULAT_AUTOPSY
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_TENTACULAT_AUTOPSY
+    image_id: MARS_TENTACULAT_AUTOPSY_CPAL
+    text: STR_TENTACULAT_AUTOPSY_UFOPEDIA
+  - id: STR_BIODRONE
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_BIODRONE
+    image_id: MARS_BIODRONE_CPAL
+    text: STR_BIODRONE_UFOPEDIA
+  - id: STR_BIODRONE_AUTOPSY
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_BIODRONE_AUTOPSY
+    image_id: MARS_BIODRONE_AUTOPSY_CPAL
+    text: STR_BIODRONE_AUTOPSY_UFOPEDIA
 
 exodus:
   research: STR_MARS_EXODUS
@@ -3155,11 +3759,83 @@ extraSprites:
     height: 48
     files:
       100: Sprites/TABLET_BIG.png
+      101: Resources/Aliens/AQUATOID_BIG.png
+      102: Resources/Aliens/TASOTH_BIG.png
+      103: Resources/Aliens/TENTACULAT_BIG.png
+      104: Resources/Aliens/BIODRONE_BIG.png
   - type: FLOOROB.PCK
     width: 32
     height: 40
     files:
       100: Sprites/TABLET_FLOOR.png
+      101: Resources/Aliens/AQUATOID_FLOOR.png
+      102: Resources/Aliens/TASOTH_FLOOR.png
+      103: Resources/Aliens/TRISCENE_FLOOR1.png
+      104: Resources/Aliens/TRISCENE_FLOOR2.png
+      105: Resources/Aliens/TRISCENE_FLOOR3.png
+      106: Resources/Aliens/TRISCENE_FLOOR4.png
+      107: Resources/Aliens/TENTACULAT_FLOOR.png
+      108: Resources/Aliens/BIODRONE_FLOOR.png
+  - type: MARS_AQUATOID_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/AQUATOID_CPAL.png
+  - type: MARS_AQUATOID_AUTOPSY_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/AQUATOID_AUTOPSY_CPAL.png
+  - type: MARS_TASOTH_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/TASOTH_CPAL.png
+  - type: MARS_TASOTH_AUTOPSY_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/TASOTH_AUTOPSY_CPAL.png
+  - type: MARS_TRISCENE_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/TRISCENE_CPAL.png
+  - type: MARS_TRISCENE_AUTOPSY_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/TRISCENE_AUTOPSY_CPAL.png
+  - type: MARS_TENTACULAT_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/TENTACULAT_CPAL.png
+  - type: MARS_TENTACULAT_AUTOPSY_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/TENTACULAT_AUTOPSY_CPAL.png
+  - type: MARS_BIODRONE_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/BIODRONE_CPAL.png
+  - type: MARS_BIODRONE_AUTOPSY_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/BIODRONE_AUTOPSY_CPAL.png
   - type: MARSTEX.DAT          # the Mars globe textures, made by tools/tftd_import.py
     width: 32
     height: 32
@@ -3186,6 +3862,21 @@ extraSprites:
       19: Resources/MarsGlobe/MARSTEX_19.png
       20: Resources/MarsGlobe/MARSTEX_20.png
 
+extraSounds:
+  - type: BATTLE.CAT
+    files:
+      200: SOUND/MARS_AQUATOID_DEATH.wav
+      201: SOUND/MARS_TASOTH_DEATH.wav
+      202: SOUND/MARS_TRISCENE_DEATH.wav
+      203: SOUND/MARS_TRISCENE_MOVE.wav
+      204: SOUND/MARS_TENTACULAT_DEATH.wav
+      205: SOUND/MARS_TENTACULAT_MOVE.wav
+      206: SOUND/MARS_BIODRONE_DEATH.wav
+      207: SOUND/MARS_BIODRONE_MOVE.wav
+      208: SOUND/MARS_TRISCENE_BITE.wav
+      209: SOUND/MARS_TENTACULAT_TOUCH.wav
+      210: SOUND/MARS_BIODRONE_FIRE.wav
+
 extraStrings:
   - type: en-US
     strings:
@@ -3193,10 +3884,10 @@ extraStrings:
       STR_MARTIAN_RUINS_DETECTED: "ALIEN ACTIVITY AT{NEWLINE}ANCIENT RUINS"
       STR_MARTIAN_RUINS_BRIEFING: "The aliens are digging in ruins far older than any city around them. The carvings match those in the alien records of Mars. Eliminate the aliens and recover whatever they came for: a carved tablet is lying somewhere in these ruins. If we have to retreat, a soldier can carry it back. To abort, return your soldiers to the transport and click on the 'Abort Mission' icon."
       STR_MARTIAN_PYRAMID: "Martian Pyramid"
-      STR_MARTIAN_PYRAMID_DETECTED: "ALIENS GUARD{NEWLINE}A STEP PYRAMID"
-      STR_MARTIAN_PYRAMID_BRIEFING: "A step pyramid, the largest building of the old colony, and the aliens hold it in strength. Clear the surface; the way down to the vault is inside the pyramid. If we fail, the pyramid will still be here, and so will they."
+      STR_MARTIAN_PYRAMID_DETECTED: "A STEP PYRAMID,{NEWLINE}STILL GUARDED"
+      STR_MARTIAN_PYRAMID_BRIEFING: "A step pyramid, the largest building of the old colony. Even the invaders keep out of it: the guards its builders left behind are still at their posts. Clear the surface; the way down to the vault is inside the pyramid. If we fail, the pyramid will still be here, and so will they."
       STR_MARTIAN_PYRAMID_VAULT: "The Vault"
-      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. Whatever the aliens are guarding down here is the key to Cydonia. Eliminate all aliens on this level."
+      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. The builders of the colony never left it, and neither did the things they made to keep watch. What they guard down here is the key to Cydonia. Eliminate all aliens on this level."
       STR_MARS_RUINS_MU: "MARTIAN RUINS"
       STR_MARS_RUINS_ATLAN: "MARTIAN RUINS"
       STR_MARS_PYRAMID_P1: "MARTIAN PYRAMID"
@@ -3277,16 +3968,51 @@ extraStrings:
       STR_ARGYRE_PLANITIA: "Argyre Planitia"
       STR_EOS_CHASMA: "Eos Chasma"
       STR_MARGARITIFER_TERRA: "Margaritifer Terra"
+      STR_LIVE_SEER: "Seer"
+      STR_LIVE_HIGH_GUARD: "High Guard"
+      STR_AQUATOID: "Aquatoid"
+      STR_AQUATOID_SOLDIER: "Aquatoid Soldier"
+      STR_AQUATOID_SEER: "Aquatoid Seer"
+      STR_TASOTH: "Tasoth"
+      STR_TASOTH_SOLDIER: "Tasoth Soldier"
+      STR_TASOTH_HIGH_GUARD: "Tasoth High Guard"
+      STR_TRISCENE: "Triscene"
+      STR_TRISCENE_TERRORIST: "Triscene"
+      STR_BIODRONE: "Bio-Drone"
+      STR_BIODRONE_TERRORIST: "Bio-Drone"
+      STR_TENTACULAT: "Tentaculat"
+      STR_TENTACULAT_TERRORIST: "Tentaculat"
+      STR_MARS_ZOMBIE: "Zombie"
+      STR_AQUATOID_CORPSE: "Aquatoid Corpse"
+      STR_AQUATOID_AUTOPSY: "Aquatoid Autopsy"
+      STR_TASOTH_CORPSE: "Tasoth Corpse"
+      STR_TASOTH_AUTOPSY: "Tasoth Autopsy"
+      STR_TRISCENE_CORPSE: "Triscene Corpse"
+      STR_TRISCENE_AUTOPSY: "Triscene Autopsy"
+      STR_BIODRONE_CORPSE: "Bio-Drone Corpse"
+      STR_BIODRONE_AUTOPSY: "Bio-Drone Autopsy"
+      STR_TENTACULAT_CORPSE: "Tentaculat Corpse"
+      STR_TENTACULAT_AUTOPSY: "Tentaculat Autopsy"
+      STR_AQUATOID_UFOPEDIA: "The faces on the ruins are theirs. The Aquatoids built the old colony, and these few never left it. They are kin to the Sectoids, but an older branch, with skin as dry and brown as the stone around them. They speak of a second colony, sent long ago to a world covered in seas. Their seers attack the mind."
+      STR_AQUATOID_AUTOPSY_UFOPEDIA: "Under the skin this is a Sectoid with older parts. The hands are webbed and there are traces of gills: the body was made for a Mars that still had seas. The implants have been repaired so many times that little of the first work is left. By our best estimate this one was several thousand years old."
+      STR_TASOTH_UFOPEDIA: "Reptiles bred in vats to guard the pyramid, and the model for every serpent carved on its walls. They are fast, strong and never retreat. The high guard have some power over minds. Fire and lasers do little to them, but plasma burns them badly."
+      STR_TASOTH_AUTOPSY_UFOPEDIA: "There are no bones and no organs we can name. A small power unit in the chest drives the whole body, and the flesh around it is only a shell. The scales spread heat, which explains why fire and lasers hardly hurt it. Concentrated plasma overloads the power unit."
+      STR_TRISCENE_UFOPEDIA: "The builders brought this beast from Earth, from the age of the dinosaurs, and hung plasma cannons on it. One is left. The armour on its back and flanks stops most shots; it is thinnest at the rear, and almost bare underneath."
+      STR_TRISCENE_AUTOPSY_UFOPEDIA: "It is a dinosaur in every way we can test. A small computer in the harness does most of its thinking and fires the cannons. The plates are fixed to the hide, thick in front and thinner behind. The belly has no plates at all."
+      STR_BIODRONE_UFOPEDIA: "A living brain in a glass dome, mounted on a flying machine. Bio-Drones kept watch over the vault long after their masters had stopped giving orders. The weapon is a beam as strong as a plasma rifle's, and the drone explodes when it is destroyed."
+      STR_BIODRONE_AUTOPSY_UFOPEDIA: "The brain is badly scarred: it was cut until it obeyed. Most of the brains in these machines were alien. This one is human, and older than any city on Earth."
+      STR_TENTACULAT_UFOPEDIA: "The horror of the crypt: a huge brain that floats on its own and trails long tentacles. Whoever it touches becomes a mindless zombie, and when the zombie dies another Tentaculat tears its way out. Shoot it before it comes close. Explosives work best."
+      STR_TENTACULAT_AUTOPSY_UFOPEDIA: "The creature is almost all brain. It has no mouth; the stomach ends in a connector, so somebody had to feed it. The tentacles inject a fluid that rebuilds the victim from the inside within seconds. The tissue is soft and tears easily from pressure waves."
   - type: en-GB
     strings:
       STR_MARTIAN_RUINS: "Martian Ruins"
       STR_MARTIAN_RUINS_DETECTED: "ALIEN ACTIVITY AT{NEWLINE}ANCIENT RUINS"
       STR_MARTIAN_RUINS_BRIEFING: "The aliens are digging in ruins far older than any city around them. The carvings match those in the alien records of Mars. Eliminate the aliens and recover whatever they came for: a carved tablet is lying somewhere in these ruins. If we have to retreat, a soldier can carry it back. To abort, return your soldiers to the transport and click on the 'Abort Mission' icon."
       STR_MARTIAN_PYRAMID: "Martian Pyramid"
-      STR_MARTIAN_PYRAMID_DETECTED: "ALIENS GUARD{NEWLINE}A STEP PYRAMID"
-      STR_MARTIAN_PYRAMID_BRIEFING: "A step pyramid, the largest building of the old colony, and the aliens hold it in strength. Clear the surface; the way down to the vault is inside the pyramid. If we fail, the pyramid will still be here, and so will they."
+      STR_MARTIAN_PYRAMID_DETECTED: "A STEP PYRAMID,{NEWLINE}STILL GUARDED"
+      STR_MARTIAN_PYRAMID_BRIEFING: "A step pyramid, the largest building of the old colony. Even the invaders keep out of it: the guards its builders left behind are still at their posts. Clear the surface; the way down to the vault is inside the pyramid. If we fail, the pyramid will still be here, and so will they."
       STR_MARTIAN_PYRAMID_VAULT: "The Vault"
-      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. Whatever the aliens are guarding down here is the key to Cydonia. Eliminate all aliens on this level."
+      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. The builders of the colony never left it, and neither did the things they made to keep watch. What they guard down here is the key to Cydonia. Eliminate all aliens on this level."
       STR_MARS_RUINS_MU: "MARTIAN RUINS"
       STR_MARS_RUINS_ATLAN: "MARTIAN RUINS"
       STR_MARS_PYRAMID_P1: "MARTIAN PYRAMID"
@@ -3367,3 +4093,38 @@ extraStrings:
       STR_ARGYRE_PLANITIA: "Argyre Planitia"
       STR_EOS_CHASMA: "Eos Chasma"
       STR_MARGARITIFER_TERRA: "Margaritifer Terra"
+      STR_LIVE_SEER: "Seer"
+      STR_LIVE_HIGH_GUARD: "High Guard"
+      STR_AQUATOID: "Aquatoid"
+      STR_AQUATOID_SOLDIER: "Aquatoid Soldier"
+      STR_AQUATOID_SEER: "Aquatoid Seer"
+      STR_TASOTH: "Tasoth"
+      STR_TASOTH_SOLDIER: "Tasoth Soldier"
+      STR_TASOTH_HIGH_GUARD: "Tasoth High Guard"
+      STR_TRISCENE: "Triscene"
+      STR_TRISCENE_TERRORIST: "Triscene"
+      STR_BIODRONE: "Bio-Drone"
+      STR_BIODRONE_TERRORIST: "Bio-Drone"
+      STR_TENTACULAT: "Tentaculat"
+      STR_TENTACULAT_TERRORIST: "Tentaculat"
+      STR_MARS_ZOMBIE: "Zombie"
+      STR_AQUATOID_CORPSE: "Aquatoid Corpse"
+      STR_AQUATOID_AUTOPSY: "Aquatoid Autopsy"
+      STR_TASOTH_CORPSE: "Tasoth Corpse"
+      STR_TASOTH_AUTOPSY: "Tasoth Autopsy"
+      STR_TRISCENE_CORPSE: "Triscene Corpse"
+      STR_TRISCENE_AUTOPSY: "Triscene Autopsy"
+      STR_BIODRONE_CORPSE: "Bio-Drone Corpse"
+      STR_BIODRONE_AUTOPSY: "Bio-Drone Autopsy"
+      STR_TENTACULAT_CORPSE: "Tentaculat Corpse"
+      STR_TENTACULAT_AUTOPSY: "Tentaculat Autopsy"
+      STR_AQUATOID_UFOPEDIA: "The faces on the ruins are theirs. The Aquatoids built the old colony, and these few never left it. They are kin to the Sectoids, but an older branch, with skin as dry and brown as the stone around them. They speak of a second colony, sent long ago to a world covered in seas. Their seers attack the mind."
+      STR_AQUATOID_AUTOPSY_UFOPEDIA: "Under the skin this is a Sectoid with older parts. The hands are webbed and there are traces of gills: the body was made for a Mars that still had seas. The implants have been repaired so many times that little of the first work is left. By our best estimate this one was several thousand years old."
+      STR_TASOTH_UFOPEDIA: "Reptiles bred in vats to guard the pyramid, and the model for every serpent carved on its walls. They are fast, strong and never retreat. The high guard have some power over minds. Fire and lasers do little to them, but plasma burns them badly."
+      STR_TASOTH_AUTOPSY_UFOPEDIA: "There are no bones and no organs we can name. A small power unit in the chest drives the whole body, and the flesh around it is only a shell. The scales spread heat, which explains why fire and lasers hardly hurt it. Concentrated plasma overloads the power unit."
+      STR_TRISCENE_UFOPEDIA: "The builders brought this beast from Earth, from the age of the dinosaurs, and hung plasma cannons on it. One is left. The armour on its back and flanks stops most shots; it is thinnest at the rear, and almost bare underneath."
+      STR_TRISCENE_AUTOPSY_UFOPEDIA: "It is a dinosaur in every way we can test. A small computer in the harness does most of its thinking and fires the cannons. The plates are fixed to the hide, thick in front and thinner behind. The belly has no plates at all."
+      STR_BIODRONE_UFOPEDIA: "A living brain in a glass dome, mounted on a flying machine. Bio-Drones kept watch over the vault long after their masters had stopped giving orders. The weapon is a beam as strong as a plasma rifle's, and the drone explodes when it is destroyed."
+      STR_BIODRONE_AUTOPSY_UFOPEDIA: "The brain is badly scarred: it was cut until it obeyed. Most of the brains in these machines were alien. This one is human, and older than any city on Earth."
+      STR_TENTACULAT_UFOPEDIA: "The horror of the crypt: a huge brain that floats on its own and trails long tentacles. Whoever it touches becomes a mindless zombie, and when the zombie dies another Tentaculat tears its way out. Shoot it before it comes close. Explosives work best."
+      STR_TENTACULAT_AUTOPSY_UFOPEDIA: "The creature is almost all brain. It has no mouth; the stomach ends in a connector, so somebody had to feed it. The tentacles inject a fluid that rebuilds the victim from the inside within seconds. The tissue is soft and tears easily from pressure waves."
