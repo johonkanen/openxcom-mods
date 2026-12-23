@@ -30,25 +30,105 @@ items:
     damageType: 2         # DT_IN (incendiary)
     damageAlter:
       RadiusReduction: 9
+      FireExtraTurns: 2   # burns 2 turns longer than human fire, the ground and whoever it catches (fire-improvements build)
     clipSize: 1
     battleType: 2
     invWidth: 1
     invHeight: 2
     recoveryPoints: 1
     blastRadius: 11
+  # The alien grenade with an incendiary charge: 76 against the human grenade's 60, 2 turns longer.
+  - type: STR_ALIEN_INCENDIARY_GRENADE
+    requires:
+      - STR_ALIEN_INCENDIARY_GRENADE
+    size: 0.1
+    costSell: 13500
+    weight: 3
+    bigSprite: 102        # orange copy of the alien grenade
+    floorSprite: 102
+    handSprite: 200       # the orange grenade in hand
+    power: 76             # halved for fire: 38 at the centre, -6 per tile: 6 tiles
+    damageType: 2         # DT_IN (incendiary)
+    damageAlter:
+      RadiusReduction: 6
+      FireExtraTurns: 2
+    battleType: 4
+    recoveryPoints: 1
+    blastRadius: 6
+  # Incendiary round for the Small Launcher: 100 against the incendiary rocket's 90, 2 turns longer.
+  - type: STR_SMALL_INCENDIARY_BOMB
+    requires:
+      - STR_SMALL_INCENDIARY_BOMB
+    size: 0.1
+    costSell: 13000
+    weight: 3
+    bigSprite: 103        # orange copy of the stun bomb
+    floorSprite: 103
+    hitSound: 0
+    hitAnimation: 0
+    power: 100            # halved for fire: 50 at the centre, -7 per tile: 7 tiles
+    damageType: 2         # DT_IN (incendiary)
+    damageAlter:
+      RadiusReduction: 7
+      FireExtraTurns: 2
+    clipSize: 1
+    battleType: 2
+    recoveryPoints: 1
+    blastRadius: 7
+  - type: STR_SMALL_LAUNCHER
+    compatibleAmmo:
+      - STR_STUN_BOMB
+      - STR_SMALL_INCENDIARY_BOMB
   - type: STR_BLASTER_LAUNCHER
     compatibleAmmo:
       - STR_BLASTER_BOMB
       - STR_INCENDIARY_BLASTER_BOMB
 
+# Alien Grenade -> Alien Incendiaries -> each munition (with its weapon's own round known) -> manufacture
 research:
+  - name: STR_ALIEN_INCENDIARIES
+    cost: 350
+    points: 20
+    dependencies:
+      - STR_ALIEN_GRENADE
+  - name: STR_ALIEN_INCENDIARY_GRENADE
+    cost: 200
+    points: 10
+    dependencies:
+      - STR_ALIEN_INCENDIARIES
+  - name: STR_SMALL_INCENDIARY_BOMB
+    cost: 250
+    points: 10
+    dependencies:
+      - STR_ALIEN_INCENDIARIES
+      - STR_SMALL_LAUNCHER
+      - STR_STUN_BOMB
   - name: STR_INCENDIARY_BLASTER_BOMB
     cost: 450
     points: 20
     dependencies:
+      - STR_ALIEN_INCENDIARIES
       - STR_BLASTER_BOMB
 
 manufacture:
+  - name: STR_ALIEN_INCENDIARY_GRENADE
+    category: STR_WEAPON
+    requires:
+      - STR_ALIEN_INCENDIARY_GRENADE
+    space: 2
+    time: 200
+    cost: 6700
+    requiredItems:
+      STR_ELERIUM_115: 2
+  - name: STR_SMALL_INCENDIARY_BOMB
+    category: STR_AMMUNITION
+    requires:
+      - STR_SMALL_INCENDIARY_BOMB
+    space: 2
+    time: 200
+    cost: 7000
+    requiredItems:
+      STR_ELERIUM_115: 1
   - name: STR_INCENDIARY_BLASTER_BOMB
     category: STR_AMMUNITION
     requires:
@@ -66,12 +146,16 @@ extraSprites:
     files:
       100: Resources/INC_GRENADE_BIG.png
       101: Resources/INC_BLASTER_BOMB_BIG.png
+      102: Resources/INC_ALIEN_GRENADE_BIG.png
+      103: Resources/INC_SMALL_BOMB_BIG.png
   - type: FLOOROB.PCK
     width: 32
     height: 40
     files:
       100: Resources/INC_GRENADE_FLOOR.png
       101: Resources/INC_BLASTER_BOMB_FLOOR.png
+      102: Resources/INC_ALIEN_GRENADE_FLOOR.png
+      103: Resources/INC_SMALL_BOMB_FLOOR.png
   - type: HANDOB.PCK
     width: 32
     height: 40
@@ -96,6 +180,24 @@ ufopaedia:
     requires:
       - STR_INCENDIARY_BLASTER_BOMB
     text: STR_INCENDIARY_BLASTER_BOMB_UFOPEDIA
+  - id: STR_ALIEN_INCENDIARY_GRENADE
+    type_id: 4
+    section: STR_WEAPONS_AND_EQUIPMENT
+    requires:
+      - STR_ALIEN_INCENDIARY_GRENADE
+    text: STR_ALIEN_INCENDIARY_GRENADE_UFOPEDIA
+  - id: STR_SMALL_INCENDIARY_BOMB
+    type_id: 4
+    section: STR_WEAPONS_AND_EQUIPMENT
+    requires:
+      - STR_SMALL_INCENDIARY_BOMB
+    text: STR_SMALL_INCENDIARY_BOMB_UFOPEDIA
+  - id: STR_ALIEN_INCENDIARIES
+    type_id: 8
+    section: STR_ALIEN_RESEARCH_UC
+    requires:
+      - STR_ALIEN_INCENDIARIES
+    text: STR_ALIEN_INCENDIARIES_UFOPEDIA
 
 # startingBase sections replace whole lists, so the original crafts and items are repeated here.
 # 8 incendiary grenades are loaded on the starting Skyranger, so they are in the first battle.
@@ -162,10 +264,22 @@ extraStrings:
       STR_INCENDIARY_GRENADE: "Incendiary Grenade"
       STR_INCENDIARY_GRENADE_UFOPEDIA: "A phosphorus grenade that sets the area alight. Fire ignores armor and keeps burning targets for several turns. Especially effective against Reapers. Silacoids are immune."
       STR_INCENDIARY_BLASTER_BOMB: "Incendiary Blaster Bomb"
-      STR_INCENDIARY_BLASTER_BOMB_UFOPEDIA: "A Blaster Bomb refitted with an Elerium-fed incendiary charge. Guided by waypoints like the original, it bursts into a firestorm that reaches farther than the Blaster Bomb's blast, though the flames hit less hard. Fire ignores armor; the ground keeps burning for several turns. Silacoids are immune."
+      STR_INCENDIARY_BLASTER_BOMB_UFOPEDIA: "A Blaster Bomb refitted with an Elerium-fed incendiary charge. Guided by waypoints like the original, it bursts into a firestorm that reaches farther than the Blaster Bomb's blast, though the flames hit less hard. Fire ignores armor; the ground burns longer than after our own incendiaries. Silacoids are immune."
+      STR_ALIEN_INCENDIARIES: "Alien Incendiaries"
+      STR_ALIEN_INCENDIARIES_UFOPEDIA: "The alien grenade releases its Elerium in an instant. Slowed down, the same charge burns instead of exploding: hotter than our phosphorus, and for longer. We can now research incendiary versions of the alien grenade and, once we understand them, of the rounds for the Small Launcher and the Blaster Launcher."
+      STR_ALIEN_INCENDIARY_GRENADE: "Alien Incendiary Grenade"
+      STR_ALIEN_INCENDIARY_GRENADE_UFOPEDIA: "An alien grenade with a slow-burning Elerium charge. The fire is hotter than our own incendiary grenade's, spreads a little farther and burns longer. Fire ignores armor. Silacoids are immune."
+      STR_SMALL_INCENDIARY_BOMB: "Small Incendiary Bomb"
+      STR_SMALL_INCENDIARY_BOMB_UFOPEDIA: "An incendiary round for the Small Launcher, in place of the stun bomb. It burns a little hotter than an incendiary rocket, and for longer. Fire ignores armor. Silacoids are immune."
   - type: en-GB
     strings:
       STR_INCENDIARY_GRENADE: "Incendiary Grenade"
       STR_INCENDIARY_GRENADE_UFOPEDIA: "A phosphorus grenade that sets the area alight. Fire ignores armour and keeps burning targets for several turns. Especially effective against Reapers. Silacoids are immune."
       STR_INCENDIARY_BLASTER_BOMB: "Incendiary Blaster Bomb"
-      STR_INCENDIARY_BLASTER_BOMB_UFOPEDIA: "A Blaster Bomb refitted with an Elerium-fed incendiary charge. Guided by waypoints like the original, it bursts into a firestorm that reaches farther than the Blaster Bomb's blast, though the flames hit less hard. Fire ignores armour; the ground keeps burning for several turns. Silacoids are immune."
+      STR_INCENDIARY_BLASTER_BOMB_UFOPEDIA: "A Blaster Bomb refitted with an Elerium-fed incendiary charge. Guided by waypoints like the original, it bursts into a firestorm that reaches farther than the Blaster Bomb's blast, though the flames hit less hard. Fire ignores armour; the ground burns longer than after our own incendiaries. Silacoids are immune."
+      STR_ALIEN_INCENDIARIES: "Alien Incendiaries"
+      STR_ALIEN_INCENDIARIES_UFOPEDIA: "The alien grenade releases its Elerium in an instant. Slowed down, the same charge burns instead of exploding: hotter than our phosphorus, and for longer. We can now research incendiary versions of the alien grenade and, once we understand them, of the rounds for the Small Launcher and the Blaster Launcher."
+      STR_ALIEN_INCENDIARY_GRENADE: "Alien Incendiary Grenade"
+      STR_ALIEN_INCENDIARY_GRENADE_UFOPEDIA: "An alien grenade with a slow-burning Elerium charge. The fire is hotter than our own incendiary grenade's, spreads a little farther and burns longer. Fire ignores armour. Silacoids are immune."
+      STR_SMALL_INCENDIARY_BOMB: "Small Incendiary Bomb"
+      STR_SMALL_INCENDIARY_BOMB_UFOPEDIA: "An incendiary round for the Small Launcher, in place of the stun bomb. It burns a little hotter than an incendiary rocket, and for longer. Fire ignores armour. Silacoids are immune."

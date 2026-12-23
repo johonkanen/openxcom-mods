@@ -29,6 +29,9 @@ constants:
 #   incendiary rocket 90 -> 45, drop 7 -> 6 tiles (small rocket 3, large rocket 5)
 #   incendiary grenade 60 -> 30, drop 5   -> 5 tiles (HE grenade 4)
 #   incendiary blaster bomb 200 -> 100, drop 9 -> 11 tiles (Blaster Bomb 10)
+#   alien incendiary grenade 76 -> 38, drop 6 -> 6 tiles (alien grenade 5)
+#   small incendiary bomb 100 -> 50, drop 7 -> 7 tiles
+# The last three also burn 2 turns longer (FireExtraTurns in the Incendiary_Grenade mod).
 # The engine rounds the power left down after every tile, so a drop of 7.5 costs 7 or 8 alternately.
 # blastRadius is only the cap, set to that reach (the stock formula would cut them short).
 # RandomType 2 = 50-150% of the remaining blast power at each tile (stock fire: flat 5-10). Armor is still ignored.
@@ -53,6 +56,16 @@ items:
     damageAlter:
       RandomType: 2
       RadiusReduction: 9
+  - type: STR_ALIEN_INCENDIARY_GRENADE  # from the Incendiary_Grenade mod
+    blastRadius: 6
+    damageAlter:
+      RandomType: 2
+      RadiusReduction: 6
+  - type: STR_SMALL_INCENDIARY_BOMB     # from the Incendiary_Grenade mod
+    blastRadius: 7
+    damageAlter:
+      RandomType: 2
+      RadiusReduction: 7
   - type: STR_INCENDIARY_GRENADE    # from the Incendiary_Grenade mod; load that mod first
     blastRadius: 5
     damageAlter:
