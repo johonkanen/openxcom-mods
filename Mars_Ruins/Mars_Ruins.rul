@@ -12,13 +12,15 @@
 #   abandoned, everyone and everything moves to one new base on Mars (placed like the first base), and Earth
 #   holds out for 180 days (less if countries have already left X-COM); when it falls, the game is lost.
 #   The Earth Council funds X-COM on Mars, as Earth's countries did.
-#   On Mars: UFO patrols, alien bases, and 8 ruins hidden at random. Crafts in flight find them, and any alien
-#   interrogated on Mars gives them all away. A crew landing at an empty ruin takes it without a battle (alloys,
-#   weapons, a glyph tablet). Every month the aliens occupy one of the ruins (Mu or Atlantis map): a battle.
-#   Entering any ruin, fought or not, or interrogating a commander on Mars finds Cydonia (Cydonia or Bust): it
-#   appears on the Mars map at Cydonia Mensae: UFO's own two-stage final mission, flown to like any site.
-#   Optional: glyph tablet researched -> a step pyramid every month: the surface (artefact site map), then the
-#   vault (crypt map) -> Martian Keystone -> Cydonia Shield Key, after which the aliens leave the ruins alone.
+#   On Mars, hidden at random: 8 ruins, a step pyramid and an alien base. Crafts in flight find them.
+#   Ruins: empty ones are captured without a battle (alloys, weapons, a glyph tablet). Every month from the third
+#   week the aliens occupy one: a battle (Mu or Atlantis map), with the tablet lying somewhere in it.
+#   Three ways to Cydonia:
+#     glyph tablet -> researched: the pyramid is found -> surface and vault won: a keystone
+#     a navigator or leader interrogated on Mars -> the pyramid is found -> a keystone
+#     a commander interrogated on Mars (alien base, or defending ours) -> a keystone, no pyramid
+#   Cydonia is on the map once the pyramid is found or a commander talks, but shielded until the keystone is
+#   researched: UFO's own two-stage final mission. Without a ruin entered for six weeks the aliens attack the base.
 
 terrains:
   - name: MARS_MU   # TFTD MU (sunken city of Mu)
@@ -385,7 +387,7 @@ alienDeployments:
     alertBackground: BACK03.SCR
     duration: [240, 336]       # hours: 10-14 days to get there
     despawnPenalty: 200
-    missionBountyItem: STR_MARTIAN_GLYPH_TABLET
+    placedItems: {STR_MARTIAN_GLYPH_TABLET: 1} # lies somewhere in the ruins: a win recovers it, a retreat if carried
     briefing:
       title: STR_MARTIAN_RUINS
       desc: STR_MARTIAN_RUINS_BRIEFING
@@ -526,7 +528,7 @@ alienDeployments:
     alertBackground: BACK03.SCR
     duration: [240, 336]       # hours: 10-14 days to get there
     despawnPenalty: 200
-    missionBountyItem: STR_MARTIAN_GLYPH_TABLET
+    placedItems: {STR_MARTIAN_GLYPH_TABLET: 1} # lies somewhere in the ruins: a win recovers it, a retreat if carried
     briefing:
       title: STR_MARTIAN_RUINS
       desc: STR_MARTIAN_RUINS_BRIEFING
@@ -604,8 +606,6 @@ alienDeployments:
     markerName: STR_MARTIAN_PYRAMID
     alert: STR_MARTIAN_PYRAMID_DETECTED
     alertBackground: BACK03.SCR
-    duration: [336, 504]       # hours: 14-21 days
-    despawnPenalty: 400
     nextStage: STR_MARS_PYRAMID_P2
     briefing:
       title: STR_MARTIAN_PYRAMID
@@ -1274,46 +1274,18 @@ alienMissions:
         trajectory: P0
         timer: 0
         objective: true
+  - type: STR_MARS_BASE_ATTACK    # a battleship straight at X-COM's base; races with commanders
+    points: 0
+    objective: 6
+    raceWeights:
+      0: {STR_SECTOID: 25, STR_SNAKEMAN: 25, STR_FLOATER: 25, STR_ETHEREAL: 25}
+    waves:
+      - ufo: STR_BATTLESHIP
+        count: 1
+        trajectory: P8
+        timer: 0
 
 missionScripts:
-  - type: martianRuins         # on Mars: a ruin site every month until the shield key
-    missionWeights:
-      0:
-        STR_MARTIAN_RUINS_MU: 50
-        STR_MARTIAN_RUINS_ATLAN: 50
-    regionWeights:
-      0:
-        STR_MARS_ARABIA: 10
-        STR_MARS_UTOPIA: 10
-        STR_MARS_THARSIS_NORTH: 10
-        STR_MARS_ACIDALIA: 10
-        STR_MARS_NOACHIS: 10
-        STR_MARS_CIMMERIA: 10
-        STR_MARS_SIRENUM: 10
-        STR_MARS_MARINERIS: 10
-    researchTriggers:
-      STR_MARS_EXODUS: true
-      STR_CYDONIA_SHIELD_KEY: false
-    useTable: false
-  - type: martianPyramid       # on Mars: the pyramid every month from the glyph tablets until the keystone is studied
-    missionWeights:
-      0:
-        STR_MARTIAN_PYRAMID_MISSION: 100
-    regionWeights:
-      0:
-        STR_MARS_ARABIA: 10
-        STR_MARS_UTOPIA: 10
-        STR_MARS_THARSIS_NORTH: 10
-        STR_MARS_ACIDALIA: 10
-        STR_MARS_NOACHIS: 10
-        STR_MARS_CIMMERIA: 10
-        STR_MARS_SIRENUM: 10
-        STR_MARS_MARINERIS: 10
-    researchTriggers:
-      STR_MARS_EXODUS: true
-      STR_MARTIAN_GLYPH_TABLET: true
-      STR_MARTIAN_KEYSTONE: false
-    useTable: false
   - type: marsPatrols          # on Mars: UFOs patrol over the Mars regions (two missions most months)
     missionWeights:
       0:
@@ -1383,6 +1355,30 @@ adhocScripts:
       0:
         STR_MARS_ACIDALIA: 100
     useTable: false
+  - type: ruinsOccupied        # the aliens move into one of the ruins (see exodus: schedule)
+    adhocMissionScriptTags: [MARS_RUINS]
+    missionWeights:
+      0:
+        STR_MARTIAN_RUINS_MU: 50
+        STR_MARTIAN_RUINS_ATLAN: 50
+    regionWeights:
+      0:
+        STR_MARS_ARABIA: 10
+        STR_MARS_UTOPIA: 10
+        STR_MARS_THARSIS_NORTH: 10
+        STR_MARS_ACIDALIA: 10
+        STR_MARS_NOACHIS: 10
+        STR_MARS_CIMMERIA: 10
+        STR_MARS_SIRENUM: 10
+        STR_MARS_MARINERIS: 10
+    useTable: false
+  - type: marsBaseAttack       # straight at X-COM's base
+    adhocMissionScriptTags: [MARS_BASE_ATTACK]
+    targetBaseOdds: 100
+    missionWeights:
+      0:
+        STR_MARS_BASE_ATTACK: 100
+    useTable: false
 
 events:
   - name: STR_CYDONIA_LOCATED_EVENT
@@ -1390,6 +1386,18 @@ events:
     background: BACK13.SCR
     timer: 60
     adhocMissionScriptTags: [CYDONIA]
+  - name: STR_MARS_RUINS_OCCUPIED        # never shown: the site has its own alert
+    adhocMissionScriptTags: [MARS_RUINS]
+  - name: STR_MARS_ATTACK_WARNING
+    description: STR_MARS_ATTACK_WARNING_DESCRIPTION
+    background: BACK13.SCR
+  - name: STR_MARS_BASE_ATTACK_EVENT     # never shown: the attack comes as it does on Earth
+    adhocMissionScriptTags: [MARS_BASE_ATTACK]
+  - name: STR_COMMANDER_KEYSTONE_EVENT   # a commander interrogated on Mars: a keystone without the pyramid
+    description: STR_COMMANDER_KEYSTONE_EVENT_DESCRIPTION
+    background: BACK13.SCR
+    everyMultiItemList:
+      STR_MARTIAN_KEYSTONE: 1
   - name: STR_RUINS_REVEALED_EVENT       # an alien interrogated on Mars: every ruin is on the map
     description: STR_RUINS_REVEALED_EVENT_DESCRIPTION
     background: BACK13.SCR
@@ -1410,7 +1418,12 @@ events:
 items:
   - type: STR_MARTIAN_GLYPH_TABLET
     size: 0.1
-    weight: 3
+    weight: 6
+    bigSprite: 100
+    floorSprite: 100
+    invWidth: 2
+    invHeight: 2
+    armor: 1000                # no explosion destroys it
     recoveryPoints: 20
   - type: STR_MARTIAN_KEYSTONE
     size: 0.2
@@ -1434,19 +1447,14 @@ research:
     points: 40
     needItem: true
     dependencies:
-      - STR_MARTIAN_GLYPH_TABLET
-  - name: STR_CYDONIA_SHIELD_KEY
-    cost: 500
-    points: 50
-    dependencies:
-      - STR_MARTIAN_KEYSTONE
+      - STR_MARS_EXODUS
   - name: STR_COMMANDER_PLUS      # stock: opens Cydonia or Bust at once, also on Earth, where it would be wasted
     unlocks: []
-  - name: STR_CYDONIA_OR_BUST     # on Mars it is granted by entering any ruin or interrogating a commander (see exodus:)
+  - name: STR_CYDONIA_OR_BUST     # on Mars it is granted by finding the pyramid or interrogating a commander (see exodus:)
     spawnedEvent: STR_CYDONIA_LOCATED_EVENT   # ...and it finds Cydonia on the Mars map
     dependencies:
       - STR_COMMANDER_PLUS
-      - STR_CYDONIA_SHIELD_KEY
+      - STR_MARTIAN_KEYSTONE
 
 ufopaedia:
   - id: STR_MARS_EXODUS
@@ -1470,19 +1478,16 @@ ufopaedia:
     requires:
       - STR_MARTIAN_KEYSTONE
     text: STR_MARTIAN_KEYSTONE_UFOPEDIA
-  - id: STR_CYDONIA_SHIELD_KEY
-    type_id: 8
-    section: STR_ALIEN_RESEARCH_UC
-    listOrder: 1903
-    requires:
-      - STR_CYDONIA_SHIELD_KEY
-    text: STR_CYDONIA_SHIELD_KEY_UFOPEDIA
 
 exodus:
   research: STR_MARS_EXODUS
   earthDays: 180              # Earth holds out this long with every country still on X-COM's side...
   earthDaysMin: 30            # ...proportionally less with fewer, never less than this
-  finalSiteResearch: STR_CYDONIA_OR_BUST # granted by entering any ruin (fought or not) or interrogating a commander on Mars
+  finalSiteResearch: STR_CYDONIA_OR_BUST # granted by finding the pyramid or interrogating a commander on Mars
+  finalSite: STR_MARS_CYDONIA_LANDING # shielded: no landing until the key is researched
+  finalSiteKey: STR_MARTIAN_KEYSTONE
+  finalSiteShielded: STR_CYDONIA_SHIELDED
+  commanderEvent: STR_COMMANDER_KEYSTONE_EVENT # a commander interrogated on Mars: a keystone without the pyramid
   ruins:                      # hidden at random on Mars; crafts in flight find them, any alien interrogated there tells of them all
     count: 8
     sites:                    # a ruins mission occupies one of them, as long as there are any
@@ -1492,6 +1497,19 @@ exodus:
     foundAlert: STR_RUINS_FOUND
     captureEvent: STR_RUINS_CAPTURED_EVENT
     revealEvent: STR_RUINS_REVEALED_EVENT
+  pyramid:                    # one, hidden at random, always guarded, there until it is won
+    mission: STR_MARTIAN_PYRAMID_MISSION
+    deployment: STR_MARS_PYRAMID_P1
+    sightRange: 500           # half as far as the ruins
+    research: STR_MARTIAN_GLYPH_TABLET
+    ranks: [STR_LIVE_NAVIGATOR, STR_LIVE_LEADER]
+  alienBase:                  # there from the start, hidden; races with commanders
+    deployment: STR_ALIEN_BASE_ASSAULT
+    races: [STR_SECTOID, STR_SNAKEMAN, STR_FLOATER, STR_ETHEREAL]
+  schedule:                   # days after the exodus; untilRuins: not once X-COM has entered a ruin
+    - {day: 21, every: 30, event: STR_MARS_RUINS_OCCUPIED}
+    - {day: 35, every: 30, event: STR_MARS_ATTACK_WARNING, popup: true, untilRuins: true}
+    - {day: 42, every: 30, event: STR_MARS_BASE_ATTACK_EVENT, untilRuins: true}
   geoscapeBand: 7             # this geoscape palette band is rust while on Mars (Earth's greens are not shown)
   geoscapeColors:
     - [232, 152, 96]
@@ -3132,6 +3150,16 @@ exodus:
     - [6, 342, 87, 360, 87, 360, 90, 342, 90]
 
 extraSprites:
+  - type: BIGOBS.PCK            # the glyph tablet, drawn by tools/mars_tablet_sprites.py
+    width: 32
+    height: 48
+    files:
+      100: Sprites/TABLET_BIG.png
+  - type: FLOOROB.PCK
+    width: 32
+    height: 40
+    files:
+      100: Sprites/TABLET_FLOOR.png
   - type: MARSTEX.DAT          # the Mars globe textures, made by tools/tftd_import.py
     width: 32
     height: 32
@@ -3163,12 +3191,12 @@ extraStrings:
     strings:
       STR_MARTIAN_RUINS: "Martian Ruins"
       STR_MARTIAN_RUINS_DETECTED: "ALIEN ACTIVITY AT{NEWLINE}ANCIENT RUINS"
-      STR_MARTIAN_RUINS_BRIEFING: "The aliens are digging in ruins far older than any city around them. The carvings match those in the alien records of Mars. Eliminate the aliens and recover whatever they came for. To abort, return your soldiers to the transport and click on the 'Abort Mission' icon."
+      STR_MARTIAN_RUINS_BRIEFING: "The aliens are digging in ruins far older than any city around them. The carvings match those in the alien records of Mars. Eliminate the aliens and recover whatever they came for: a carved tablet is lying somewhere in these ruins. If we have to retreat, a soldier can carry it back. To abort, return your soldiers to the transport and click on the 'Abort Mission' icon."
       STR_MARTIAN_PYRAMID: "Martian Pyramid"
       STR_MARTIAN_PYRAMID_DETECTED: "ALIENS GUARD{NEWLINE}A STEP PYRAMID"
-      STR_MARTIAN_PYRAMID_BRIEFING: "The glyph tablets led us here: a step pyramid the aliens hold in strength. Clear the surface; the way down to the vault is inside the pyramid."
+      STR_MARTIAN_PYRAMID_BRIEFING: "A step pyramid, the largest building of the old colony, and the aliens hold it in strength. Clear the surface; the way down to the vault is inside the pyramid. If we fail, the pyramid will still be here, and so will they."
       STR_MARTIAN_PYRAMID_VAULT: "The Vault"
-      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. Whatever the aliens are guarding down here is the key to their base on Mars. Eliminate all aliens on this level."
+      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. Whatever the aliens are guarding down here is the key to Cydonia. Eliminate all aliens on this level."
       STR_MARS_RUINS_MU: "MARTIAN RUINS"
       STR_MARS_RUINS_ATLAN: "MARTIAN RUINS"
       STR_MARS_PYRAMID_P1: "MARTIAN PYRAMID"
@@ -3178,10 +3206,8 @@ extraStrings:
       STR_MARTIAN_PYRAMID_MISSION: "Martian Pyramid"
       STR_MARTIAN_GLYPH_TABLET: "Martian Glyph Tablet"
       STR_MARTIAN_KEYSTONE: "Martian Keystone"
-      STR_CYDONIA_SHIELD_KEY: "Cydonia Shield Key"
-      STR_MARTIAN_GLYPH_TABLET_UFOPEDIA: "The tablets are not alien. They were carved by a people who lived on Mars long before the aliens came, and who built outposts on Earth: the ruins the aliens are digging up. Read together, the glyphs are a map. They point to a step pyramid, the largest of the outposts, and to something sealed in the vault beneath it."
-      STR_MARTIAN_KEYSTONE_UFOPEDIA: "The keystone from the pyramid vault is a lattice of crystal and metal that still holds a charge. Its pattern repeats in the alien signals from Cydonia: the builders of the pyramid sealed the place the aliens now use as their base, and this stone was one of its keys."
-      STR_CYDONIA_SHIELD_KEY_UFOPEDIA: "The keystone is one of the keys to the ancient shield around Cydonia. The aliens dug through the ruins to find it before we did. Without it they cannot raise the shield again, and they have given up the ruins."
+      STR_MARTIAN_GLYPH_TABLET_UFOPEDIA: "The tablet is far older than any human city. The face carved on it is not human, and below it the same glyphs are on the oldest stones of our own pyramids. Read together, the glyphs are a map. They point to a step pyramid, the largest building of the colony, and to something sealed in the vault beneath it."
+      STR_MARTIAN_KEYSTONE_UFOPEDIA: "The keystone is a lattice of crystal and metal that still holds a charge after thousands of years. Its pattern repeats in the shield around Cydonia: the builders sealed the place, and this stone is one of its keys. With it aboard, our craft can pass the shield and land at the alien stronghold."
       STR_MARS_EXODUS: "Exodus to Mars"
       STR_MARS_EXODUS_UFOPEDIA: "The war on Earth cannot be won from Earth. The Council has agreed to the last plan left: X-COM leaves. Every soldier, scientist and engineer, every craft and every crate in our stores goes to Mars, to a base within reach of the alien stronghold, while Earth holds the line as long as it can. There is no coming back: the bases on Earth are abandoned."
       STR_EXODUS: "EXODUS TO MARS"
@@ -3194,16 +3220,22 @@ extraStrings:
       STR_EARTH_HAS_FALLEN_DESCRIPTION: "The last cities have gone silent. Earth belongs to the aliens, and X-COM on Mars is alone."
       STR_EARTH_FALLS_IN_DAYS: "Earth can hold out for {0} more days."
       STR_EARTH_COUNCIL: "Earth Council"
+      STR_MARS_ATTACK_WARNING: "THE ALIENS ARE LOOKING FOR US"
+      STR_MARS_ATTACK_WARNING_DESCRIPTION: "Alien signals are closing in on our base. They will find it within a week or so. Get the base defences and the garrison ready. The aliens only have time for this because nobody disturbs them at the ruins of the old colony: if we set foot in one of the ruins first, they will have to turn back."
+      STR_COMMANDER_KEYSTONE_EVENT: "THE COMMANDER TALKS"
+      STR_COMMANDER_KEYSTONE_EVENT_DESCRIPTION: "The commander carried the secret of Cydonia: the stronghold lies behind an ancient shield, and a keystone opens it. The commander has told us where a second keystone was hidden. A team is bringing it to our base. Our scientists have to study it before a craft can land at Cydonia."
+      STR_CYDONIA_SHIELDED: "The shield around Cydonia turned {0} back. We have to research a Martian Keystone before we can land there."
+      STR_MARS_BASE_ATTACK: "Attack on our base"
       STR_RUINS_FOUND: "ANCIENT RUINS FOUND{NEWLINE}NO ALIEN ACTIVITY"
       STR_RUINS_REVEALED_EVENT: "MARTIAN RUINS"
-      STR_RUINS_REVEALED_EVENT_DESCRIPTION: "The prisoner knows the old colony. Its ruins are now marked on our map. Reach them before the aliens do: ruins without aliens are ours to take."
+      STR_RUINS_REVEALED_EVENT_DESCRIPTION: "The prisoner knows the old colony. Its ruins are now marked on our map. Reach them before the aliens do: ruins without aliens are ours to take. Navigators and leaders may know more, and a commander most of all."
       STR_RUINS_CAPTURED_EVENT: "RUINS CAPTURED"
-      STR_RUINS_CAPTURED_EVENT_DESCRIPTION: "No aliens here. Our soldiers walked through halls buried for millennia and found alien alloys, weapons that still work and a carved tablet. Everything is on its way to our base. One carving is everywhere on the walls: a face, and the hills around it."
+      STR_RUINS_CAPTURED_EVENT_DESCRIPTION: "No aliens here. Our soldiers walked through halls buried for millennia and found alien alloys, weapons that still work and a carved tablet. Everything is on its way to our base. The tablet should go to our scientists first."
       STR_MARS_CYDONIA_MISSION: "Cydonia"
       STR_CYDONIA_SITE: "Cydonia"
       STR_CYDONIA_LOCATED: "THE ALIEN STRONGHOLD{NEWLINE}AT CYDONIA"
       STR_CYDONIA_LOCATED_EVENT: "CYDONIA"
-      STR_CYDONIA_LOCATED_EVENT_DESCRIPTION: "Everything points to one place: Cydonia Mensae. The alien stronghold is marked on our map. Send our best team in a fully armed craft. There will be no second chance."
+      STR_CYDONIA_LOCATED_EVENT_DESCRIPTION: "Everything points to one place: Cydonia Mensae. The alien stronghold is marked on our map. An ancient shield covers it: until we understand its keystone, no craft can land there. When the way is open, send our best team. There will be no second chance."
       STR_MARS_ARABIA: "Arabia Terra"
       STR_MARS_UTOPIA: "Utopia and Elysium"
       STR_MARS_THARSIS_NORTH: "Amazonis and Tharsis"
@@ -3249,12 +3281,12 @@ extraStrings:
     strings:
       STR_MARTIAN_RUINS: "Martian Ruins"
       STR_MARTIAN_RUINS_DETECTED: "ALIEN ACTIVITY AT{NEWLINE}ANCIENT RUINS"
-      STR_MARTIAN_RUINS_BRIEFING: "The aliens are digging in ruins far older than any city around them. The carvings match those in the alien records of Mars. Eliminate the aliens and recover whatever they came for. To abort, return your soldiers to the transport and click on the 'Abort Mission' icon."
+      STR_MARTIAN_RUINS_BRIEFING: "The aliens are digging in ruins far older than any city around them. The carvings match those in the alien records of Mars. Eliminate the aliens and recover whatever they came for: a carved tablet is lying somewhere in these ruins. If we have to retreat, a soldier can carry it back. To abort, return your soldiers to the transport and click on the 'Abort Mission' icon."
       STR_MARTIAN_PYRAMID: "Martian Pyramid"
       STR_MARTIAN_PYRAMID_DETECTED: "ALIENS GUARD{NEWLINE}A STEP PYRAMID"
-      STR_MARTIAN_PYRAMID_BRIEFING: "The glyph tablets led us here: a step pyramid the aliens hold in strength. Clear the surface; the way down to the vault is inside the pyramid."
+      STR_MARTIAN_PYRAMID_BRIEFING: "A step pyramid, the largest building of the old colony, and the aliens hold it in strength. Clear the surface; the way down to the vault is inside the pyramid. If we fail, the pyramid will still be here, and so will they."
       STR_MARTIAN_PYRAMID_VAULT: "The Vault"
-      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. Whatever the aliens are guarding down here is the key to their base on Mars. Eliminate all aliens on this level."
+      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. Whatever the aliens are guarding down here is the key to Cydonia. Eliminate all aliens on this level."
       STR_MARS_RUINS_MU: "MARTIAN RUINS"
       STR_MARS_RUINS_ATLAN: "MARTIAN RUINS"
       STR_MARS_PYRAMID_P1: "MARTIAN PYRAMID"
@@ -3264,10 +3296,8 @@ extraStrings:
       STR_MARTIAN_PYRAMID_MISSION: "Martian Pyramid"
       STR_MARTIAN_GLYPH_TABLET: "Martian Glyph Tablet"
       STR_MARTIAN_KEYSTONE: "Martian Keystone"
-      STR_CYDONIA_SHIELD_KEY: "Cydonia Shield Key"
-      STR_MARTIAN_GLYPH_TABLET_UFOPEDIA: "The tablets are not alien. They were carved by a people who lived on Mars long before the aliens came, and who built outposts on Earth: the ruins the aliens are digging up. Read together, the glyphs are a map. They point to a step pyramid, the largest of the outposts, and to something sealed in the vault beneath it."
-      STR_MARTIAN_KEYSTONE_UFOPEDIA: "The keystone from the pyramid vault is a lattice of crystal and metal that still holds a charge. Its pattern repeats in the alien signals from Cydonia: the builders of the pyramid sealed the place the aliens now use as their base, and this stone was one of its keys."
-      STR_CYDONIA_SHIELD_KEY_UFOPEDIA: "The keystone is one of the keys to the ancient shield around Cydonia. The aliens dug through the ruins to find it before we did. Without it they cannot raise the shield again, and they have given up the ruins."
+      STR_MARTIAN_GLYPH_TABLET_UFOPEDIA: "The tablet is far older than any human city. The face carved on it is not human, and below it the same glyphs are on the oldest stones of our own pyramids. Read together, the glyphs are a map. They point to a step pyramid, the largest building of the colony, and to something sealed in the vault beneath it."
+      STR_MARTIAN_KEYSTONE_UFOPEDIA: "The keystone is a lattice of crystal and metal that still holds a charge after thousands of years. Its pattern repeats in the shield around Cydonia: the builders sealed the place, and this stone is one of its keys. With it aboard, our craft can pass the shield and land at the alien stronghold."
       STR_MARS_EXODUS: "Exodus to Mars"
       STR_MARS_EXODUS_UFOPEDIA: "The war on Earth cannot be won from Earth. The Council has agreed to the last plan left: X-COM leaves. Every soldier, scientist and engineer, every craft and every crate in our stores goes to Mars, to a base within reach of the alien stronghold, while Earth holds the line as long as it can. There is no coming back: the bases on Earth are abandoned."
       STR_EXODUS: "EXODUS TO MARS"
@@ -3280,16 +3310,22 @@ extraStrings:
       STR_EARTH_HAS_FALLEN_DESCRIPTION: "The last cities have gone silent. Earth belongs to the aliens, and X-COM on Mars is alone."
       STR_EARTH_FALLS_IN_DAYS: "Earth can hold out for {0} more days."
       STR_EARTH_COUNCIL: "Earth Council"
+      STR_MARS_ATTACK_WARNING: "THE ALIENS ARE LOOKING FOR US"
+      STR_MARS_ATTACK_WARNING_DESCRIPTION: "Alien signals are closing in on our base. They will find it within a week or so. Get the base defences and the garrison ready. The aliens only have time for this because nobody disturbs them at the ruins of the old colony: if we set foot in one of the ruins first, they will have to turn back."
+      STR_COMMANDER_KEYSTONE_EVENT: "THE COMMANDER TALKS"
+      STR_COMMANDER_KEYSTONE_EVENT_DESCRIPTION: "The commander carried the secret of Cydonia: the stronghold lies behind an ancient shield, and a keystone opens it. The commander has told us where a second keystone was hidden. A team is bringing it to our base. Our scientists have to study it before a craft can land at Cydonia."
+      STR_CYDONIA_SHIELDED: "The shield around Cydonia turned {0} back. We have to research a Martian Keystone before we can land there."
+      STR_MARS_BASE_ATTACK: "Attack on our base"
       STR_RUINS_FOUND: "ANCIENT RUINS FOUND{NEWLINE}NO ALIEN ACTIVITY"
       STR_RUINS_REVEALED_EVENT: "MARTIAN RUINS"
-      STR_RUINS_REVEALED_EVENT_DESCRIPTION: "The prisoner knows the old colony. Its ruins are now marked on our map. Reach them before the aliens do: ruins without aliens are ours to take."
+      STR_RUINS_REVEALED_EVENT_DESCRIPTION: "The prisoner knows the old colony. Its ruins are now marked on our map. Reach them before the aliens do: ruins without aliens are ours to take. Navigators and leaders may know more, and a commander most of all."
       STR_RUINS_CAPTURED_EVENT: "RUINS CAPTURED"
-      STR_RUINS_CAPTURED_EVENT_DESCRIPTION: "No aliens here. Our soldiers walked through halls buried for millennia and found alien alloys, weapons that still work and a carved tablet. Everything is on its way to our base. One carving is everywhere on the walls: a face, and the hills around it."
+      STR_RUINS_CAPTURED_EVENT_DESCRIPTION: "No aliens here. Our soldiers walked through halls buried for millennia and found alien alloys, weapons that still work and a carved tablet. Everything is on its way to our base. The tablet should go to our scientists first."
       STR_MARS_CYDONIA_MISSION: "Cydonia"
       STR_CYDONIA_SITE: "Cydonia"
       STR_CYDONIA_LOCATED: "THE ALIEN STRONGHOLD{NEWLINE}AT CYDONIA"
       STR_CYDONIA_LOCATED_EVENT: "CYDONIA"
-      STR_CYDONIA_LOCATED_EVENT_DESCRIPTION: "Everything points to one place: Cydonia Mensae. The alien stronghold is marked on our map. Send our best team in a fully armed craft. There will be no second chance."
+      STR_CYDONIA_LOCATED_EVENT_DESCRIPTION: "Everything points to one place: Cydonia Mensae. The alien stronghold is marked on our map. An ancient shield covers it: until we understand its keystone, no craft can land there. When the way is open, send our best team. There will be no second chance."
       STR_MARS_ARABIA: "Arabia Terra"
       STR_MARS_UTOPIA: "Utopia and Elysium"
       STR_MARS_THARSIS_NORTH: "Amazonis and Tharsis"
