@@ -16,7 +16,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mars_globe  # noqa: E402
 
-std = sys.argv[1] if len(sys.argv) > 1 else '/home/jari/dev/openxcom/OXCE/bin/standard'
+std = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'OXCE', 'bin', 'standard')
 out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'Mars_Ruins', 'Mars_Ruins.rul')
 PREFIX = 'MR_'
 

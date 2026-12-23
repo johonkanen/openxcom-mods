@@ -11,7 +11,7 @@ import os
 import re
 import sys
 
-std = sys.argv[1] if len(sys.argv) > 1 else '/home/jari/dev/openxcom/OXCE/bin/standard'
+std = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'OXCE', 'bin', 'standard')
 out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'TFTD_Terror_Sites', 'TFTD_Terror_Sites.rul')
 
 
