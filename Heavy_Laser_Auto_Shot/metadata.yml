@@ -2,8 +2,8 @@
 # metadata.yml for Heavy Laser Auto Shot
 
 name: "Heavy Laser Auto Shot"
-version: 1.1
-description: "Gives the Heavy Laser an auto shot (3 rounds) and makes its shots faster and more accurate."
+version: 1.2
+description: "Gives the Heavy Laser an auto shot (3 rounds) and makes its shots faster and more accurate. The Laser Rifle auto shot costs 33% TUs instead of 34%: always three bursts a turn."
 author: jari
 
 master: xcom1

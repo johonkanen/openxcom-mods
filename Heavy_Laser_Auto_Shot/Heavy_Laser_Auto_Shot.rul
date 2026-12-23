@@ -1,5 +1,5 @@
 # A reason to carry the Heavy Laser next to the Laser Rifle: slower and less accurate, but power 85 against 60
-# goes through armour. Laser Rifle for comparison: snap 65% / 25 TUs, auto 46% / 34, aimed 100% / 50.
+# goes through armour. Laser Rifle for comparison: snap 65% / 25 TUs, auto 46% / 33, aimed 100% / 50.
 items:
   - type: STR_HEAVY_LASER
     accuracySnap: 60    # stock 50
@@ -9,3 +9,5 @@ items:
     tuAuto: 40
     tuAimed: 65         # stock 75
 #   autoShots: 3        # rounds per burst; 3 is the default
+  - type: STR_LASER_RIFLE
+    tuAuto: 33          # stock 34, which leaves about a third of soldiers just short of a third burst; costs round down, so 33 always fits three
