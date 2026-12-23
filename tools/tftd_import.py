@@ -4,8 +4,8 @@
     python3 tools/tftd_import.py --tftd <TFTD data folder> --ufo <UFO data folder>
 
 Fills every mod in MODS below that is in this repository: TFTD_Terror_Sites (terror maps, plain recolour) and
-Mars_Ruins (ruins, recoloured to rust and sandstone; its terrain sets carry an MR_ prefix, so they are files of
-their own next to the TFTD_Terror_Sites ones).
+Mars_Ruins (ruins, repainted as dry, half-buried Martian ones by tools/mars_ruins_art.py; its terrain sets carry
+an MR_ prefix, so they are files of their own next to the TFTD_Terror_Sites ones, and they use UFO's sounds).
 
 <TFTD data folder> holds TFTD's TERRAIN, MAPS, ROUTES, GEODATA and UFOGRAPH folders (Steam: the TFD folder
 inside "X-COM Terror from the Deep"); <UFO data folder> the same for UFO: Enemy Unknown. Nothing from TFTD
@@ -398,6 +398,12 @@ def main():
     cat = read(need(a.tftd, 'SOUND', 'SAMPLE.CAT'))
     entries = cat_entries(cat)
 
+    import mars_ruins_art
+    def frames_of(root, name):
+        return decode_pck(read(need(root, 'TERRAIN', name + '.PCK')), read(need(root, 'TERRAIN', name + '.TAB')))
+    artist = mars_ruins_art.Artist(tftd_pal, ufo_pal, mappings['mars'], frames_of(a.tftd, 'SAND'),
+                                   read(need(a.ufo, 'TERRAIN', 'MARS.MCD')), frames_of(a.ufo, 'MARS'))
+
     mods = []
     for name, (prefix, tint) in MODS.items():
         mod = os.path.abspath(os.path.join(here, '..', name))
@@ -416,13 +422,20 @@ def main():
             if not s.startswith(prefix):
                 sys.exit('%s: terrain set %s should start with %s' % (name, s, prefix))
             src = s[len(prefix):]
+            if tint == 'mars':
+                mapping = artist.mapping(src)
             mcd = remap_mcd(read(need(a.tftd, 'TERRAIN', src + '.MCD')), src, tftd_lofts, lofts, tftd_scang, scang, mapping)
             steps = max(mcd[i + FOOTSTEP_OFFSET] for i in range(0, len(mcd), MCD_SIZE))
             if steps >= FOOTSTEP_TYPES:
                 sys.exit('%s uses footstep type %d: raise FOOTSTEP_TYPES here and in the rules generators' % (src, steps))
+            if tint == 'mars':
+                frames, mcd = artist.convert(src, frames_of(a.tftd, src), mcd)
+                pck, tab = mars_ruins_art.encode_pck(frames)
+            else:
+                pck, tab = remap_pck(read(need(a.tftd, 'TERRAIN', src + '.PCK')), mapping), read(need(a.tftd, 'TERRAIN', src + '.TAB'))
             write(os.path.join(mod, 'TERRAIN', s + '.MCD'), mcd)
-            write(os.path.join(mod, 'TERRAIN', s + '.PCK'), remap_pck(read(need(a.tftd, 'TERRAIN', src + '.PCK')), mapping))
-            write(os.path.join(mod, 'TERRAIN', s + '.TAB'), read(need(a.tftd, 'TERRAIN', src + '.TAB')))
+            write(os.path.join(mod, 'TERRAIN', s + '.PCK'), pck)
+            write(os.path.join(mod, 'TERRAIN', s + '.TAB'), tab)
             print('%s: terrain %-12s %3d objects' % (name, s, len(mcd) // MCD_SIZE))
         for b in blocks:
             write(os.path.join(mod, 'MAPS', b + '.MAP'), read(need(a.tftd, 'MAPS', b + '.MAP')))
@@ -431,9 +444,12 @@ def main():
                 write(os.path.join(mod, 'ROUTES', b + '.RMP'), read(rmp))
             else:
                 print('warning: no route file for ' + b)
-        for fname, index in sound_files():
-            write(os.path.join(mod, *fname.split('/')), tftd_wav(cat, entries[TFTD_BATTLE_SAMPLE + index]))
-        print('%s: %d map blocks, sounds: %d footsteps, 2 doors' % (name, len(blocks), 2 * FOOTSTEP_TYPES))
+        if tint == 'mars':
+            print('%s: %d map blocks, UFO sounds' % (name, len(blocks)))
+        else:
+            for fname, index in sound_files():
+                write(os.path.join(mod, *fname.split('/')), tftd_wav(cat, entries[TFTD_BATTLE_SAMPLE + index]))
+            print('%s: %d map blocks, sounds: %d footsteps, 2 doors' % (name, len(blocks), 2 * FOOTSTEP_TYPES))
         if name == 'Mars_Ruins':
             mars_globe_textures(a.ufo, mod)
 
