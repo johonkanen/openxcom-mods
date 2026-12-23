@@ -84,8 +84,15 @@ items:
       - STR_BLASTER_BOMB
       - STR_INCENDIARY_BLASTER_BOMB
 
-# Alien Grenade -> Alien Incendiaries -> each munition (with its weapon's own round known) -> manufacture
+# Alien Grenade, Stun Bomb or Blaster Bomb (any one) -> Alien Incendiaries -> each munition (with the original it
+# is made from known) -> manufacture. A dependency means all of them, so the two bombs open it with "unlocks".
 research:
+  - name: STR_STUN_BOMB
+    unlocks:
+      - STR_ALIEN_INCENDIARIES
+  - name: STR_BLASTER_BOMB
+    unlocks:
+      - STR_ALIEN_INCENDIARIES
   - name: STR_ALIEN_INCENDIARIES
     cost: 350
     points: 20
@@ -96,6 +103,7 @@ research:
     points: 10
     dependencies:
       - STR_ALIEN_INCENDIARIES
+      - STR_ALIEN_GRENADE
   - name: STR_SMALL_INCENDIARY_BOMB
     cost: 250
     points: 10
@@ -266,7 +274,7 @@ extraStrings:
       STR_INCENDIARY_BLASTER_BOMB: "Incendiary Blaster Bomb"
       STR_INCENDIARY_BLASTER_BOMB_UFOPEDIA: "A Blaster Bomb refitted with an Elerium-fed incendiary charge. Guided by waypoints like the original, it bursts into a firestorm that reaches farther than the Blaster Bomb's blast, though the flames hit less hard. Fire ignores armor; the ground burns longer than after our own incendiaries. Silacoids are immune."
       STR_ALIEN_INCENDIARIES: "Alien Incendiaries"
-      STR_ALIEN_INCENDIARIES_UFOPEDIA: "The alien grenade releases its Elerium in an instant. Slowed down, the same charge burns instead of exploding: hotter than our phosphorus, and for longer. We can now research incendiary versions of the alien grenade and, once we understand them, of the rounds for the Small Launcher and the Blaster Launcher."
+      STR_ALIEN_INCENDIARIES_UFOPEDIA: "Alien munitions release their Elerium in an instant. Slowed down, the same charge burns: hotter than our phosphorus, and for longer. We can now research incendiary versions of the alien grenade and of the rounds for the Small Launcher and the Blaster Launcher, each once we have studied the original."
       STR_ALIEN_INCENDIARY_GRENADE: "Alien Incendiary Grenade"
       STR_ALIEN_INCENDIARY_GRENADE_UFOPEDIA: "An alien grenade with a slow-burning Elerium charge. The fire is hotter than our own incendiary grenade's, spreads a little farther and burns longer. Fire ignores armor. Silacoids are immune."
       STR_SMALL_INCENDIARY_BOMB: "Small Incendiary Bomb"
@@ -278,7 +286,7 @@ extraStrings:
       STR_INCENDIARY_BLASTER_BOMB: "Incendiary Blaster Bomb"
       STR_INCENDIARY_BLASTER_BOMB_UFOPEDIA: "A Blaster Bomb refitted with an Elerium-fed incendiary charge. Guided by waypoints like the original, it bursts into a firestorm that reaches farther than the Blaster Bomb's blast, though the flames hit less hard. Fire ignores armour; the ground burns longer than after our own incendiaries. Silacoids are immune."
       STR_ALIEN_INCENDIARIES: "Alien Incendiaries"
-      STR_ALIEN_INCENDIARIES_UFOPEDIA: "The alien grenade releases its Elerium in an instant. Slowed down, the same charge burns instead of exploding: hotter than our phosphorus, and for longer. We can now research incendiary versions of the alien grenade and, once we understand them, of the rounds for the Small Launcher and the Blaster Launcher."
+      STR_ALIEN_INCENDIARIES_UFOPEDIA: "Alien munitions release their Elerium in an instant. Slowed down, the same charge burns: hotter than our phosphorus, and for longer. We can now research incendiary versions of the alien grenade and of the rounds for the Small Launcher and the Blaster Launcher, each once we have studied the original."
       STR_ALIEN_INCENDIARY_GRENADE: "Alien Incendiary Grenade"
       STR_ALIEN_INCENDIARY_GRENADE_UFOPEDIA: "An alien grenade with a slow-burning Elerium charge. The fire is hotter than our own incendiary grenade's, spreads a little farther and burns longer. Fire ignores armour. Silacoids are immune."
       STR_SMALL_INCENDIARY_BOMB: "Small Incendiary Bomb"

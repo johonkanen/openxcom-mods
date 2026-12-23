@@ -2,8 +2,8 @@
 # metadata.yml for Incendiary Grenade
 
 name: "Incendiary Grenade"
-version: 1.3
-description: "Adds an incendiary grenade that can be bought from the start of the game (5 in the starting base), and alien incendiaries: research them from the Alien Grenade, then an alien incendiary grenade and incendiary rounds for the Small Launcher and Blaster Launcher that burn hotter and longer. Run tools/incendiary_sprites.py once for the orange sprites."
+version: 1.4
+description: "Adds an incendiary grenade that can be bought from the start of the game (5 in the starting base), and alien incendiaries: research them from the Alien Grenade, Stun Bomb or Blaster Bomb, then an alien incendiary grenade and incendiary rounds for the Small Launcher and Blaster Launcher that burn hotter and longer. Run tools/incendiary_sprites.py once for the orange sprites."
 author: jari
 
 master: xcom1
