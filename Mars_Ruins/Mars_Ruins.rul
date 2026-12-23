@@ -1350,7 +1350,7 @@ events:
     background: BACK13.SCR
     everyMultiItemList:
       STR_MARTIAN_KEYSTONE: 1
-  - name: STR_RUINS_REVEALED_EVENT       # an alien interrogated on Mars: every ruin is on the map
+  - name: STR_RUINS_REVEALED_EVENT       # an alien interrogated on Mars: one or two more ruins are on the map
     description: STR_RUINS_REVEALED_EVENT_DESCRIPTION
     background: BACK13.SCR
   - name: STR_RUINS_CAPTURED_EVENT       # a crew lands at a ruin without aliens: the loot, sent to the base
@@ -2092,7 +2092,7 @@ exodus:
   finalSiteKey: STR_MARTIAN_KEYSTONE
   finalSiteShielded: STR_CYDONIA_SHIELDED
   commanderEvent: STR_COMMANDER_KEYSTONE_EVENT # a commander interrogated on Mars: a keystone without the pyramid
-  ruins:                      # hidden at random on Mars; crafts in flight find them, any alien interrogated there tells of them all
+  ruins:                      # hidden at random on Mars; crafts in flight find them, any alien interrogated there tells of one or two
     count: 8
     sites:                    # a ruins mission occupies one of them, as long as there are any
       STR_MARTIAN_RUINS_MU: STR_MARS_RUINS_MU
@@ -2101,6 +2101,7 @@ exodus:
     foundAlert: STR_RUINS_FOUND
     captureEvent: STR_RUINS_CAPTURED_EVENT
     revealEvent: STR_RUINS_REVEALED_EVENT
+    revealCount: [1, 2]       # hidden ruins each interrogated alien knows of
   pyramid:                    # one, hidden at random, always guarded, there until it is won
     mission: STR_MARTIAN_PYRAMID_MISSION
     deployment: STR_MARS_PYRAMID_P1
@@ -3920,7 +3921,7 @@ extraStrings:
       STR_MARS_BASE_ATTACK: "Attack on our base"
       STR_RUINS_FOUND: "ANCIENT RUINS FOUND{NEWLINE}NO ALIEN ACTIVITY"
       STR_RUINS_REVEALED_EVENT: "MARTIAN RUINS"
-      STR_RUINS_REVEALED_EVENT_DESCRIPTION: "The prisoner knows the old colony. Its ruins are now marked on our map. Reach them before the aliens do: ruins without aliens are ours to take. Navigators and leaders may know more, and a commander most of all."
+      STR_RUINS_REVEALED_EVENT_DESCRIPTION: "The prisoner knows a part of the old colony. What it told us of its ruins is now marked on our map; other prisoners may know of others. Reach them before the aliens do: ruins without aliens are ours to take. Navigators and leaders may also know of the pyramid, and a commander most of all."
       STR_RUINS_CAPTURED_EVENT: "RUINS CAPTURED"
       STR_RUINS_CAPTURED_EVENT_DESCRIPTION: "No aliens here. Our soldiers walked through halls buried for millennia and found alien alloys, weapons that still work and a carved tablet. Everything is on its way to our base. The tablet should go to our scientists first."
       STR_MARS_CYDONIA_MISSION: "Cydonia"
@@ -4045,7 +4046,7 @@ extraStrings:
       STR_MARS_BASE_ATTACK: "Attack on our base"
       STR_RUINS_FOUND: "ANCIENT RUINS FOUND{NEWLINE}NO ALIEN ACTIVITY"
       STR_RUINS_REVEALED_EVENT: "MARTIAN RUINS"
-      STR_RUINS_REVEALED_EVENT_DESCRIPTION: "The prisoner knows the old colony. Its ruins are now marked on our map. Reach them before the aliens do: ruins without aliens are ours to take. Navigators and leaders may know more, and a commander most of all."
+      STR_RUINS_REVEALED_EVENT_DESCRIPTION: "The prisoner knows a part of the old colony. What it told us of its ruins is now marked on our map; other prisoners may know of others. Reach them before the aliens do: ruins without aliens are ours to take. Navigators and leaders may also know of the pyramid, and a commander most of all."
       STR_RUINS_CAPTURED_EVENT: "RUINS CAPTURED"
       STR_RUINS_CAPTURED_EVENT_DESCRIPTION: "No aliens here. Our soldiers walked through halls buried for millennia and found alien alloys, weapons that still work and a carved tablet. Everything is on its way to our base. The tablet should go to our scientists first."
       STR_MARS_CYDONIA_MISSION: "Cydonia"
