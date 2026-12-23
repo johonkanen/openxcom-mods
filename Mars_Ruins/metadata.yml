@@ -2,7 +2,7 @@
 # metadata.yml for Mars Ruins
 
 name: "Mars Ruins"
-version: "0.8"
+version: "0.9"
 description: "The Mars campaign: after The Martian Solution, X-COM leaves Earth for a base on Mars (a real Mars map from NASA data) while Earth holds out for a limited time; Martian ruins (TFTD maps repainted as a half-buried alien colony) are hidden on it: find them from the air or by interrogating aliens, capture the empty ones, fight for the occupied ones; their tablet, or a navigator or leader, leads to a step pyramid, guarded by the old colony's own creatures (Tasoth, a Triscene, Aquatoids, Bio-Drones and Tentaculats from TFTD), whose keystone opens the shield around Cydonia, and a commander can give one too; Cydonia itself is a place on the Mars map, and the aliens build bases on Mars. Needs the fire-improvements OXCE build and your own TFTD and UFO files: run tools/tftd_import.py."
 author: jari
 requiredExtendedVersion: "8.7"
