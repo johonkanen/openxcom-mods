@@ -5,7 +5,7 @@ They also work in vanilla OpenXcom unless noted.
 
 | Mod | What it does | Needs |
 | --- | --- | --- |
-| `Heavy_Laser_Auto_Shot` | Gives the Heavy Laser a 3-round auto shot (35% accuracy, 45% TUs). | Any OpenXcom / OXCE |
+| `Heavy_Laser_Auto_Shot` | Gives the Heavy Laser a 3-round auto shot (40% accuracy, 40% TUs) and better snap (60%, 30% TUs) and aimed (90%, 65% TUs) shots: still less accurate than the Laser Rifle, but stronger. | Any OpenXcom / OXCE |
 | `Incendiary_Grenade` | Adds an orange incendiary grenade, buyable from day one (8 loaded on the starting Skyranger, 5 in base stores), and alien incendiaries: the research Alien Incendiaries (after the Alien Grenade, Stun Bomb or Blaster Bomb, any one) opens an alien incendiary grenade, a Small Launcher round and a Blaster Launcher round, slightly stronger than human ones and burning 2 turns longer (the longer burn needs the `fire-improvements` build). Needs its sprites made once (see below). | OXCE |
 | `Fire_Overhaul` | Power-scaled incendiary damage, certain ignition (also on stepping into fire), AI that leaves and routes around fire, fire that climbs, incendiary blasts that reach farther than their HE counterparts (but hurt less) and spread out past doorways, green grass that only carries a fire a few tiles, Cyberdiscs that explode when fire kills them, burning Sectoids and Snakemen that flee and burning Mutons that charge. Load after `Incendiary_Grenade`. | `fire-improvements` OXCE build |
 | `Building_Collapse` | Terrain left without support falls: blow out a building's ground floor (or burn it out) and the floors above come down, hurting whoever is on or under them; tree crowns and lamp heads fall with their trunk. | `fire-improvements` OXCE build |
