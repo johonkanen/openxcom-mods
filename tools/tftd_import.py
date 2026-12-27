@@ -21,8 +21,8 @@ What it does, for every terrain set and map block the mod's rules name:
     these maps use. UFO terrain keeps working as before.
   - SOUND/TFTD_*.wav: TFTD's footstep and door sounds, from SOUND/SAMPLE.CAT; the terrains play them through the
     rules' walkOffset, doorSound and slidingDoorSound (UFO terrain keeps UFO's sounds).
-  - The cargo ship's main deck can be broken open (open_deck below): in TFTD its last damaged stage is an
-    indestructible plate, so nothing ever makes a hole into the hold.
+  - The cargo ship's main deck and the floors of its lower decks can be broken open (open_ship_floors below): in
+    TFTD their last damaged stage is an indestructible plate, so nothing ever makes a hole in them.
   - BLANKS is UFO's own (it must have the same number of entries as TFTD's, or the maps would shift).
   - LOFTEMPS.DAT and SCANG.DAT are one merged table for all the mods, written identically into each, so the
     mods can be loaded together in any order.
@@ -320,84 +320,102 @@ def remap_mcd(data, name, tftd_lofts, lofts, tftd_scang, scang, mapping):
     return bytes(out)
 
 
-# The cargo ship's main deck: map block, level, and in its terrain set the deck plate, the damaged plate it turns
-# into, two entries no cargo ship map uses (they become the breakable copies) and the damaged copy's armour
-DECK_MAP, DECK_SET, DECK_LEVEL = 'CARGO00', 'CARGO1', 1
-DECK_PLATE, DECK_DAMAGED, DECK_SPARE = 55, 56, (98, 99)
-DECK_DAMAGED_ARMOUR = 40  # TFTD 50; with the plate's own 40 a high explosive pack (88, 80 a tile away) goes through
+# The cargo ship's floors that can be broken open. In its terrain set SHIP_SET: the floor plate, the damaged plate it
+# turns into, and two entries no cargo ship map uses, which become the breakable copies of the two
+SHIP_SET = 'CARGO1'
+DECK, CABIN, WALKWAY = (55, 56, 98, 99), (46, 47, 30, 31), (48, 49, 32, 33)
+DAMAGED_ARMOUR = 40       # of the damaged copies: a high explosive pack (88, 80 a tile away) goes through both
+# The two parts of the ship: map blocks and the row each starts at, the levels and plates to open, and one tile
+# (column, row, level) in every space it is safe to fall into, because one can walk out of it (FireTest's
+# deck_way_out checks that against the game's own pathfinding)
+SHIP_PARTS = [
+    ((('CARGO00', 0),), (1,), (DECK,), ((5, 30, 0),)),
+    ((('CARGO01', 0), ('CARGO02', 50)), (1, 2, 3), (DECK, CABIN, WALKWAY), (
+        (0, 1, 0), (3, 3, 1), (0, 9, 1), (12, 24, 1), (7, 32, 1), (9, 50, 1), (16, 3, 1), (18, 40, 1), (23, 32, 1), (0, 6, 2), (6, 8, 2))),
+]
 SOLID = 255               # MCD walking cost of what cannot be entered
 MCD_TU_WALK, MCD_ARMOUR, MCD_DIE, MCD_ALT, MCD_DOORS = 39, 42, 44, 46, (30, 35)
 
 
-def open_deck(mod, terrain_sets, blocks, blanks):
-    """Make the cargo ship's main deck breakable where there is hold to fall into: plate -> damaged plate -> hole.
-    Only tiles over the hold's one big walkable space change. The rest keeps TFTD's unbreakable deck: over the
-    sea, the hull, crates and pillars, and a sealed pocket nobody could walk out of. The copies are entries of
-    their own because the same plate is also the hold's floor, where a hole would show scorched earth."""
+def open_ship_floors(mod, terrain_sets, blocks, blanks):
+    """Make the cargo ship's floors breakable where there is room below: plate -> damaged plate -> hole.
+    Only tiles above a space one can walk out of change. The rest keeps TFTD's unbreakable plates: over the sea
+    (SEA, and CARGO3 around the lower decks), the hull, cargo and pillars, and sealed spaces. The copies are entries of their own because the same plates
+    are also the floor of the lowest level, where a hole would show scorched earth."""
     path = lambda folder, name: os.path.join(mod, folder, name)
     sets = [(s, blanks if s == 'BLANKS' else read(path('TERRAIN', s + '.MCD'))) for s in terrain_sets]
     records, first = [], {}
     for name, data in sets:
         first[name] = len(records)
         records += [(name, data[i:i + MCD_SIZE]) for i in range(0, len(data), MCD_SIZE)]
-    base = first[DECK_SET]
-    copies = [base + i for i in DECK_SPARE]
-    for b in blocks:
-        if set(read(path('MAPS', b + '.MAP'))[3:]) & set(copies):
-            sys.exit('%s uses %s entry %s: pick other DECK_SPARE entries' % (b, DECK_SET, DECK_SPARE))
-    if any(r[MCD_DIE] in DECK_SPARE or r[MCD_ALT] in DECK_SPARE for n, r in records if n == DECK_SET):
-        sys.exit('%s entries %s are in use: pick other DECK_SPARE entries' % (DECK_SET, DECK_SPARE))
+    base = first[SHIP_SET]
+    spare = {i for plate in (DECK, CABIN, WALKWAY) for i in plate[2:]}
+    in_use = {i - base for b in blocks for i in read(path('MAPS', b + '.MAP'))[3:]}
+    in_use |= {i for name, r in records if name == SHIP_SET for i in (r[MCD_DIE], r[MCD_ALT])}
+    if spare & in_use:
+        sys.exit('%s entries %s are in use: pick other spare entries' % (SHIP_SET, sorted(spare & in_use)))
 
-    mcd = bytearray(dict(sets)[DECK_SET])
-    for source, copy, die, armour in ((DECK_PLATE, DECK_SPARE[0], DECK_SPARE[1], None), (DECK_DAMAGED, DECK_SPARE[1], 0, DECK_DAMAGED_ARMOUR)):
-        rec = bytearray(mcd[source * MCD_SIZE:(source + 1) * MCD_SIZE])
-        rec[MCD_DIE] = die
-        if armour is not None:
-            rec[MCD_ARMOUR] = armour
-        mcd[copy * MCD_SIZE:(copy + 1) * MCD_SIZE] = rec
-    write(path('TERRAIN', DECK_SET + '.MCD'), bytes(mcd))
+    mcd = bytearray(dict(sets)[SHIP_SET])
+    for plate, damaged, plate_copy, damaged_copy in (DECK, CABIN, WALKWAY):
+        rec = bytearray(mcd[plate * MCD_SIZE:(plate + 1) * MCD_SIZE])
+        rec[MCD_DIE] = damaged_copy
+        mcd[plate_copy * MCD_SIZE:(plate_copy + 1) * MCD_SIZE] = rec
+        rec = bytearray(mcd[damaged * MCD_SIZE:(damaged + 1) * MCD_SIZE])
+        rec[MCD_DIE], rec[MCD_ARMOUR] = 0, DAMAGED_ARMOUR
+        mcd[damaged_copy * MCD_SIZE:(damaged_copy + 1) * MCD_SIZE] = rec
+    write(path('TERRAIN', SHIP_SET + '.MCD'), bytes(mcd))
 
-    # MAP: rows, columns, levels, then floor, west wall, north wall and object of each tile, top level first
-    data = bytearray(read(path('MAPS', DECK_MAP + '.MAP')))
-    rows, cols, levels = data[:3]
-    tile = lambda x, y, z: 3 + 4 * ((levels - 1 - z) * rows * cols + y * cols + x)
-    def part(x, y, z, p):
-        i = data[tile(x, y, z) + p]
-        return records[i] if i else (None, None)
-    def walkable(x, y):
-        floor, obj = part(x, y, 0, 0)[0], part(x, y, 0, 3)[1]
-        return floor not in (None, 'SEA') and (obj is None or obj[MCD_TU_WALK] != SOLID)
-    def wall(x, y, p):
-        rec = part(x, y, 0, p)[1]
-        return rec is not None and rec[MCD_TU_WALK] == SOLID and not any(rec[d] for d in MCD_DOORS)
-    spaces, seen = [], set()
-    for start in ((x, y) for y in range(rows) for x in range(cols)):
-        if start in seen or not walkable(*start):
-            continue
-        space, todo = set(), [start]
-        seen.add(start)
+    for part_blocks, levels_to_open, plates, seeds in SHIP_PARTS:
+        # MAP: rows, columns, levels, then floor, west wall, north wall and object of each tile, top level first
+        maps = {b: bytearray(read(path('MAPS', b + '.MAP'))) for b, _ in part_blocks}
+        where = {}   # tile -> (map, offset)
+        for b, row in part_blocks:
+            rows, cols, levels = maps[b][:3]
+            for z in range(levels):
+                for y in range(rows):
+                    for x in range(cols):
+                        where[x, y + row, z] = (b, 3 + 4 * ((levels - 1 - z) * rows * cols + y * cols + x))
+
+        def part(t, p):
+            b, i = where[t]
+            i = maps[b][i + p]
+            return records[i] if i else (None, None)
+
+        def walkable(t):
+            floor, obj = part(t, 0)[0], part(t, 3)[1]
+            return floor not in (None, 'SEA', 'CARGO3') and (obj is None or obj[MCD_TU_WALK] != SOLID)
+
+        def wall(t, p):
+            rec = part(t, p)[1]
+            return rec is not None and rec[MCD_TU_WALK] == SOLID and not any(rec[d] for d in MCD_DOORS)
+
+        safe = set(seeds)
+        if not all(t in where and walkable(t) for t in seeds):
+            sys.exit('%s: these are not the maps SHIP_PARTS was made for' % part_blocks[0][0])
+        todo = list(seeds)
         while todo:
-            x, y = todo.pop()
-            space.add((x, y))
-            for nx, ny, blocked in ((x + 1, y, lambda: wall(x + 1, y, 1)), (x - 1, y, lambda: wall(x, y, 1)),
-                                    (x, y + 1, lambda: wall(x, y + 1, 2)), (x, y - 1, lambda: wall(x, y, 2))):
-                if 0 <= nx < cols and 0 <= ny < rows and (nx, ny) not in seen and walkable(nx, ny) and not blocked():
-                    seen.add((nx, ny))
-                    todo.append((nx, ny))
-        spaces.append(space)
-    changed = kept = 0
-    for y in range(rows):
-        for x in range(cols):
-            i = tile(x, y, DECK_LEVEL)
-            if data[i] != base + DECK_PLATE:
+            t = x, y, z = todo.pop()
+            for n, edge, p in (((x + 1, y, z), (x + 1, y, z), 1), ((x - 1, y, z), t, 1), ((x, y + 1, z), (x, y + 1, z), 2), ((x, y - 1, z), t, 2)):
+                if n in where and n not in safe and walkable(n) and not wall(edge, p):
+                    safe.add(n)
+                    todo.append(n)
+        copies = {base + p[0]: base + p[2] for p in plates}
+        opened, kept = [], 0
+        for (x, y, z), (b, i) in where.items():
+            if z not in levels_to_open or maps[b][i] not in copies:
                 continue
-            if (x, y) in max(spaces, key=len):
-                data[i] = copies[0]
-                changed += 1
+            below = z - 1
+            while below > 0 and part((x, y, below), 0)[0] is None:
+                below -= 1   # nothing there: one falls on to the next level
+            if (x, y, below) in safe:
+                opened.append((b, i))
             else:
                 kept += 1
-    write(path('MAPS', DECK_MAP + '.MAP'), bytes(data))
-    print('%s: %d deck tiles can be broken open, %d stay (no hold to fall into)' % (DECK_MAP, changed, kept))
+        for b, i in opened:
+            maps[b][i] = copies[maps[b][i]]
+        for b in maps:
+            write(path('MAPS', b + '.MAP'), bytes(maps[b]))
+        print('%s: %d floor tiles can be broken open, %d stay (nowhere safe to fall)' % ('+'.join(maps), len(opened), kept))
 
 
 def terrain_of(rul, block):
@@ -542,9 +560,9 @@ def main():
         else:
             for fname, index in sound_files():
                 write(os.path.join(mod, *fname.split('/')), tftd_wav(cat, entries[TFTD_BATTLE_SAMPLE + index]))
-            deck = terrain_of(need(mod, name + '.rul'), DECK_MAP)
-            if deck:
-                open_deck(mod, *deck, read(need(a.ufo, 'TERRAIN', 'BLANKS.MCD')))
+            ship = terrain_of(need(mod, name + '.rul'), SHIP_PARTS[0][0][0][0])
+            if ship:
+                open_ship_floors(mod, *ship, read(need(a.ufo, 'TERRAIN', 'BLANKS.MCD')))
             print('%s: %d map blocks, sounds: %d footsteps, 2 doors' % (name, len(blocks), 2 * FOOTSTEP_TYPES))
         if name == 'Mars_Ruins':
             mars_globe_textures(a.ufo, mod)

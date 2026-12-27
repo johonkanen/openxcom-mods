@@ -44,9 +44,10 @@ terrain, maps and routes (port, island, cargo ship, cruise liner), recolours the
 night shading bands), merges TFTD's minimap tiles into a copy of `GEODATA/SCANG.DAT`, and copies TFTD's
 footstep and door sounds into `SOUND/`. The terrain sounds need the fire-improvements OXCE build (terrain keys
 `walkOffset`, `doorSound`, `slidingDoorSound`); other builds play UFO's sounds on these maps.
-It also makes the cargo ship's main deck breakable: in TFTD its last damaged stage is indestructible, here a second
-hit opens a hole into the hold (armour 40 twice; a high explosive pack goes straight through if `UFO_Interior_Breach` is on). The deck stays
-unbreakable over the sea, the hull, crates and pillars. Run the import again if you imported the maps before 0.4.
+It also makes the cargo ship's main deck and the floors of its lower decks (part two) breakable: in TFTD their last
+damaged stage is indestructible, here the next hit opens a hole (armour 40 or 30, then 40; a high explosive pack goes
+straight through if `UFO_Interior_Breach` is on). Floors stay unbreakable where there is nowhere safe to fall: over the sea, the
+hull, cargo and pillars, and sealed spaces. Run the import again if you imported the maps before 0.5.
 The same run fills `Mars_Ruins`: the pyramid's five TFTD aliens (`tools/mars_aliens.py`: sprites, corpses, pictures and
 sounds; Aquatoid, Tasoth and Triscene in rusty Mars colours; needs Pillow), the Mars globe textures (UFO's own, recoloured into a rust palette band) and
 the ruin maps; its terrain sets (named `MR_` + the TFTD name) are repainted by `tools/mars_ruins_art.py`:
