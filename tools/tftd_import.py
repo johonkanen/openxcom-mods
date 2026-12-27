@@ -21,8 +21,8 @@ What it does, for every terrain set and map block the mod's rules name:
     these maps use. UFO terrain keeps working as before.
   - SOUND/TFTD_*.wav: TFTD's footstep and door sounds, from SOUND/SAMPLE.CAT; the terrains play them through the
     rules' walkOffset, doorSound and slidingDoorSound (UFO terrain keeps UFO's sounds).
-  - The cargo ship's floors, in both parts of the mission, can be broken open (open_ship_floors below): in
-    TFTD their last damaged stage is an indestructible plate, so nothing ever makes a hole in them.
+  - The cargo ship's and the cruise ship's floors, in both parts of each mission, can be broken open
+    (open_ship_floors below): in TFTD their last damaged stage is an indestructible plate, so nothing ever makes a hole in them.
   - BLANKS is UFO's own (it must have the same number of entries as TFTD's, or the maps would shift).
   - LOFTEMPS.DAT and SCANG.DAT are one merged table for all the mods, written identically into each, so the
     mods can be loaded together in any order.
@@ -320,54 +320,95 @@ def remap_mcd(data, name, tftd_lofts, lofts, tftd_scang, scang, mapping):
     return bytes(out)
 
 
-# The cargo ship's floors that can be broken open. In its terrain set SHIP_SET: the floor plate, the damaged plate it
-# turns into, and two entries no cargo ship map uses, which become the breakable copies of the two
-SHIP_SET = 'CARGO1'
-DECK, CABIN, WALKWAY = (55, 56, 98, 99), (46, 47, 30, 31), (48, 49, 32, 33)
+# The ships' floors that can be broken open. Per terrain set: the least armour of the plates, and for each floor plate
+# the damaged plate it turns into and the entries of the breakable copies of the two. The copies are entries no map
+# uses (CARGO1), or new ones added at the end of the set (the cruise ship's sets are full).
+SHIP_PLATES = {
+    'CARGO1': (0, ((55, 56, 98, 99), (46, 47, 30, 31), (48, 49, 32, 33))),   # deck, cabins, walkways
+    # wooden deck, carpets, gratings: TFTD's armour 10-40 would let one blast open half a deck
+    'LINERA': (40, ((49, 51, 99, 100), (62, 63, 101, 102), (53, 54, 103, 104), (87, 88, 105, 106), (67, 88, 107, 108), (24, 19, 109, 110))),
+    'LINERD': (40, ((8, 9, 23, 24), (0, 1, 25, 26))),   # not 2: the lift, which the game never destroys
+}
 DAMAGED_ARMOUR = 40       # of the damaged copies: a high explosive pack (88, 80 a tile away) goes through both
-# The two parts of the ship: map blocks and the row each starts at, the levels and plates to open, and one tile
-# (column, row, level) in every space it is safe to fall into, because one can walk out of it (FireTest's
-# deck_way_out checks that against the game's own pathfinding)
+# The two parts of each ship: terrain, map blocks and the row each starts at, and one tile (column, row, level) in
+# every space it is safe to fall into, because one can walk out of it (FireTest's way_out checks compare that with the
+# game's own pathfinding)
 SHIP_PARTS = [
-    ((('CARGO00', 0),), (1, 2), (DECK, CABIN, WALKWAY), ((5, 30, 0), (1, 21, 1), (2, 30, 1))),
-    ((('CARGO01', 0), ('CARGO02', 50)), (1, 2, 3), (DECK, CABIN, WALKWAY), (
+    ('CARGO', (('CARGO00', 0),), ((5, 30, 0), (1, 21, 1), (2, 30, 1))),
+    ('CARGO', (('CARGO01', 0), ('CARGO02', 50)), (
         (0, 1, 0), (3, 3, 1), (0, 9, 1), (12, 24, 1), (7, 32, 1), (9, 50, 1), (16, 3, 1), (18, 40, 1), (23, 32, 1), (0, 6, 2), (6, 8, 2))),
+    ('LINERT', (('LINERT01', 0), ('LINERT00', 50)), ((1, 2, 0), (1, 0, 1), (4, 21, 2))),
+    ('LINERB', (('LINERB02', 0), ('LINERB03', 50)), (
+        (5, 6, 0), (6, 45, 0), (5, 6, 1), (10, 24, 1), (12, 24, 1), (17, 24, 1), (19, 24, 1), (21, 41, 1), (2, 2, 2))),
 ]
+# Where the transport stands in part one (columns, rows): the space between it and the ship's walls is boxed in
+LANDING_MAPS, LANDING_ZONE = ('CARGO00', 'LINERT01'), (range(10, 20), range(0, 20))
+OUTSIDE = (None, 'SEA', 'CARGO3')   # floors of the sea around the ships
 SOLID = 255               # MCD walking cost of what cannot be entered
-MCD_TU_WALK, MCD_ARMOUR, MCD_DIE, MCD_ALT, MCD_DOORS = 39, 42, 44, 46, (30, 35)
+MCD_TU_WALK, MCD_ARMOUR, MCD_DIE, MCD_ALT, MCD_LEVEL, MCD_DOORS = 39, 42, 44, 46, 48, (30, 35)
+MAX_STEP = 8              # the highest step the game lets a unit take
 
 
-def open_ship_floors(mod, terrain_sets, blocks, blanks):
-    """Make the cargo ship's floors breakable where there is room below: plate -> damaged plate -> hole.
-    Only tiles above a space one can walk out of change. The rest keeps TFTD's unbreakable plates: over the sea
-    (SEA, and CARGO3 around the lower decks), the hull, cargo and pillars, and sealed spaces. The copies are entries of their own because the same plates
+def open_ship_floors(mod, terrains, blanks):
+    """Make the ships' floors breakable where there is room below: plate -> damaged plate -> hole.
+    Only tiles above a space one can walk out of change. The rest keeps TFTD's unbreakable plates: over the sea,
+    the hull, cargo and pillars, and sealed spaces. The copies are entries of their own because the same plates
     are also the floor of the lowest level, where a hole would show scorched earth."""
     path = lambda folder, name: os.path.join(mod, folder, name)
-    sets = [(s, blanks if s == 'BLANKS' else read(path('TERRAIN', s + '.MCD'))) for s in terrain_sets]
-    records, first = [], {}
-    for name, data in sets:
-        first[name] = len(records)
-        records += [(name, data[i:i + MCD_SIZE]) for i in range(0, len(data), MCD_SIZE)]
-    base = first[SHIP_SET]
-    spare = {i for plate in (DECK, CABIN, WALKWAY) for i in plate[2:]}
-    in_use = {i - base for b in blocks for i in read(path('MAPS', b + '.MAP'))[3:]}
-    in_use |= {i for name, r in records if name == SHIP_SET for i in (r[MCD_DIE], r[MCD_ALT])}
-    if spare & in_use:
-        sys.exit('%s entries %s are in use: pick other spare entries' % (SHIP_SET, sorted(spare & in_use)))
+    mcds = {s: blanks if s == 'BLANKS' else read(path('TERRAIN', s + '.MCD')) for sets, _ in terrains.values() for s in sets}
+    split = lambda mcd: [mcd[i:i + MCD_SIZE] for i in range(0, len(mcd), MCD_SIZE)]
+    old_sizes = {s: len(mcd) // MCD_SIZE for s, mcd in mcds.items()}
+    maps = {b: bytearray(read(path('MAPS', b + '.MAP'))) for t in {part[0] for part in SHIP_PARTS} for b in terrains[t][1]}
 
-    mcd = bytearray(dict(sets)[SHIP_SET])
-    for plate, damaged, plate_copy, damaged_copy in (DECK, CABIN, WALKWAY):
-        rec = bytearray(mcd[plate * MCD_SIZE:(plate + 1) * MCD_SIZE])
-        rec[MCD_DIE] = damaged_copy
-        mcd[plate_copy * MCD_SIZE:(plate_copy + 1) * MCD_SIZE] = rec
-        rec = bytearray(mcd[damaged * MCD_SIZE:(damaged + 1) * MCD_SIZE])
-        rec[MCD_DIE], rec[MCD_ARMOUR] = 0, DAMAGED_ARMOUR
-        mcd[damaged_copy * MCD_SIZE:(damaged_copy + 1) * MCD_SIZE] = rec
-    write(path('TERRAIN', SHIP_SET + '.MCD'), bytes(mcd))
+    def offsets(sets, sizes):
+        """Terrain set -> the map number of its first entry, and the first number past them all."""
+        first, n = {}, 0
+        for s in sets:
+            first[s] = n
+            n += sizes[s]
+        return first, n
 
-    for part_blocks, levels_to_open, plates, seeds in SHIP_PARTS:
+    for s, (least_armour, plates) in SHIP_PLATES.items():
+        recs = split(mcds[s])
+        in_use = {i for r in recs for i in (r[MCD_DIE], r[MCD_ALT])}
+        for sets, blocks in terrains.values():
+            if s in sets:
+                base = offsets(sets, old_sizes)[0][s]
+                in_use |= {i - base for b in blocks if b in maps for i in maps[b][3:] if 0 <= i - base < len(recs)}
+        copies = {c for plate in plates for c in plate[2:]}
+        if copies & in_use:
+            sys.exit('%s entries %s are in use: pick others' % (s, sorted(copies & in_use)))
+        recs += [bytes(MCD_SIZE)] * (max(copies) + 1 - len(recs))
+        for plate, damaged, plate_copy, damaged_copy in plates:
+            rec = bytearray(recs[plate])
+            rec[MCD_DIE], rec[MCD_ARMOUR] = damaged_copy, max(rec[MCD_ARMOUR], least_armour)
+            recs[plate_copy] = bytes(rec)
+            rec = bytearray(recs[damaged])
+            rec[MCD_DIE], rec[MCD_ARMOUR] = 0, DAMAGED_ARMOUR
+            # a torn grating has no shape in TFTD: shots would pass through it and never break it
+            rec[LOFT_OFFSET:LOFT_OFFSET + 12] = recs[plate][LOFT_OFFSET:LOFT_OFFSET + 12]
+            recs[damaged_copy] = bytes(rec)
+        mcds[s] = b''.join(recs)
+        write(path('TERRAIN', s + '.MCD'), mcds[s])
+    sizes = {s: len(mcd) // MCD_SIZE for s, mcd in mcds.items()}
+
+    # sets that grew push the numbers of the ones after them
+    for t in {part[0] for part in SHIP_PARTS}:
+        sets, blocks = terrains[t]
+        (old, old_end), (new, new_end) = offsets(sets, old_sizes), offsets(sets, sizes)
+        if new_end > 255:
+            sys.exit('%s: %d entries, a map can only point to 255' % (t, new_end))
+        number = {old[s] + i: new[s] + i for s in sets for i in range(old_sizes[s])}
+        for b in blocks:
+            for i in range(3, len(maps[b])):
+                # LINERT01 has six numbers past the end (TFTD's own mistake), which the game reads as nothing: keep them there
+                maps[b][i] = number.get(maps[b][i], 255)
+
+    for t, part_blocks, seeds in SHIP_PARTS:
+        sets = terrains[t][0]
+        first, _ = offsets(sets, sizes)
+        records = [(s, r) for s in sets for r in split(mcds[s])]
         # MAP: rows, columns, levels, then floor, west wall, north wall and object of each tile, top level first
-        maps = {b: bytearray(read(path('MAPS', b + '.MAP'))) for b, _ in part_blocks}
         where = {}   # tile -> (map, offset)
         for b, row in part_blocks:
             rows, cols, levels = maps[b][:3]
@@ -376,57 +417,63 @@ def open_ship_floors(mod, terrain_sets, blocks, blanks):
                     for x in range(cols):
                         where[x, y + row, z] = (b, 3 + 4 * ((levels - 1 - z) * rows * cols + y * cols + x))
 
-        def part(t, p):
-            b, i = where[t]
+        def part(tile, p):
+            b, i = where[tile]
             i = maps[b][i + p]
-            return records[i] if i else (None, None)
+            return records[i] if 0 < i < len(records) else (None, None)
 
-        def walkable(t):
-            floor, obj = part(t, 0)[0], part(t, 3)[1]
-            return floor not in (None, 'SEA', 'CARGO3') and (obj is None or obj[MCD_TU_WALK] != SOLID)
+        def walkable(tile):
+            obj = part(tile, 3)[1]
+            return part(tile, 0)[0] not in OUTSIDE and (obj is None or obj[MCD_TU_WALK] != SOLID)
 
-        def wall(t, p):
-            rec = part(t, p)[1]
+        def wall(tile, p):
+            rec = part(tile, p)[1]
             return rec is not None and rec[MCD_TU_WALK] == SOLID and not any(rec[d] for d in MCD_DOORS)
 
+        def height(tile):
+            """How high one stands in the tile (stairs, crates), 0-24."""
+            levels = [struct.unpack_from('b', rec, MCD_LEVEL)[0] for rec in (part(tile, 0)[1], part(tile, 3)[1]) if rec]
+            return -min(levels + [0])
+
         safe = set(seeds)
-        if not all(t in where and walkable(t) for t in seeds):
+        if not all(tile in where and walkable(tile) for tile in seeds):
             sys.exit('%s: these are not the maps SHIP_PARTS was made for' % part_blocks[0][0])
         todo = list(seeds)
         while todo:
-            t = x, y, z = todo.pop()
-            for n, edge, p in (((x + 1, y, z), (x + 1, y, z), 1), ((x - 1, y, z), t, 1), ((x, y + 1, z), (x, y + 1, z), 2), ((x, y - 1, z), t, 2)):
-                if n in where and n not in safe and walkable(n) and not wall(edge, p):
+            tile = x, y, z = todo.pop()
+            for n, edge, p in (((x + 1, y, z), (x + 1, y, z), 1), ((x - 1, y, z), tile, 1), ((x, y + 1, z), (x, y + 1, z), 2), ((x, y - 1, z), tile, 2)):
+                if n in where and n not in safe and walkable(n) and not wall(edge, p) and abs(height(n) - height(tile)) <= MAX_STEP:
                     safe.add(n)
                     todo.append(n)
-        copies = {base + p[0]: base + p[2] for p in plates}
+        copies = {first[s] + p[0]: first[s] + p[2] for s in sets if s in SHIP_PLATES for p in SHIP_PLATES[s][1]}
         opened, kept = [], 0
         for (x, y, z), (b, i) in where.items():
-            if z not in levels_to_open or maps[b][i] not in copies:
+            if z == 0 or maps[b][i] not in copies:
                 continue
             below = z - 1
             while below > 0 and part((x, y, below), 0)[0] is None:
                 below -= 1   # nothing there: one falls on to the next level
-            if (x, y, below) in safe:
+            boxed_in = part_blocks[0][0] in LANDING_MAPS and below > 0 and x in LANDING_ZONE[0] and y in LANDING_ZONE[1]
+            if (x, y, below) in safe and not boxed_in:
                 opened.append((b, i))
             else:
                 kept += 1
         for b, i in opened:
             maps[b][i] = copies[maps[b][i]]
-        for b in maps:
-            write(path('MAPS', b + '.MAP'), bytes(maps[b]))
-        print('%s: %d floor tiles can be broken open, %d stay (nowhere safe to fall)' % ('+'.join(maps), len(opened), kept))
+        print('%s: %d floor tiles can be broken open, %d stay (nowhere safe to fall)' % ('+'.join(b for b, _ in part_blocks), len(opened), kept))
+    for b in maps:
+        write(path('MAPS', b + '.MAP'), bytes(maps[b]))
 
 
-def terrain_of(rul, block):
-    """(terrain sets, map blocks) of the terrain that has this map block."""
+def terrain_lists(rul):
+    """Terrain name -> (its terrain sets, its map blocks)."""
     text = read(rul).decode('utf-8')
     terrains = re.search(r'^terrains:\n(.*?)(?=^\S)', text, re.S | re.M).group(1)
-    for t in re.split(r'^  - name: ', terrains, flags=re.M):
-        blocks = re.findall(r'      - name: (\S+)', t)
-        if block in blocks:
-            return re.findall(r'      - (\S+)\n', re.search(r'    mapDataSets:\n((?:      - .*\n)+)', t).group(1)), blocks
-    return None
+    out = {}
+    for t in re.split(r'^  - name: ', terrains, flags=re.M)[1:]:
+        sets = re.search(r'    mapDataSets:\n((?:      - .*\n)+)', t).group(1)
+        out[t.split()[0]] = (re.findall(r'      - (\S+)', sets), re.findall(r'      - name: (\S+)', t))
+    return out
 
 
 def mod_lists(rul):
@@ -560,9 +607,9 @@ def main():
         else:
             for fname, index in sound_files():
                 write(os.path.join(mod, *fname.split('/')), tftd_wav(cat, entries[TFTD_BATTLE_SAMPLE + index]))
-            ship = terrain_of(need(mod, name + '.rul'), SHIP_PARTS[0][0][0][0])
-            if ship:
-                open_ship_floors(mod, *ship, read(need(a.ufo, 'TERRAIN', 'BLANKS.MCD')))
+            terrains = terrain_lists(need(mod, name + '.rul'))
+            if all(part[0] in terrains for part in SHIP_PARTS):
+                open_ship_floors(mod, terrains, read(need(a.ufo, 'TERRAIN', 'BLANKS.MCD')))
             print('%s: %d map blocks, sounds: %d footsteps, 2 doors' % (name, len(blocks), 2 * FOOTSTEP_TYPES))
         if name == 'Mars_Ruins':
             mars_globe_textures(a.ufo, mod)
