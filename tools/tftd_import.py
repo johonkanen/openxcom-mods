@@ -21,6 +21,8 @@ What it does, for every terrain set and map block the mod's rules name:
     these maps use. UFO terrain keeps working as before.
   - SOUND/TFTD_*.wav: TFTD's footstep and door sounds, from SOUND/SAMPLE.CAT; the terrains play them through the
     rules' walkOffset, doorSound and slidingDoorSound (UFO terrain keeps UFO's sounds).
+  - The cargo ship's main deck can be broken open (open_deck below): in TFTD its last damaged stage is an
+    indestructible plate, so nothing ever makes a hole into the hold.
   - BLANKS is UFO's own (it must have the same number of entries as TFTD's, or the maps would shift).
   - LOFTEMPS.DAT and SCANG.DAT are one merged table for all the mods, written identically into each, so the
     mods can be loaded together in any order.
@@ -318,6 +320,97 @@ def remap_mcd(data, name, tftd_lofts, lofts, tftd_scang, scang, mapping):
     return bytes(out)
 
 
+# The cargo ship's main deck: map block, level, and in its terrain set the deck plate, the damaged plate it turns
+# into, two entries no cargo ship map uses (they become the breakable copies) and the damaged copy's armour
+DECK_MAP, DECK_SET, DECK_LEVEL = 'CARGO00', 'CARGO1', 1
+DECK_PLATE, DECK_DAMAGED, DECK_SPARE = 55, 56, (98, 99)
+DECK_DAMAGED_ARMOUR = 40  # TFTD 50; with the plate's own 40 a high explosive pack (88, 80 a tile away) goes through
+SOLID = 255               # MCD walking cost of what cannot be entered
+MCD_TU_WALK, MCD_ARMOUR, MCD_DIE, MCD_ALT, MCD_DOORS = 39, 42, 44, 46, (30, 35)
+
+
+def open_deck(mod, terrain_sets, blocks, blanks):
+    """Make the cargo ship's main deck breakable where there is hold to fall into: plate -> damaged plate -> hole.
+    Only tiles over the hold's one big walkable space change. The rest keeps TFTD's unbreakable deck: over the
+    sea, the hull, crates and pillars, and a sealed pocket nobody could walk out of. The copies are entries of
+    their own because the same plate is also the hold's floor, where a hole would show scorched earth."""
+    path = lambda folder, name: os.path.join(mod, folder, name)
+    sets = [(s, blanks if s == 'BLANKS' else read(path('TERRAIN', s + '.MCD'))) for s in terrain_sets]
+    records, first = [], {}
+    for name, data in sets:
+        first[name] = len(records)
+        records += [(name, data[i:i + MCD_SIZE]) for i in range(0, len(data), MCD_SIZE)]
+    base = first[DECK_SET]
+    copies = [base + i for i in DECK_SPARE]
+    for b in blocks:
+        if set(read(path('MAPS', b + '.MAP'))[3:]) & set(copies):
+            sys.exit('%s uses %s entry %s: pick other DECK_SPARE entries' % (b, DECK_SET, DECK_SPARE))
+    if any(r[MCD_DIE] in DECK_SPARE or r[MCD_ALT] in DECK_SPARE for n, r in records if n == DECK_SET):
+        sys.exit('%s entries %s are in use: pick other DECK_SPARE entries' % (DECK_SET, DECK_SPARE))
+
+    mcd = bytearray(dict(sets)[DECK_SET])
+    for source, copy, die, armour in ((DECK_PLATE, DECK_SPARE[0], DECK_SPARE[1], None), (DECK_DAMAGED, DECK_SPARE[1], 0, DECK_DAMAGED_ARMOUR)):
+        rec = bytearray(mcd[source * MCD_SIZE:(source + 1) * MCD_SIZE])
+        rec[MCD_DIE] = die
+        if armour is not None:
+            rec[MCD_ARMOUR] = armour
+        mcd[copy * MCD_SIZE:(copy + 1) * MCD_SIZE] = rec
+    write(path('TERRAIN', DECK_SET + '.MCD'), bytes(mcd))
+
+    # MAP: rows, columns, levels, then floor, west wall, north wall and object of each tile, top level first
+    data = bytearray(read(path('MAPS', DECK_MAP + '.MAP')))
+    rows, cols, levels = data[:3]
+    tile = lambda x, y, z: 3 + 4 * ((levels - 1 - z) * rows * cols + y * cols + x)
+    def part(x, y, z, p):
+        i = data[tile(x, y, z) + p]
+        return records[i] if i else (None, None)
+    def walkable(x, y):
+        floor, obj = part(x, y, 0, 0)[0], part(x, y, 0, 3)[1]
+        return floor not in (None, 'SEA') and (obj is None or obj[MCD_TU_WALK] != SOLID)
+    def wall(x, y, p):
+        rec = part(x, y, 0, p)[1]
+        return rec is not None and rec[MCD_TU_WALK] == SOLID and not any(rec[d] for d in MCD_DOORS)
+    spaces, seen = [], set()
+    for start in ((x, y) for y in range(rows) for x in range(cols)):
+        if start in seen or not walkable(*start):
+            continue
+        space, todo = set(), [start]
+        seen.add(start)
+        while todo:
+            x, y = todo.pop()
+            space.add((x, y))
+            for nx, ny, blocked in ((x + 1, y, lambda: wall(x + 1, y, 1)), (x - 1, y, lambda: wall(x, y, 1)),
+                                    (x, y + 1, lambda: wall(x, y + 1, 2)), (x, y - 1, lambda: wall(x, y, 2))):
+                if 0 <= nx < cols and 0 <= ny < rows and (nx, ny) not in seen and walkable(nx, ny) and not blocked():
+                    seen.add((nx, ny))
+                    todo.append((nx, ny))
+        spaces.append(space)
+    changed = kept = 0
+    for y in range(rows):
+        for x in range(cols):
+            i = tile(x, y, DECK_LEVEL)
+            if data[i] != base + DECK_PLATE:
+                continue
+            if (x, y) in max(spaces, key=len):
+                data[i] = copies[0]
+                changed += 1
+            else:
+                kept += 1
+    write(path('MAPS', DECK_MAP + '.MAP'), bytes(data))
+    print('%s: %d deck tiles can be broken open, %d stay (no hold to fall into)' % (DECK_MAP, changed, kept))
+
+
+def terrain_of(rul, block):
+    """(terrain sets, map blocks) of the terrain that has this map block."""
+    text = read(rul).decode('utf-8')
+    terrains = re.search(r'^terrains:\n(.*?)(?=^\S)', text, re.S | re.M).group(1)
+    for t in re.split(r'^  - name: ', terrains, flags=re.M):
+        blocks = re.findall(r'      - name: (\S+)', t)
+        if block in blocks:
+            return re.findall(r'      - (\S+)\n', re.search(r'    mapDataSets:\n((?:      - .*\n)+)', t).group(1)), blocks
+    return None
+
+
 def mod_lists(rul):
     """Terrain sets and map blocks named in the mod's terrains (no YAML library needed)."""
     text = read(rul).decode('utf-8')
@@ -449,6 +542,9 @@ def main():
         else:
             for fname, index in sound_files():
                 write(os.path.join(mod, *fname.split('/')), tftd_wav(cat, entries[TFTD_BATTLE_SAMPLE + index]))
+            deck = terrain_of(need(mod, name + '.rul'), DECK_MAP)
+            if deck:
+                open_deck(mod, *deck, read(need(a.ufo, 'TERRAIN', 'BLANKS.MCD')))
             print('%s: %d map blocks, sounds: %d footsteps, 2 doors' % (name, len(blocks), 2 * FOOTSTEP_TYPES))
         if name == 'Mars_Ruins':
             mars_globe_textures(a.ufo, mod)
