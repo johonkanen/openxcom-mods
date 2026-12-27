@@ -21,7 +21,7 @@ What it does, for every terrain set and map block the mod's rules name:
     these maps use. UFO terrain keeps working as before.
   - SOUND/TFTD_*.wav: TFTD's footstep and door sounds, from SOUND/SAMPLE.CAT; the terrains play them through the
     rules' walkOffset, doorSound and slidingDoorSound (UFO terrain keeps UFO's sounds).
-  - The cargo ship's main deck and the floors of its lower decks can be broken open (open_ship_floors below): in
+  - The cargo ship's floors, in both parts of the mission, can be broken open (open_ship_floors below): in
     TFTD their last damaged stage is an indestructible plate, so nothing ever makes a hole in them.
   - BLANKS is UFO's own (it must have the same number of entries as TFTD's, or the maps would shift).
   - LOFTEMPS.DAT and SCANG.DAT are one merged table for all the mods, written identically into each, so the
@@ -329,7 +329,7 @@ DAMAGED_ARMOUR = 40       # of the damaged copies: a high explosive pack (88, 80
 # (column, row, level) in every space it is safe to fall into, because one can walk out of it (FireTest's
 # deck_way_out checks that against the game's own pathfinding)
 SHIP_PARTS = [
-    ((('CARGO00', 0),), (1,), (DECK,), ((5, 30, 0),)),
+    ((('CARGO00', 0),), (1, 2), (DECK, CABIN, WALKWAY), ((5, 30, 0), (1, 21, 1), (2, 30, 1))),
     ((('CARGO01', 0), ('CARGO02', 50)), (1, 2, 3), (DECK, CABIN, WALKWAY), (
         (0, 1, 0), (3, 3, 1), (0, 9, 1), (12, 24, 1), (7, 32, 1), (9, 50, 1), (16, 3, 1), (18, 40, 1), (23, 32, 1), (0, 6, 2), (6, 8, 2))),
 ]
