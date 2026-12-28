@@ -3,26 +3,26 @@
 The sprites are their authors' work, so they are not in this repository: download them (SOURCES below) into one
 folder, in any layout, and give it with --sprites. This makes, inside the mod's ignored folders:
   - Resources/Aliens/*_SHEET.png: the unit sprites (the Sentinel's green and the Grasper's pink turned into rust and dusty red)
-  - Resources/Aliens/*_BIG.png, *_FLOOR.png: the corpses; the Pharaoh and the Calcium Man have none and get one
-    from their other pictures
+  - Resources/Aliens/*_BIG.png, *_FLOOR.png: the corpses; the Calcium Man and the Ethereal Regent have none and get
+    one from their other pictures
   - Resources/Aliens/*_CPAL.png, *_INV.png: the Ufopaedia and inventory pictures
-  - SOUND/MARS_PHARAOH_DEATH.wav
 """
 import os
 import sys
 
-SOURCES = """  Pharaoh, Scorpoid, Ethereal Legate and Grand Master (Brain_322, Finnik): The X-Com Files by Solarius Scorch and its contributors, CC BY-NC
+SOURCES = """  Scorpoid, Ethereal Legate and Grand Master (Brain_322, Finnik): The X-Com Files by Solarius Scorch and its contributors, CC BY-NC
     https://github.com/SolariusScorch/XComFiles
   Mars Crawler: X-Mars / Mars-com by Nord
     https://openxcom.org/forum/index.php?topic=12255.0 , https://mod.io/g/openxcom/m/mars-com
   Sentinel: The Martian, arms by Duke_Falcon and Robin
     https://openxcom.org/forum/index.php?topic=9337.0
-  Grasper: The Martian; Calcium Man: Gifty, converted by The Martian
+  Grasper: The Martian; Calcium Man: Gifty, converted by The Martian; Ethereal Regent ("ethereal-leader-1" to "3"):
+  Jackstraw2323, from War of Shadows, posted by The Martian
     https://openxcom.org/forum/index.php?topic=4960.0"""
 
 # name: (unit sheet, inventory corpse, floor corpse(s), figure for the Ufopaedia, ready-made autopsy picture)
 ALIENS = {
-    'PHARAOH': ('PHARAOH.png', None, None, 'inventory_PHARAOH.png', None),
+    'REGENT': ('54471_ethereal-leader-1.png', None, None, '54473_ethereal-leader-2.png', '54475_ethereal-leader-3.png'),
     'SCORPOID': ('SCORPOID.png', 'bigob_SCORPOID.png', 'floorob_SCORPOID.png', 'inventory_SCORPOID.png', None),
     'SENTINEL': ('Unit_Sentinel.png', 'BigOb_Sentinel.png', 'FloorOb_Sentinel.png', None, None),
     'MARS_CRAWLER': ('crawler_sheet.png', None, 'floorobs_crawler.png', 'up_crawler.png', 'up_crawler.png'),
@@ -32,10 +32,13 @@ ALIENS = {
                      'inventory_ETHEREAL_GRAND_MASTER.png', None),
     'LEGATE': ('ETHEREAL_LEGATE.png', 'bigob_ETHEREAL_LEGATE.png', 'floorob_ETHEREAL_LEGATE.png', 'inventory_ETHEREAL_LEGATE.png', None),
 }
-SOUND_FILES = {'PHARAOH_DEATH': 'PharaohDeath.wav'}
-SIZES = {'PHARAOH': (512, 720), 'SCORPOID': (512, 680), 'SENTINEL': (512, 280), 'MARS_CRAWLER': (256, 840),
+SOUND_FILES = {}
+SIZES = {'REGENT': (256, 520), 'SCORPOID': (512, 680), 'SENTINEL': (512, 280), 'MARS_CRAWLER': (256, 840),
          'GRASPER': (256, 200), 'CALCIUM_MAN': (512, 680), 'GRAND_MASTER': (512, 200), 'LEGATE': (512, 200)}
-HAS_INVENTORY = ('PHARAOH', 'SCORPOID', 'GRAND_MASTER', 'LEGATE')
+HAS_INVENTORY = ('SCORPOID', 'GRAND_MASTER', 'LEGATE')
+# The Regent's three sheets were the three lives of a last enemy: robed, out of its robe, a crystal. Here they are one
+# death: (sheet, frame) of each picture of it.
+REGENT_DEATH = [(1, n) for n in (72, 73, 74, 75, 76, 77, 78, 80, 82, 84, 86, 88, 89)] + [(2, n) for n in range(74, 88)]
 RUST_BANDS = (1, 5, 6, 10)   # UFO's browns, oranges and sandstone, as in tftd_import.py
 
 
@@ -86,7 +89,8 @@ def run(t, folder, mod, pal, save_picture, back):
     same = list(range(256))
     # the Legate's body on the floor is still golden: as white as its robe
     white = [5 * 16 + (c & 15) if c >> 4 == 9 else c for c in same]
-    colours = {'SENTINEL': rust(pal), 'GRASPER': dusty_red(pal), 'LEGATE': white}
+    colours = {'SENTINEL': rust(pal), 'GRASPER': dusty_red(pal), 'LEGATE': white,
+               'REGENT': [0 if c >> 4 in (3, 4) else c for c in same]}     # traces of the green background
 
     def indexed(name, mapping=same):
         im = Image.open(src[name])
@@ -177,6 +181,16 @@ def run(t, folder, mod, pal, save_picture, back):
     for name, (sheet, big, floor, figure, autopsy) in ALIENS.items():
         mapping = colours.get(name, same)
         units = indexed(sheet, mapping)
+        if name == 'REGENT':
+            sheets = {1: units, 2: indexed(figure, mapping), 3: indexed(autopsy, mapping)}
+
+            def part(k, n):
+                return sheets[k].crop((n % 8 * 32, n // 8 * 40, n % 8 * 32 + 32, n // 8 * 40 + 40))
+            units = Image.new('P', SIZES[name], 0)
+            units.putpalette(flat)
+            units.paste(sheets[1].crop((0, 0, 256, 360)), (0, 0))
+            for i, (k, n) in enumerate(REGENT_DEATH, 72):
+                units.paste(part(k, n), (i % 8 * 32, i // 8 * 40))
         if units.size != SIZES[name]:
             sys.exit('%s: %dx%d, expected %dx%d' % ((sheet,) + units.size + SIZES[name]))
         save(units, name + '_SHEET')
@@ -184,7 +198,9 @@ def run(t, folder, mod, pal, save_picture, back):
         def frame(n):
             x, y = n % (units.width // 32) * 32, n // (units.width // 32) * 40
             return units.crop((x, y, x + 32, y + 40))
-        if name == 'SENTINEL':          # facing the reader; its arms are part of the body
+        if name == 'REGENT':
+            figure = cut(double(double(rgba(frame(3)))))
+        elif name == 'SENTINEL':        # facing the reader; its arms are part of the body
             figure = cut(double(double(rgba(frame(16 + 3)))))
         elif name == 'CALCIUM_MAN':     # legs, right arm, body, left arm
             figure = rgba(frame(16 + 3))
@@ -198,7 +214,13 @@ def run(t, folder, mod, pal, save_picture, back):
             if name in HAS_INVENTORY:
                 save(indexed(ALIENS[name][3]), name + '_INV')
             figure = cut(figure)
-        if big is None and floor is None:   # no corpse of its own: the figure standing, and fallen over
+        if name == 'REGENT':            # the crystal: large in the hand, small on the floor
+            crystal = Image.new('P', (32, 48), 0)
+            crystal.putpalette(flat)
+            crystal.paste(part(3, 0).crop((0, 0, 32, 31)), (0, 8))
+            save(crystal, name + '_BIG')
+            save(part(2, 87), name + '_FLOOR')
+        elif big is None and floor is None:   # no corpse of its own: the figure standing, and fallen over
             save(to_battle(figure.copy(), (32, 46)).crop((0, -2, 32, 46)), name + '_BIG')
             fallen = Image.new('P', (32, 40), 0)
             fallen.putpalette(flat)
@@ -218,7 +240,9 @@ def run(t, folder, mod, pal, save_picture, back):
         if name in ('CALCIUM_MAN', 'GRAND_MASTER'):     # met only in the last mission: no autopsies
             continue
         body = figure.rotate(180) if name == 'SCORPOID' else figure
-        if name == 'SENTINEL':
+        if name == 'REGENT':
+            body = cut(double(double(rgba(part(2, 3)))))
+        elif name == 'SENTINEL':
             body = cut(double(double(rgba(indexed(floor, mapping)))))
         elif name == 'GRASPER':
             body = cut(double(double(rgba(indexed(big, mapping)))))

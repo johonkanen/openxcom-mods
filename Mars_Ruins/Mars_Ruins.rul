@@ -21,7 +21,7 @@
 #     a commander interrogated on Mars (alien base, or defending ours) -> a keystone, no pyramid
 #   The pyramid's garrison is the old colony's own: from TFTD Tasoth and a Triscene above, Aquatoids, Bio-Drones and
 #   Tentaculats in the vault; from other mods (download them, see tools/mars_downloaded.py) Scorpoids above, two
-#   Sentinels and the Pharaoh, near the keystone, below. A Mars Crawler joins the aliens in a ruin. Graspers grow in the
+#   Sentinels and the Ethereal Regent, near the keystone, below. A Mars Crawler joins the aliens in a ruin. Graspers grow in the
 #   ruins and around the pyramid where TFTD had plants: they never move and need not be killed. In Cydonia Calcium Men
 #   replace some soldiers, and an Ethereal Grand Master one of the commanders.
 #   Cydonia is on the map once the pyramid is found or a commander talks, but shielded until the keystone is
@@ -663,7 +663,7 @@ alienDeployments:
       music: GMNEWMAR
   - type: STR_MARS_PYRAMID_P2
     data:                      # fixed units, whatever race the site has
-      - customUnitType: STR_PHARAOH_RULER
+      - customUnitType: STR_REGENT_RULER
         alienRank: 0
         lowQty: 1
         highQty: 1
@@ -737,7 +737,7 @@ alienDeployments:
     script: MARS_TLETH_P2_P3
     shade: 15
     placedItems: {STR_MARTIAN_KEYSTONE: 1} # lies somewhere in the vault; carried out through the way in, the pyramid is done
-    placedItemsNear: STR_PHARAOH_RULER
+    placedItemsNear: STR_REGENT_RULER
     missionCompleteText: STR_KEYSTONE_RECOVERED
     objectiveComplete: [STR_MARTIAN_KEYSTONE, 50]
     briefing:
@@ -1899,8 +1899,8 @@ units:
     energyRecovery: 20
     spawnUnit: STR_TENTACULAT_TERRORIST
     livingWeapon: true
-  - type: STR_PHARAOH_RULER
-    race: STR_PHARAOH
+  - type: STR_REGENT_RULER
+    race: STR_REGENT
     rank: STR_LIVE_RULER
     stats:
       tu: 66
@@ -1914,11 +1914,11 @@ units:
       psiStrength: 80
       psiSkill: 55
       melee: 80
-    armor: PHARAOH_ARMOR0
+    armor: REGENT_ARMOR0
     standHeight: 22
-    kneelHeight: 18
+    kneelHeight: 22
     value: 50
-    deathSound: 212
+    deathSound: 9
     intelligence: 8
     aggression: 0
     energyRecovery: 40
@@ -2180,20 +2180,19 @@ armors:
     allowInv: false
     painImmune: true
     deathFrames: 18
-  - type: PHARAOH_ARMOR0
-    spriteSheet: MR_PHARAOH.PCK
-    drawingRoutine: 0
+  - type: REGENT_ARMOR0
+    spriteSheet: MR_REGENT.PCK
+    drawingRoutine: 4
     size: 1
-    corpseBattle: [STR_PHARAOH_CORPSE]
-    corpseGeo: STR_PHARAOH_CORPSE
+    corpseBattle: [STR_REGENT_CORPSE]
+    corpseGeo: STR_REGENT_CORPSE
     frontArmor: 25
     sideArmor: 25
     rearArmor: 20
     underArmor: 10
     damageModifier: [1.0, 0.9, 0.7, 0.9, 0.8, 0.8, 0.8, 1.0, 1.0, 0.0]
-    loftempsSet: [2]
-    spriteInv: MARS_PHARAOH_INV
-    deathFrames: 16
+    loftempsSet: [3]
+    deathFrames: 27
   - type: SCORPOID_ARMOR0
     spriteSheet: MR_SCORPOID.PCK
     drawingRoutine: 0
@@ -2387,7 +2386,7 @@ items:
     armor: 26
     power: 100
     blastRadius: 5
-  - type: STR_PHARAOH_CORPSE
+  - type: STR_REGENT_CORPSE
     size: 0.4
     costSell: 20000
     weight: 30
@@ -2672,7 +2671,7 @@ items:
     recover: true
     liveAlien: true
     costSell: 60000
-  - type: STR_PHARAOH_RULER
+  - type: STR_REGENT_RULER
     size: 0.0
     recover: true
     liveAlien: true
@@ -2820,21 +2819,21 @@ research:
   - name: STR_BIODRONE
     points: 50
     needItem: true
-  - name: STR_PHARAOH_CORPSE
+  - name: STR_REGENT_CORPSE
     cost: 180
     points: 50
     needItem: true
-    lookup: STR_PHARAOH_AUTOPSY
-  - name: STR_PHARAOH_RULER
+    lookup: STR_REGENT_AUTOPSY
+  - name: STR_REGENT_RULER
     cost: 190
     points: 50
     needItem: true
-    lookup: STR_PHARAOH
+    lookup: STR_REGENT
     destroyItem: true
-  - name: STR_PHARAOH_AUTOPSY
+  - name: STR_REGENT_AUTOPSY
     points: 50
     needItem: true
-  - name: STR_PHARAOH
+  - name: STR_REGENT
     points: 50
     needItem: true
   - name: STR_SCORPOID_CORPSE
@@ -2998,20 +2997,20 @@ ufopaedia:
       - STR_BIODRONE_AUTOPSY
     image_id: MARS_BIODRONE_AUTOPSY_CPAL
     text: STR_BIODRONE_AUTOPSY_UFOPEDIA
-  - id: STR_PHARAOH
+  - id: STR_REGENT
     type_id: 10
     section: STR_ALIEN_LIFE_FORMS
     requires:
-      - STR_PHARAOH
-    image_id: MARS_PHARAOH_CPAL
-    text: STR_PHARAOH_UFOPEDIA
-  - id: STR_PHARAOH_AUTOPSY
+      - STR_REGENT
+    image_id: MARS_REGENT_CPAL
+    text: STR_REGENT_UFOPEDIA
+  - id: STR_REGENT_AUTOPSY
     type_id: 10
     section: STR_ALIEN_LIFE_FORMS
     requires:
-      - STR_PHARAOH_AUTOPSY
-    image_id: MARS_PHARAOH_AUTOPSY_CPAL
-    text: STR_PHARAOH_AUTOPSY_UFOPEDIA
+      - STR_REGENT_AUTOPSY
+    image_id: MARS_REGENT_AUTOPSY_CPAL
+    text: STR_REGENT_AUTOPSY_UFOPEDIA
   - id: STR_SCORPOID
     type_id: 10
     section: STR_ALIEN_LIFE_FORMS
@@ -4765,7 +4764,7 @@ extraSprites:
       102: Resources/Aliens/TASOTH_BIG.png
       103: Resources/Aliens/TENTACULAT_BIG.png
       104: Resources/Aliens/BIODRONE_BIG.png
-      105: Resources/Aliens/PHARAOH_BIG.png
+      105: Resources/Aliens/REGENT_BIG.png
       106: Resources/Aliens/SCORPOID_BIG.png
       107: Resources/Aliens/SENTINEL_BIG.png
       108: Resources/Aliens/GRASPER_BIG.png
@@ -4786,7 +4785,7 @@ extraSprites:
       106: Resources/Aliens/TRISCENE_FLOOR4.png
       107: Resources/Aliens/TENTACULAT_FLOOR.png
       108: Resources/Aliens/BIODRONE_FLOOR.png
-      109: Resources/Aliens/PHARAOH_FLOOR.png
+      109: Resources/Aliens/REGENT_FLOOR.png
       111: Resources/Aliens/SCORPOID_FLOOR.png
       112: Resources/Aliens/SENTINEL_FLOOR.png
       113: Resources/Aliens/MARS_CRAWLER_FLOOR1.png
@@ -4858,18 +4857,18 @@ extraSprites:
     singleImage: true
     files:
       0: Resources/Aliens/BIODRONE_AUTOPSY_CPAL.png
-  - type: MARS_PHARAOH_CPAL
+  - type: MARS_REGENT_CPAL
     width: 320
     height: 200
     singleImage: true
     files:
-      0: Resources/Aliens/PHARAOH_CPAL.png
-  - type: MARS_PHARAOH_AUTOPSY_CPAL
+      0: Resources/Aliens/REGENT_CPAL.png
+  - type: MARS_REGENT_AUTOPSY_CPAL
     width: 320
     height: 200
     singleImage: true
     files:
-      0: Resources/Aliens/PHARAOH_AUTOPSY_CPAL.png
+      0: Resources/Aliens/REGENT_AUTOPSY_CPAL.png
   - type: MARS_SCORPOID_CPAL
     width: 320
     height: 200
@@ -4930,13 +4929,13 @@ extraSprites:
     singleImage: true
     files:
       0: Resources/Aliens/GRAND_MASTER_CPAL.png
-  - type: MR_PHARAOH.PCK
-    width: 512
-    height: 720
+  - type: MR_REGENT.PCK
+    width: 256
+    height: 520
     subX: 32
     subY: 40
     files:
-      0: Resources/Aliens/PHARAOH_SHEET.png
+      0: Resources/Aliens/REGENT_SHEET.png
   - type: MR_SCORPOID.PCK
     width: 512
     height: 680
@@ -4986,12 +4985,6 @@ extraSprites:
     subY: 40
     files:
       0: Resources/Aliens/LEGATE_SHEET.png
-  - type: MARS_PHARAOH_INV
-    width: 320
-    height: 200
-    singleImage: true
-    files:
-      0: Resources/Aliens/PHARAOH_INV.png
   - type: MARS_SCORPOID_INV
     width: 320
     height: 200
@@ -5051,7 +5044,6 @@ extraSounds:
       209: SOUND/MARS_TENTACULAT_TOUCH.wav
       210: SOUND/MARS_BIODRONE_FIRE.wav
       211: SOUND/MARS_SCORPOID_DEATH.wav
-      212: SOUND/MARS_PHARAOH_DEATH.wav
 
 extraStrings:
   - type: en-US
@@ -5162,8 +5154,8 @@ extraStrings:
       STR_TENTACULAT: "Tentaculat"
       STR_TENTACULAT_TERRORIST: "Tentaculat"
       STR_MARS_ZOMBIE: "Zombie"
-      STR_PHARAOH: "Pharaoh"
-      STR_PHARAOH_RULER: "Pharaoh"
+      STR_REGENT: "Ethereal Regent"
+      STR_REGENT_RULER: "Ethereal Regent"
       STR_SCORPOID: "Scorpoid"
       STR_SCORPOID_GUARD: "Scorpoid Guard"
       STR_SENTINEL: "Sentinel"
@@ -5188,8 +5180,8 @@ extraStrings:
       STR_BIODRONE_AUTOPSY: "Bio-Drone Autopsy"
       STR_TENTACULAT_CORPSE: "Tentaculat Corpse"
       STR_TENTACULAT_AUTOPSY: "Tentaculat Autopsy"
-      STR_PHARAOH_CORPSE: "Pharaoh Corpse"
-      STR_PHARAOH_AUTOPSY: "Pharaoh Autopsy"
+      STR_REGENT_CORPSE: "Ethereal Regent Corpse"
+      STR_REGENT_AUTOPSY: "Ethereal Regent Autopsy"
       STR_SCORPOID_CORPSE: "Scorpoid Corpse"
       STR_SCORPOID_AUTOPSY: "Scorpoid Autopsy"
       STR_SENTINEL_CORPSE: "Sentinel Corpse"
@@ -5210,8 +5202,8 @@ extraStrings:
       STR_BIODRONE_AUTOPSY_UFOPEDIA: "The brain is badly scarred: it was cut until it obeyed. Most of the brains in these machines were alien. This one is human, and older than any city on Earth."
       STR_TENTACULAT_UFOPEDIA: "The horror of the crypt: a huge brain that floats on its own and trails long tentacles. Whoever it touches becomes a mindless zombie, and when the zombie dies another Tentaculat tears its way out. Shoot it before it comes close. Explosives work best."
       STR_TENTACULAT_AUTOPSY_UFOPEDIA: "The creature is almost all brain. It has no mouth; the stomach ends in a connector, so somebody had to feed it. The tentacles inject a fluid that rebuilds the victim from the inside within seconds. The tissue is soft and tears easily from pressure waves."
-      STR_PHARAOH_UFOPEDIA: "The last ruler of the old colony, still in the red cape and tall crown its people gave it. On Earth such crowns were carved on temple walls; we know now where they were first seen. It rarely strays from the keystone, and it attacks the mind as readily as the body."
-      STR_PHARAOH_AUTOPSY_UFOPEDIA: "What wore this cape was dead long before we shot it. The body is dry as paper, held together by a web of thin wire and by the will of its owner. Most of it fell to dust on the way to the table. The crown is alien alloy under a skin of real gold."
+      STR_REGENT_UFOPEDIA: "An Ethereal in red and gold, left behind to rule the old colony when the others went to Cydonia. The first people of Earth may have seen it: robes and crowns like these are carved on temple walls. It rarely strays from the keystone, and it attacks the mind as readily as the body."
+      STR_REGENT_AUTOPSY_UFOPEDIA: "The robe burst and something with six limbs stood up in it, then burned away to this crystal. Under our instruments the shape is still there, folded up small. We think all Ethereals looked like this once, and that the crystal could have grown the body again."
       STR_SCORPOID_UFOPEDIA: "The elite guard of the pyramid: an armoured scorpion that stands upright and uses plasma weapons. Its shell turns bullets, blades and claws, but it cooks in a fire. The guards hold their posts and react quickly."
       STR_SCORPOID_AUTOPSY_UFOPEDIA: "The shell is chitin with fine threads of alien alloy grown into it. It carries heat straight to the soft body inside, which makes fire the best weapon against it. There is no trace of cloning: these creatures have bred in the desert around the pyramid for thousands of years."
       STR_SENTINEL_UFOPEDIA: "A guard machine as old as the vault, hovering on the last of its power. Its paint is gone and its shell has rusted to the colour of the stone. It waits, sees well and fires a plasma beam from its head. Fire does almost nothing to it; explosives work best."
@@ -5330,8 +5322,8 @@ extraStrings:
       STR_TENTACULAT: "Tentaculat"
       STR_TENTACULAT_TERRORIST: "Tentaculat"
       STR_MARS_ZOMBIE: "Zombie"
-      STR_PHARAOH: "Pharaoh"
-      STR_PHARAOH_RULER: "Pharaoh"
+      STR_REGENT: "Ethereal Regent"
+      STR_REGENT_RULER: "Ethereal Regent"
       STR_SCORPOID: "Scorpoid"
       STR_SCORPOID_GUARD: "Scorpoid Guard"
       STR_SENTINEL: "Sentinel"
@@ -5356,8 +5348,8 @@ extraStrings:
       STR_BIODRONE_AUTOPSY: "Bio-Drone Autopsy"
       STR_TENTACULAT_CORPSE: "Tentaculat Corpse"
       STR_TENTACULAT_AUTOPSY: "Tentaculat Autopsy"
-      STR_PHARAOH_CORPSE: "Pharaoh Corpse"
-      STR_PHARAOH_AUTOPSY: "Pharaoh Autopsy"
+      STR_REGENT_CORPSE: "Ethereal Regent Corpse"
+      STR_REGENT_AUTOPSY: "Ethereal Regent Autopsy"
       STR_SCORPOID_CORPSE: "Scorpoid Corpse"
       STR_SCORPOID_AUTOPSY: "Scorpoid Autopsy"
       STR_SENTINEL_CORPSE: "Sentinel Corpse"
@@ -5378,8 +5370,8 @@ extraStrings:
       STR_BIODRONE_AUTOPSY_UFOPEDIA: "The brain is badly scarred: it was cut until it obeyed. Most of the brains in these machines were alien. This one is human, and older than any city on Earth."
       STR_TENTACULAT_UFOPEDIA: "The horror of the crypt: a huge brain that floats on its own and trails long tentacles. Whoever it touches becomes a mindless zombie, and when the zombie dies another Tentaculat tears its way out. Shoot it before it comes close. Explosives work best."
       STR_TENTACULAT_AUTOPSY_UFOPEDIA: "The creature is almost all brain. It has no mouth; the stomach ends in a connector, so somebody had to feed it. The tentacles inject a fluid that rebuilds the victim from the inside within seconds. The tissue is soft and tears easily from pressure waves."
-      STR_PHARAOH_UFOPEDIA: "The last ruler of the old colony, still in the red cape and tall crown its people gave it. On Earth such crowns were carved on temple walls; we know now where they were first seen. It rarely strays from the keystone, and it attacks the mind as readily as the body."
-      STR_PHARAOH_AUTOPSY_UFOPEDIA: "What wore this cape was dead long before we shot it. The body is dry as paper, held together by a web of thin wire and by the will of its owner. Most of it fell to dust on the way to the table. The crown is alien alloy under a skin of real gold."
+      STR_REGENT_UFOPEDIA: "An Ethereal in red and gold, left behind to rule the old colony when the others went to Cydonia. The first people of Earth may have seen it: robes and crowns like these are carved on temple walls. It rarely strays from the keystone, and it attacks the mind as readily as the body."
+      STR_REGENT_AUTOPSY_UFOPEDIA: "The robe burst and something with six limbs stood up in it, then burned away to this crystal. Under our instruments the shape is still there, folded up small. We think all Ethereals looked like this once, and that the crystal could have grown the body again."
       STR_SCORPOID_UFOPEDIA: "The elite guard of the pyramid: an armoured scorpion that stands upright and uses plasma weapons. Its shell turns bullets, blades and claws, but it cooks in a fire. The guards hold their posts and react quickly."
       STR_SCORPOID_AUTOPSY_UFOPEDIA: "The shell is chitin with fine threads of alien alloy grown into it. It carries heat straight to the soft body inside, which makes fire the best weapon against it. There is no trace of cloning: these creatures have bred in the desert around the pyramid for thousands of years."
       STR_SENTINEL_UFOPEDIA: "A guard machine as old as the vault, hovering on the last of its power. Its paint is gone and its shell has rusted to the colour of the stone. It waits, sees well and fires a plasma beam from its head. Fire does almost nothing to it; explosives work best."

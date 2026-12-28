@@ -110,7 +110,7 @@ PYRAMID = ['    markerName: STR_MARTIAN_PYRAMID',
            briefing('STR_MARTIAN_PYRAMID', 'STR_MARTIAN_PYRAMID_BRIEFING')]
 VAULT = ['    shade: 15',
          '    placedItems: {STR_MARTIAN_KEYSTONE: 1} # lies somewhere in the vault; carried out through the way in, the pyramid is done',
-         '    placedItemsNear: STR_PHARAOH_RULER',
+         '    placedItemsNear: STR_REGENT_RULER',
          '    missionCompleteText: STR_KEYSTONE_RECOVERED',
          '    objectiveComplete: [STR_MARTIAN_KEYSTONE, 50]',
          briefing('STR_MARTIAN_PYRAMID_VAULT', 'STR_MARTIAN_PYRAMID_VAULT_BRIEFING')]
@@ -457,7 +457,7 @@ HEADER = """# Mars Ruins: the Mars campaign. Needs the fire-improvements OXCE bu
 #     a commander interrogated on Mars (alien base, or defending ours) -> a keystone, no pyramid
 #   The pyramid's garrison is the old colony's own: from TFTD Tasoth and a Triscene above, Aquatoids, Bio-Drones and
 #   Tentaculats in the vault; from other mods (download them, see tools/mars_downloaded.py) Scorpoids above, two
-#   Sentinels and the Pharaoh, near the keystone, below. A Mars Crawler joins the aliens in a ruin. Graspers grow in the
+#   Sentinels and the Ethereal Regent, near the keystone, below. A Mars Crawler joins the aliens in a ruin. Graspers grow in the
 #   ruins and around the pyramid where TFTD had plants: they never move and need not be killed. In Cydonia Calcium Men
 #   replace some soldiers, and an Ethereal Grand Master one of the commanders.
 #   Cydonia is on the map once the pyramid is found or a commander talks, but shielded until the keystone is
