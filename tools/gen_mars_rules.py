@@ -99,7 +99,9 @@ RUINS = ['    markerName: STR_MARTIAN_RUINS',
          '    alertBackground: BACK03.SCR',
          '    duration: [240, 336]       # hours: 10-14 days to get there',
          '    despawnPenalty: 200',
-         '    placedItems: {STR_MARTIAN_GLYPH_TABLET: 1} # lies somewhere in the ruins: a win recovers it, a retreat if carried',
+         '    placedItems: {STR_MARTIAN_GLYPH_TABLET: 1} # lies somewhere in the ruins; getting it out is enough, the aliens may stay',
+         '    missionCompleteText: STR_GLYPH_TABLET_RECOVERED',
+         '    objectiveComplete: [STR_MARTIAN_GLYPH_TABLET, 20]',
          briefing('STR_MARTIAN_RUINS', 'STR_MARTIAN_RUINS_BRIEFING')]
 PYRAMID = ['    markerName: STR_MARTIAN_PYRAMID',
            '    alert: STR_MARTIAN_PYRAMID_DETECTED',
@@ -107,7 +109,9 @@ PYRAMID = ['    markerName: STR_MARTIAN_PYRAMID',
            '    nextStage: STR_MARS_PYRAMID_P2',
            briefing('STR_MARTIAN_PYRAMID', 'STR_MARTIAN_PYRAMID_BRIEFING')]
 VAULT = ['    shade: 15',
-         '    missionBountyItem: STR_MARTIAN_KEYSTONE',
+         '    placedItems: {STR_MARTIAN_KEYSTONE: 1} # lies somewhere in the vault; carried out through the way in, the pyramid is done',
+         '    missionCompleteText: STR_KEYSTONE_RECOVERED',
+         '    objectiveComplete: [STR_MARTIAN_KEYSTONE, 50]',
          briefing('STR_MARTIAN_PYRAMID_VAULT', 'STR_MARTIAN_PYRAMID_VAULT_BRIEFING')]
 
 # the ruins: UFO's terror squad (terrorists included) without civilians; the pyramid: the old colony's guardians
@@ -258,7 +262,7 @@ MISSION_SCRIPTS = '''  - type: marsPatrols          # on Mars: UFOs patrol over 
     researchTriggers:
       STR_MARS_EXODUS: false''' % {'regions': MARS_REGION_WEIGHTS}
 
-# recovered as mission bounty only: no sprites, not equipment
+# lying somewhere on the map (placedItems); not equipment
 ITEMS = '''  - type: STR_MARTIAN_GLYPH_TABLET
     size: 0.1
     weight: 6
@@ -271,6 +275,11 @@ ITEMS = '''  - type: STR_MARTIAN_GLYPH_TABLET
   - type: STR_MARTIAN_KEYSTONE
     size: 0.2
     weight: 6
+    bigSprite: 110
+    floorSprite: 110
+    invWidth: 2
+    invHeight: 2
+    armor: 1000                # no explosion destroys it
     recoveryPoints: 50'''
 
 RESEARCH = '''  - name: STR_MARS_EXODUS        # finishing it starts the exodus (see exodus: below)
@@ -309,12 +318,12 @@ ARTICLES = '\n'.join('''  - id: %s
 STRINGS = {
     'STR_MARTIAN_RUINS': 'Martian Ruins',
     'STR_MARTIAN_RUINS_DETECTED': 'ALIEN ACTIVITY AT{NEWLINE}ANCIENT RUINS',
-    'STR_MARTIAN_RUINS_BRIEFING': "The aliens are digging in ruins far older than any city around them. The carvings match those in the alien records of Mars. Eliminate the aliens and recover whatever they came for: a carved tablet is lying somewhere in these ruins. If we have to retreat, a soldier can carry it back. To abort, return your soldiers to the transport and click on the 'Abort Mission' icon.",
+    'STR_MARTIAN_RUINS_BRIEFING': "The aliens are digging in ruins far older than any city around them. The carvings match those in the alien records of Mars. They came for a carved tablet, and it is lying somewhere in these ruins. Find it and bring it out: there is no need to fight every alien here. Carry the tablet to the transport, get everyone aboard and click on the 'Abort Mission' icon.",
     'STR_MARTIAN_PYRAMID': 'Martian Pyramid',
     'STR_MARTIAN_PYRAMID_DETECTED': 'A STEP PYRAMID,{NEWLINE}STILL GUARDED',
-    'STR_MARTIAN_PYRAMID_BRIEFING': 'A step pyramid, the largest building of the old colony. Even the invaders keep out of it: the guards its builders left behind are still at their posts. Clear the surface; the way down to the vault is inside the pyramid. If we fail, the pyramid will still be here, and so will they.',
+    'STR_MARTIAN_PYRAMID_BRIEFING': 'A step pyramid, the largest building of the old colony. Even the invaders keep out of it: the guards its builders left behind are still at their posts. There is no need to fight them all: the way down to the vault is inside the pyramid. Get the team to it and click on the \'Abort Mission\' icon; whoever stands there goes down. If we fail, the pyramid will still be here.',
     'STR_MARTIAN_PYRAMID_VAULT': 'The Vault',
-    'STR_MARTIAN_PYRAMID_VAULT_BRIEFING': 'The vault under the pyramid. The builders of the colony never left it, and neither did the things they made to keep watch. What they guard down here is the key to Cydonia. Eliminate all aliens on this level.',
+    'STR_MARTIAN_PYRAMID_VAULT_BRIEFING': 'The vault under the pyramid. The builders of the colony never left it, and neither did the things they made to keep watch. A keystone, the key to Cydonia, is lying somewhere down here. Find it and carry it back to the room we came in by, then click on the \'Abort Mission\' icon: whoever stands there gets out. The guards can keep the rest. If we leave without the keystone, we can come back for it.',
     'STR_MARS_RUINS_MU': 'MARTIAN RUINS',
     'STR_MARS_RUINS_ATLAN': 'MARTIAN RUINS',
     'STR_MARS_PYRAMID_P1': 'MARTIAN PYRAMID',
@@ -324,6 +333,8 @@ STRINGS = {
     'STR_MARTIAN_PYRAMID_MISSION': 'Martian Pyramid',
     'STR_MARTIAN_GLYPH_TABLET': 'Martian Glyph Tablet',
     'STR_MARTIAN_KEYSTONE': 'Martian Keystone',
+    'STR_GLYPH_TABLET_RECOVERED': 'GLYPH TABLET RECOVERED',
+    'STR_KEYSTONE_RECOVERED': 'KEYSTONE RECOVERED',
     'STR_MARTIAN_GLYPH_TABLET_UFOPEDIA': 'The tablet is far older than any human city. The face carved on it is not human, and below it the same glyphs are on the oldest stones of our own pyramids. Read together, the glyphs are a map. They point to a step pyramid, the largest building of the colony, and to something sealed in the vault beneath it.',
     'STR_MARTIAN_KEYSTONE_UFOPEDIA': 'The keystone is a lattice of crystal and metal that still holds a charge after thousands of years. Its pattern repeats in the shield around Cydonia: the builders sealed the place, and this stone is one of its keys. With it aboard, our craft can pass the shield and land at the alien stronghold.',
     'STR_MARS_EXODUS': 'Exodus to Mars',
@@ -346,7 +357,7 @@ STRINGS = {
     'STR_MARS_BASE_ATTACK': 'Attack on our base',
     'STR_RUINS_FOUND': 'ANCIENT RUINS FOUND{NEWLINE}NO ALIEN ACTIVITY',
     'STR_RUINS_REVEALED_EVENT': 'MARTIAN RUINS',
-    'STR_RUINS_REVEALED_EVENT_DESCRIPTION': 'The prisoner knows a part of the old colony. What it told us of its ruins is now marked on our map; other prisoners may know of others. Reach them before the aliens do: ruins without aliens are ours to take. Navigators and leaders may also know of the pyramid, and a commander most of all.',
+    'STR_RUINS_REVEALED_EVENT_DESCRIPTION': 'The prisoner told us where to find ruins of the old colony, now marked on our map. Others may know of more. What lies ahead:{NEWLINE}- A ruin: bring out the carved tablet and study it. It shows the way to the pyramid. So can a captured navigator or leader.{NEWLINE}- The pyramid: bring the keystone out of its vault and study it. It opens the shield around Cydonia. A captured commander can lead us to another.{NEWLINE}Take what we came for and leave: we do not have to kill every alien.',
     'STR_RUINS_CAPTURED_EVENT': 'RUINS CAPTURED',
     'STR_RUINS_CAPTURED_EVENT_DESCRIPTION': 'No aliens here. Our soldiers walked through halls buried for millennia and found alien alloys, weapons that still work and a carved tablet. Everything is on its way to our base. The tablet should go to our scientists first.',
     'STR_MARS_CYDONIA_MISSION': 'Cydonia',
@@ -412,9 +423,9 @@ EXODUS = '\n'.join([
 ] + MARS_POLYGONS)
 
 ALIEN_BIG, ALIEN_FLOOR, ALIEN_PICTURES = mars_alien_rules.sprites()
-EXTRA_SPRITES = '\n'.join(['  - type: BIGOBS.PCK            # the glyph tablet, drawn by tools/mars_tablet_sprites.py',
-                            '    width: 32', '    height: 48', '    files:', '      100: Sprites/TABLET_BIG.png'] + ALIEN_BIG + [
-                            '  - type: FLOOROB.PCK', '    width: 32', '    height: 40', '    files:', '      100: Sprites/TABLET_FLOOR.png'] + ALIEN_FLOOR + ALIEN_PICTURES + [
+EXTRA_SPRITES = '\n'.join(['  - type: BIGOBS.PCK            # the glyph tablet and the keystone, drawn by tools/mars_tablet_sprites.py',
+                            '    width: 32', '    height: 48', '    files:', '      100: Sprites/TABLET_BIG.png'] + ALIEN_BIG + ['      110: Sprites/KEYSTONE_BIG.png'] + [
+                            '  - type: FLOOROB.PCK', '    width: 32', '    height: 40', '    files:', '      100: Sprites/TABLET_FLOOR.png'] + ALIEN_FLOOR + ['      110: Sprites/KEYSTONE_FLOOR.png'] + ALIEN_PICTURES + [
                            '  - type: MARSTEX.DAT          # the Mars globe textures, made by tools/tftd_import.py',
                             '    width: 32', '    height: 32', '    files:'] +
                            ['      %d: Resources/MarsGlobe/MARSTEX_%02d.png' % (i, i) for i in range(3 * len(mars_globe.TEXTURE_SOURCES))])
@@ -437,7 +448,7 @@ HEADER = """# Mars Ruins: the Mars campaign. Needs the fire-improvements OXCE bu
 #   Ruins: empty ones are captured without a battle (alloys, weapons, a glyph tablet). Every month from the third
 #   week the aliens occupy one: a battle (Mu or Atlantis map), with the tablet lying somewhere in it.
 #   Three ways to Cydonia:
-#     glyph tablet -> researched: the pyramid is found -> surface and vault won: a keystone
+#     glyph tablet -> researched: the pyramid is found -> the keystone carried out of its vault
 #     a navigator or leader interrogated on Mars -> the pyramid is found -> a keystone
 #     a commander interrogated on Mars (alien base, or defending ours) -> a keystone, no pyramid
 #   The pyramid's garrison is the old colony's own (from TFTD): Tasoth and a Triscene above, Aquatoids, Bio-Drones
