@@ -110,14 +110,15 @@ PYRAMID = ['    markerName: STR_MARTIAN_PYRAMID',
            briefing('STR_MARTIAN_PYRAMID', 'STR_MARTIAN_PYRAMID_BRIEFING')]
 VAULT = ['    shade: 15',
          '    placedItems: {STR_MARTIAN_KEYSTONE: 1} # lies somewhere in the vault; carried out through the way in, the pyramid is done',
+         '    placedItemsNear: STR_PHARAOH_RULER',
          '    missionCompleteText: STR_KEYSTONE_RECOVERED',
          '    objectiveComplete: [STR_MARTIAN_KEYSTONE, 50]',
          briefing('STR_MARTIAN_PYRAMID_VAULT', 'STR_MARTIAN_PYRAMID_VAULT_BRIEFING')]
 
-# the ruins: UFO's terror squad (terrorists included) without civilians; the pyramid: the old colony's guardians
+# the ruins: UFO's terror squad (terrorists included) and a Mars Crawler, without civilians; the pyramid: the old colony's guardians
 DEPLOYMENTS = [
-    deployment('STR_MARS_RUINS_MU', terror_data, 'MARS_MU', 'DEFAULT', (50, 50, 4), RUINS),
-    deployment('STR_MARS_RUINS_ATLAN', terror_data, 'MARS_ATLAN', 'DEFAULT', (50, 50, 4), RUINS),
+    deployment('STR_MARS_RUINS_MU', mars_alien_rules.with_crawler(terror_data), 'MARS_MU', 'DEFAULT', (50, 50, 4), RUINS),
+    deployment('STR_MARS_RUINS_ATLAN', mars_alien_rules.with_crawler(terror_data), 'MARS_ATLAN', 'DEFAULT', (50, 50, 4), RUINS),
     deployment('STR_MARS_PYRAMID_P1', mars_alien_rules.PYRAMID, 'MARS_ALART', 'ARTIFACT_P1', (50, 50, 4), PYRAMID),
     deployment('STR_MARS_PYRAMID_P2', mars_alien_rules.VAULT, 'MARS_CRYPT', 'TLETH_P2_P3', (60, 60, 2), VAULT),
 ]
@@ -323,7 +324,7 @@ STRINGS = {
     'STR_MARTIAN_PYRAMID_DETECTED': 'A STEP PYRAMID,{NEWLINE}STILL GUARDED',
     'STR_MARTIAN_PYRAMID_BRIEFING': 'A step pyramid, the largest building of the old colony. Even the invaders keep out of it: the guards its builders left behind are still at their posts. There is no need to fight them all: the way down to the vault is inside the pyramid. Get the team to it and click on the \'Abort Mission\' icon; whoever stands there goes down. If we fail, the pyramid will still be here.',
     'STR_MARTIAN_PYRAMID_VAULT': 'The Vault',
-    'STR_MARTIAN_PYRAMID_VAULT_BRIEFING': 'The vault under the pyramid. The builders of the colony never left it, and neither did the things they made to keep watch. A keystone, the key to Cydonia, is lying somewhere down here. Find it and carry it back to the room we came in by, then click on the \'Abort Mission\' icon: whoever stands there gets out. The guards can keep the rest. If we leave without the keystone, we can come back for it.',
+    'STR_MARTIAN_PYRAMID_VAULT_BRIEFING': 'The vault under the pyramid. The builders of the colony never left it, and neither did the things they made to keep watch. The keystone, the key to Cydonia, is down here, close to their ruler. Find it and carry it back to the room we came in by, then click on the \'Abort Mission\' icon: whoever stands there gets out. The guards can keep the rest. If we leave without the keystone, we can come back for it.',
     'STR_MARS_RUINS_MU': 'MARTIAN RUINS',
     'STR_MARS_RUINS_ATLAN': 'MARTIAN RUINS',
     'STR_MARS_PYRAMID_P1': 'MARTIAN PYRAMID',
@@ -432,7 +433,7 @@ EXTRA_SPRITES = '\n'.join(['  - type: BIGOBS.PCK            # the glyph tablet a
 
 HEADER = """# Mars Ruins: the Mars campaign. Needs the fire-improvements OXCE build (the exodus: a second world) and your
 # own Terror from the Deep and UFO files: run
-#   python3 tools/tftd_import.py --tftd <your TFTD folder> --ufo <your UFO folder>
+#   python3 tools/tftd_import.py --tftd <your TFTD folder> --ufo <your UFO folder> --sprites <downloaded sprites>
 # to copy in the ruin maps (TFTD's, repainted as dry ruins) and make the Mars globe textures (UFO's,
 # recoloured). The Mars map itself is generated from NASA's MOLA elevation data (tools/mars_globe.py).
 #
@@ -451,8 +452,9 @@ HEADER = """# Mars Ruins: the Mars campaign. Needs the fire-improvements OXCE bu
 #     glyph tablet -> researched: the pyramid is found -> the keystone carried out of its vault
 #     a navigator or leader interrogated on Mars -> the pyramid is found -> a keystone
 #     a commander interrogated on Mars (alien base, or defending ours) -> a keystone, no pyramid
-#   The pyramid's garrison is the old colony's own (from TFTD): Tasoth and a Triscene above, Aquatoids, Bio-Drones
-#   and Tentaculats in the vault.
+#   The pyramid's garrison is the old colony's own: from TFTD Tasoth and a Triscene above, Aquatoids, Bio-Drones and
+#   Tentaculats in the vault; from other mods (download them, see tools/mars_downloaded.py) Minotaurs and Scorpoids
+#   above, two Sentinels and the Pharaoh, near the keystone, below. A Mars Crawler joins the aliens in a ruin.
 #   Cydonia is on the map once the pyramid is found or a commander talks, but shielded until the keystone is
 #   researched: UFO's own two-stage final mission. Without a ruin entered for six weeks the aliens attack the base.
 """

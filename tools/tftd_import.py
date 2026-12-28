@@ -524,11 +524,16 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--tftd', required=True)
     ap.add_argument('--ufo', required=True)
+    ap.add_argument('--sprites', metavar='DIR', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'unused-sprites'),
+                    help='folder with the downloaded alien sprites for Mars_Ruins (default: unused-sprites next to this repository; see mars_downloaded.py)')
     ap.add_argument('--preview', metavar='SET[,SET...]', help='only write tftd_preview.png comparing colours of these TFTD terrain sets (needs Pillow)')
     ap.add_argument('--tint', choices=[t for t in TINTS if t], help='with --preview: the tint to preview')
     a = ap.parse_args()
     here = os.path.dirname(os.path.abspath(__file__))
 
+    if not a.preview:
+        import mars_downloaded
+        mars_downloaded.find_all(a.sprites)   # before anything is written
     ufo_pal = ufo_battlescape_palette(a.ufo)
     tftd_pal = lbm_palette(need(a.tftd, 'UFOGRAPH', 'D0.LBM'))
     mappings = {}
@@ -614,7 +619,7 @@ def main():
         if name == 'Mars_Ruins':
             mars_globe_textures(a.ufo, mod)
             import mars_aliens
-            mars_aliens.run(sys.modules[__name__], a.tftd, a.ufo, mod, mappings, tftd_pal, ufo_pal)
+            mars_aliens.run(sys.modules[__name__], a.tftd, a.ufo, mod, mappings, tftd_pal, ufo_pal, a.sprites)
 
     # one merged table for all the mods: identical files, so any load order works
     for mod in mods:

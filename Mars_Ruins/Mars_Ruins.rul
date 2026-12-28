@@ -1,6 +1,6 @@
 # Mars Ruins: the Mars campaign. Needs the fire-improvements OXCE build (the exodus: a second world) and your
 # own Terror from the Deep and UFO files: run
-#   python3 tools/tftd_import.py --tftd <your TFTD folder> --ufo <your UFO folder>
+#   python3 tools/tftd_import.py --tftd <your TFTD folder> --ufo <your UFO folder> --sprites <downloaded sprites>
 # to copy in the ruin maps (TFTD's, repainted as dry ruins) and make the Mars globe textures (UFO's,
 # recoloured). The Mars map itself is generated from NASA's MOLA elevation data (tools/mars_globe.py).
 #
@@ -19,8 +19,9 @@
 #     glyph tablet -> researched: the pyramid is found -> the keystone carried out of its vault
 #     a navigator or leader interrogated on Mars -> the pyramid is found -> a keystone
 #     a commander interrogated on Mars (alien base, or defending ours) -> a keystone, no pyramid
-#   The pyramid's garrison is the old colony's own (from TFTD): Tasoth and a Triscene above, Aquatoids, Bio-Drones
-#   and Tentaculats in the vault.
+#   The pyramid's garrison is the old colony's own: from TFTD Tasoth and a Triscene above, Aquatoids, Bio-Drones and
+#   Tentaculats in the vault; from other mods (download them, see tools/mars_downloaded.py) Minotaurs and Scorpoids
+#   above, two Sentinels and the Pharaoh, near the keystone, below. A Mars Crawler joins the aliens in a ruin.
 #   Cydonia is on the map once the pyramid is found or a commander talks, but shielded until the keystone is
 #   researched: UFO's own two-stage final mission. Without a ruin entered for six weeks the aliens attack the base.
 
@@ -378,6 +379,17 @@ alienDeployments:
             []
           -
             []
+      - customUnitType: STR_MARS_CRAWLER_TERRORIST
+        alienRank: 6
+        lowQty: 1
+        highQty: 1
+        dQty: 0
+        percentageOutsideUfo: 0
+        anyNode: true
+        itemSets:
+          - []
+          - []
+          - []
     width: 50
     length: 50
     height: 4
@@ -521,6 +533,17 @@ alienDeployments:
             []
           -
             []
+      - customUnitType: STR_MARS_CRAWLER_TERRORIST
+        alienRank: 6
+        lowQty: 1
+        highQty: 1
+        dQty: 0
+        percentageOutsideUfo: 0
+        anyNode: true
+        itemSets:
+          - []
+          - []
+          - []
     width: 50
     length: 50
     height: 4
@@ -549,26 +572,51 @@ alienDeployments:
         highQty: 1
         dQty: 0
         percentageOutsideUfo: 0
+        anyNode: true
         itemSets:
           - []
           - []
           - []
-      - customUnitType: STR_TASOTH_HIGH_GUARD
-        alienRank: 1
+      - customUnitType: STR_MINOTAUR_TERRORIST
+        alienRank: 6
         lowQty: 2
         highQty: 3
         dQty: 0
         percentageOutsideUfo: 0
+        anyNode: true
+        itemSets:
+          - []
+          - []
+          - []
+      - customUnitType: STR_SCORPOID_GUARD
+        alienRank: 1
+        lowQty: 3
+        highQty: 4
+        dQty: 0
+        percentageOutsideUfo: 0
+        anyNode: true
+        itemSets:
+          - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
+          - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
+          - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
+      - customUnitType: STR_TASOTH_HIGH_GUARD
+        alienRank: 1
+        lowQty: 2
+        highQty: 2
+        dQty: 0
+        percentageOutsideUfo: 0
+        anyNode: true
         itemSets:
           - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
           - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
           - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
       - customUnitType: STR_TASOTH_SOLDIER
         alienRank: 5
-        lowQty: 8
-        highQty: 11
+        lowQty: 3
+        highQty: 5
         dQty: 0
         percentageOutsideUfo: 0
+        anyNode: true
         itemSets:
           - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
           - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
@@ -591,12 +639,35 @@ alienDeployments:
       music: GMNEWMAR
   - type: STR_MARS_PYRAMID_P2
     data:                      # fixed units, whatever race the site has
-      - customUnitType: STR_BIODRONE_TERRORIST
-        alienRank: 6
-        lowQty: 2
-        highQty: 3
+      - customUnitType: STR_PHARAOH_RULER
+        alienRank: 0
+        lowQty: 1
+        highQty: 1
         dQty: 0
         percentageOutsideUfo: 0
+        anyNode: true
+        itemSets:
+          - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
+          - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
+          - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
+      - customUnitType: STR_SENTINEL_TERRORIST
+        alienRank: 6
+        lowQty: 2
+        highQty: 2
+        dQty: 0
+        percentageOutsideUfo: 0
+        anyNode: true
+        itemSets:
+          - []
+          - []
+          - []
+      - customUnitType: STR_BIODRONE_TERRORIST
+        alienRank: 6
+        lowQty: 1
+        highQty: 2
+        dQty: 0
+        percentageOutsideUfo: 0
+        anyNode: true
         itemSets:
           - []
           - []
@@ -607,6 +678,7 @@ alienDeployments:
         highQty: 2
         dQty: 0
         percentageOutsideUfo: 0
+        anyNode: true
         itemSets:
           - []
           - []
@@ -617,16 +689,18 @@ alienDeployments:
         highQty: 2
         dQty: 0
         percentageOutsideUfo: 0
+        anyNode: true
         itemSets:
           - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
           - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
           - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
       - customUnitType: STR_AQUATOID_SOLDIER
         alienRank: 5
-        lowQty: 7
-        highQty: 10
+        lowQty: 5
+        highQty: 8
         dQty: 0
         percentageOutsideUfo: 0
+        anyNode: true
         itemSets:
           - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
           - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
@@ -639,6 +713,7 @@ alienDeployments:
     script: MARS_TLETH_P2_P3
     shade: 15
     placedItems: {STR_MARTIAN_KEYSTONE: 1} # lies somewhere in the vault; carried out through the way in, the pyramid is done
+    placedItemsNear: STR_PHARAOH_RULER
     missionCompleteText: STR_KEYSTONE_RECOVERED
     objectiveComplete: [STR_MARTIAN_KEYSTONE, 50]
     briefing:
@@ -1573,6 +1648,130 @@ units:
     energyRecovery: 20
     spawnUnit: STR_TENTACULAT_TERRORIST
     livingWeapon: true
+  - type: STR_PHARAOH_RULER
+    race: STR_PHARAOH
+    rank: STR_LIVE_RULER
+    stats:
+      tu: 66
+      stamina: 110
+      health: 120
+      bravery: 110
+      reactions: 75
+      firing: 75
+      throwing: 60
+      strength: 50
+      psiStrength: 80
+      psiSkill: 55
+      melee: 80
+    armor: PHARAOH_ARMOR0
+    standHeight: 22
+    kneelHeight: 18
+    value: 50
+    deathSound: 212
+    intelligence: 8
+    aggression: 0
+    energyRecovery: 40
+    fireReaction: flee
+  - type: STR_MINOTAUR_TERRORIST
+    race: STR_MINOTAUR
+    rank: STR_LIVE_TERRORIST
+    stats:
+      tu: 80
+      stamina: 120
+      health: 140
+      bravery: 100
+      reactions: 50
+      firing: 0
+      throwing: 0
+      strength: 90
+      psiStrength: 40
+      psiSkill: 0
+      melee: 80
+    armor: MINOTAUR_ARMOR0
+    standHeight: 22
+    kneelHeight: 18
+    value: 25
+    deathSound: 6
+    aggroSound: 213
+    intelligence: 2
+    aggression: 2
+    energyRecovery: 40
+    livingWeapon: true
+    fireReaction: charge
+  - type: STR_SCORPOID_GUARD
+    race: STR_SCORPOID
+    rank: STR_LIVE_SOLDIER
+    stats:
+      tu: 70
+      stamina: 90
+      health: 80
+      bravery: 90
+      reactions: 75
+      firing: 62
+      throwing: 55
+      strength: 60
+      psiStrength: 50
+      psiSkill: 0
+      melee: 78
+    armor: SCORPOID_ARMOR0
+    standHeight: 22
+    kneelHeight: 14
+    value: 22
+    deathSound: 211
+    intelligence: 5
+    aggression: 1
+    energyRecovery: 40
+  - type: STR_SENTINEL_TERRORIST
+    race: STR_SENTINEL
+    rank: STR_LIVE_TERRORIST
+    stats:
+      tu: 66
+      stamina: 100
+      health: 100
+      bravery: 110
+      reactions: 85
+      firing: 75
+      throwing: 0
+      strength: 80
+      psiStrength: 110
+      psiSkill: 0
+      melee: 1
+    armor: SENTINEL_ARMOR0
+    standHeight: 20
+    kneelHeight: 16
+    floatHeight: 2
+    value: 25
+    deathSound: 23
+    moveSound: 40
+    intelligence: 4
+    aggression: 0
+    energyRecovery: 50
+    livingWeapon: true
+  - type: STR_MARS_CRAWLER_TERRORIST
+    race: STR_MARS_CRAWLER
+    rank: STR_LIVE_TERRORIST
+    stats:
+      tu: 90
+      stamina: 120
+      health: 150
+      bravery: 90
+      reactions: 60
+      firing: 0
+      throwing: 0
+      strength: 90
+      psiStrength: 60
+      psiSkill: 0
+      melee: 78
+    armor: MARS_CRAWLER_ARMOR0
+    standHeight: 21
+    kneelHeight: 16
+    value: 30
+    deathSound: 9
+    intelligence: 2
+    aggression: 2
+    energyRecovery: 40
+    livingWeapon: true
+    fireReaction: charge
 
 armors:
   - type: AQUATOID_ARMOR0
@@ -1656,6 +1855,74 @@ armors:
     allowInv: false
     painImmune: true
     deathFrames: 18
+  - type: PHARAOH_ARMOR0
+    spriteSheet: MR_PHARAOH.PCK
+    drawingRoutine: 0
+    size: 1
+    corpseBattle: [STR_PHARAOH_CORPSE]
+    corpseGeo: STR_PHARAOH_CORPSE
+    frontArmor: 25
+    sideArmor: 25
+    rearArmor: 20
+    underArmor: 10
+    damageModifier: [1.0, 0.9, 0.7, 0.9, 0.8, 0.8, 0.8, 1.0, 1.0, 0.0]
+    loftempsSet: [2]
+    spriteInv: MARS_PHARAOH_INV
+    deathFrames: 16
+  - type: MINOTAUR_ARMOR0
+    spriteSheet: MR_MINOTAUR.PCK
+    drawingRoutine: 10
+    size: 1
+    corpseBattle: [STR_MINOTAUR_CORPSE]
+    corpseGeo: STR_MINOTAUR_CORPSE
+    frontArmor: 22
+    sideArmor: 20
+    rearArmor: 18
+    underArmor: 10
+    damageModifier: [1.0, 0.8, 0.9, 1.0, 1.0, 0.9, 0.8, 0.9, 1.0, 0.0]
+    loftempsSet: [3]
+    allowInv: false
+  - type: SCORPOID_ARMOR0
+    spriteSheet: MR_SCORPOID.PCK
+    drawingRoutine: 0
+    size: 1
+    corpseBattle: [STR_SCORPOID_CORPSE]
+    corpseGeo: STR_SCORPOID_CORPSE
+    frontArmor: 35
+    sideArmor: 32
+    rearArmor: 28
+    underArmor: 15
+    damageModifier: [1.0, 0.8, 1.2, 0.9, 0.9, 0.9, 1.0, 0.8, 0.8, 0.0]
+    loftempsSet: [3]
+    spriteInv: MARS_SCORPOID_INV
+    deathFrames: 4
+  - type: SENTINEL_ARMOR0
+    spriteSheet: MR_SENTINEL.PCK
+    drawingRoutine: 1
+    size: 1
+    corpseBattle: [STR_SENTINEL_CORPSE]
+    corpseGeo: STR_SENTINEL_CORPSE
+    frontArmor: 40
+    sideArmor: 35
+    rearArmor: 30
+    underArmor: 20
+    damageModifier: [1.0, 0.8, 0.2, 1.1, 0.7, 1.0, 0.8, 1.0, 1.0, 0.0]
+    loftempsSet: [3]
+    allowInv: false
+    movementType: 1
+  - type: MARS_CRAWLER_ARMOR0
+    spriteSheet: MR_MARS_CRAWLER.PCK
+    drawingRoutine: 5
+    size: 2
+    corpseBattle: [MARS_CRAWLER_CORPSE_1, MARS_CRAWLER_CORPSE_2, MARS_CRAWLER_CORPSE_3, MARS_CRAWLER_CORPSE_4]
+    corpseGeo: STR_MARS_CRAWLER_CORPSE
+    frontArmor: 50
+    sideArmor: 42
+    rearArmor: 38
+    underArmor: 15
+    damageModifier: [1.0, 0.8, 1.2, 1.0, 0.8, 1.0, 1.0, 0.8, 1.0, 0.0]
+    loftempsSet: [92, 89, 90, 91]
+    allowInv: false
 
 items:
   - type: STR_MARTIAN_GLYPH_TABLET
@@ -1751,6 +2018,79 @@ items:
     armor: 26
     power: 100
     blastRadius: 5
+  - type: STR_PHARAOH_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 30
+    bigSprite: 105
+    floorSprite: 109
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
+  - type: STR_MINOTAUR_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 40
+    bigSprite: 106
+    floorSprite: 111
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
+  - type: STR_SCORPOID_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 40
+    bigSprite: 107
+    floorSprite: 112
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
+  - type: STR_SENTINEL_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 30
+    bigSprite: 108
+    floorSprite: 113
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
+  - type: STR_MARS_CRAWLER_CORPSE
+    size: 1
+    costSell: 20000
+    battleType: 11
+  - type: MARS_CRAWLER_CORPSE_1
+    floorSprite: 114
+    invWidth: 0
+    invHeight: 0
+    battleType: 11
+    name: STR_MARS_CRAWLER_CORPSE
+    recoveryPoints: 3
+  - type: MARS_CRAWLER_CORPSE_2
+    floorSprite: 115
+    invWidth: 0
+    invHeight: 0
+    battleType: 11
+    recover: false
+  - type: MARS_CRAWLER_CORPSE_3
+    floorSprite: 116
+    invWidth: 0
+    invHeight: 0
+    battleType: 11
+    recover: false
+  - type: MARS_CRAWLER_CORPSE_4
+    floorSprite: 117
+    invWidth: 0
+    invHeight: 0
+    battleType: 11
+    recover: false
   - type: MARS_TRISCENE_BITE
     weight: 3
     bigSprite: 60
@@ -1842,6 +2182,59 @@ items:
     tuMelee: 15
     battleType: 3
     meleeSound: 209
+  - type: MINOTAUR_WEAPON
+    weight: 3
+    bigSprite: 60
+    floorSprite: 31
+    handSprite: 104
+    clipSize: -1
+    fixedWeapon: true
+    invWidth: 2
+    invHeight: 3
+    recover: false
+    strengthApplied: true
+    damageType: 7
+    accuracyMelee: 100
+    tuMelee: 15
+    battleType: 3
+    meleeSound: 208
+  - type: MARS_CRAWLER_WEAPON
+    weight: 3
+    bigSprite: 60
+    floorSprite: 31
+    handSprite: 104
+    clipSize: -1
+    fixedWeapon: true
+    invWidth: 2
+    invHeight: 3
+    recover: false
+    strengthApplied: true
+    damageType: 7
+    accuracyMelee: 100
+    tuMelee: 15
+    battleType: 3
+    meleeSound: 208
+  - type: SENTINEL_WEAPON
+    weight: 3
+    bigSprite: 60
+    floorSprite: 31
+    handSprite: 104
+    clipSize: -1
+    fixedWeapon: true
+    invWidth: 2
+    invHeight: 3
+    recover: false
+    bulletSprite: 8
+    hitSound: 19
+    hitAnimation: 46
+    damageType: 5
+    accuracySnap: 75
+    accuracyAimed: 100
+    tuSnap: 30
+    tuAimed: 60
+    battleType: 1
+    power: 75
+    fireSound: 210
   - type: STR_AQUATOID_SOLDIER
     size: 0.0
     recover: true
@@ -1873,6 +2266,31 @@ items:
     liveAlien: true
     costSell: 60000
   - type: STR_TENTACULAT_TERRORIST
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 60000
+  - type: STR_PHARAOH_RULER
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 60000
+  - type: STR_MINOTAUR_TERRORIST
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 60000
+  - type: STR_SCORPOID_GUARD
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 60000
+  - type: STR_SENTINEL_TERRORIST
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 60000
+  - type: STR_MARS_CRAWLER_TERRORIST
     size: 0.0
     recover: true
     liveAlien: true
@@ -2000,6 +2418,91 @@ research:
   - name: STR_BIODRONE
     points: 50
     needItem: true
+  - name: STR_PHARAOH_CORPSE
+    cost: 180
+    points: 50
+    needItem: true
+    lookup: STR_PHARAOH_AUTOPSY
+  - name: STR_PHARAOH_RULER
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_PHARAOH
+    destroyItem: true
+  - name: STR_PHARAOH_AUTOPSY
+    points: 50
+    needItem: true
+  - name: STR_PHARAOH
+    points: 50
+    needItem: true
+  - name: STR_MINOTAUR_CORPSE
+    cost: 180
+    points: 50
+    needItem: true
+    lookup: STR_MINOTAUR_AUTOPSY
+  - name: STR_MINOTAUR_TERRORIST
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_MINOTAUR
+    destroyItem: true
+  - name: STR_MINOTAUR_AUTOPSY
+    points: 50
+    needItem: true
+  - name: STR_MINOTAUR
+    points: 50
+    needItem: true
+  - name: STR_SCORPOID_CORPSE
+    cost: 180
+    points: 50
+    needItem: true
+    lookup: STR_SCORPOID_AUTOPSY
+  - name: STR_SCORPOID_GUARD
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_SCORPOID
+    destroyItem: true
+  - name: STR_SCORPOID_AUTOPSY
+    points: 50
+    needItem: true
+  - name: STR_SCORPOID
+    points: 50
+    needItem: true
+  - name: STR_SENTINEL_CORPSE
+    cost: 180
+    points: 50
+    needItem: true
+    lookup: STR_SENTINEL_AUTOPSY
+  - name: STR_SENTINEL_TERRORIST
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_SENTINEL
+    destroyItem: true
+  - name: STR_SENTINEL_AUTOPSY
+    points: 50
+    needItem: true
+  - name: STR_SENTINEL
+    points: 50
+    needItem: true
+  - name: STR_MARS_CRAWLER_CORPSE
+    cost: 180
+    points: 50
+    needItem: true
+    lookup: STR_MARS_CRAWLER_AUTOPSY
+  - name: STR_MARS_CRAWLER_TERRORIST
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_MARS_CRAWLER
+    destroyItem: true
+  - name: STR_MARS_CRAWLER_AUTOPSY
+    points: 50
+    needItem: true
+  - name: STR_MARS_CRAWLER
+    points: 50
+    needItem: true
 
 ufopaedia:
   - id: STR_MARS_EXODUS
@@ -2093,6 +2596,76 @@ ufopaedia:
       - STR_BIODRONE_AUTOPSY
     image_id: MARS_BIODRONE_AUTOPSY_CPAL
     text: STR_BIODRONE_AUTOPSY_UFOPEDIA
+  - id: STR_PHARAOH
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_PHARAOH
+    image_id: MARS_PHARAOH_CPAL
+    text: STR_PHARAOH_UFOPEDIA
+  - id: STR_PHARAOH_AUTOPSY
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_PHARAOH_AUTOPSY
+    image_id: MARS_PHARAOH_AUTOPSY_CPAL
+    text: STR_PHARAOH_AUTOPSY_UFOPEDIA
+  - id: STR_MINOTAUR
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_MINOTAUR
+    image_id: MARS_MINOTAUR_CPAL
+    text: STR_MINOTAUR_UFOPEDIA
+  - id: STR_MINOTAUR_AUTOPSY
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_MINOTAUR_AUTOPSY
+    image_id: MARS_MINOTAUR_AUTOPSY_CPAL
+    text: STR_MINOTAUR_AUTOPSY_UFOPEDIA
+  - id: STR_SCORPOID
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_SCORPOID
+    image_id: MARS_SCORPOID_CPAL
+    text: STR_SCORPOID_UFOPEDIA
+  - id: STR_SCORPOID_AUTOPSY
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_SCORPOID_AUTOPSY
+    image_id: MARS_SCORPOID_AUTOPSY_CPAL
+    text: STR_SCORPOID_AUTOPSY_UFOPEDIA
+  - id: STR_SENTINEL
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_SENTINEL
+    image_id: MARS_SENTINEL_CPAL
+    text: STR_SENTINEL_UFOPEDIA
+  - id: STR_SENTINEL_AUTOPSY
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_SENTINEL_AUTOPSY
+    image_id: MARS_SENTINEL_AUTOPSY_CPAL
+    text: STR_SENTINEL_AUTOPSY_UFOPEDIA
+  - id: STR_MARS_CRAWLER
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_MARS_CRAWLER
+    image_id: MARS_MARS_CRAWLER_CPAL
+    text: STR_MARS_CRAWLER_UFOPEDIA
+  - id: STR_MARS_CRAWLER_AUTOPSY
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_MARS_CRAWLER_AUTOPSY
+    image_id: MARS_MARS_CRAWLER_AUTOPSY_CPAL
+    text: STR_MARS_CRAWLER_AUTOPSY_UFOPEDIA
 
 exodus:
   research: STR_MARS_EXODUS
@@ -3776,6 +4349,10 @@ extraSprites:
       102: Resources/Aliens/TASOTH_BIG.png
       103: Resources/Aliens/TENTACULAT_BIG.png
       104: Resources/Aliens/BIODRONE_BIG.png
+      105: Resources/Aliens/PHARAOH_BIG.png
+      106: Resources/Aliens/MINOTAUR_BIG.png
+      107: Resources/Aliens/SCORPOID_BIG.png
+      108: Resources/Aliens/SENTINEL_BIG.png
       110: Sprites/KEYSTONE_BIG.png
   - type: FLOOROB.PCK
     width: 32
@@ -3790,6 +4367,14 @@ extraSprites:
       106: Resources/Aliens/TRISCENE_FLOOR4.png
       107: Resources/Aliens/TENTACULAT_FLOOR.png
       108: Resources/Aliens/BIODRONE_FLOOR.png
+      109: Resources/Aliens/PHARAOH_FLOOR.png
+      111: Resources/Aliens/MINOTAUR_FLOOR.png
+      112: Resources/Aliens/SCORPOID_FLOOR.png
+      113: Resources/Aliens/SENTINEL_FLOOR.png
+      114: Resources/Aliens/MARS_CRAWLER_FLOOR1.png
+      115: Resources/Aliens/MARS_CRAWLER_FLOOR2.png
+      116: Resources/Aliens/MARS_CRAWLER_FLOOR3.png
+      117: Resources/Aliens/MARS_CRAWLER_FLOOR4.png
       110: Sprites/KEYSTONE_FLOOR.png
   - type: MARS_AQUATOID_CPAL
     width: 320
@@ -3851,6 +4436,113 @@ extraSprites:
     singleImage: true
     files:
       0: Resources/Aliens/BIODRONE_AUTOPSY_CPAL.png
+  - type: MARS_PHARAOH_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/PHARAOH_CPAL.png
+  - type: MARS_PHARAOH_AUTOPSY_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/PHARAOH_AUTOPSY_CPAL.png
+  - type: MARS_MINOTAUR_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/MINOTAUR_CPAL.png
+  - type: MARS_MINOTAUR_AUTOPSY_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/MINOTAUR_AUTOPSY_CPAL.png
+  - type: MARS_SCORPOID_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/SCORPOID_CPAL.png
+  - type: MARS_SCORPOID_AUTOPSY_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/SCORPOID_AUTOPSY_CPAL.png
+  - type: MARS_SENTINEL_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/SENTINEL_CPAL.png
+  - type: MARS_SENTINEL_AUTOPSY_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/SENTINEL_AUTOPSY_CPAL.png
+  - type: MARS_MARS_CRAWLER_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/MARS_CRAWLER_CPAL.png
+  - type: MARS_MARS_CRAWLER_AUTOPSY_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/MARS_CRAWLER_AUTOPSY_CPAL.png
+  - type: MR_PHARAOH.PCK
+    width: 512
+    height: 720
+    subX: 32
+    subY: 40
+    files:
+      0: Resources/Aliens/PHARAOH_SHEET.png
+  - type: MR_MINOTAUR.PCK
+    width: 512
+    height: 680
+    subX: 32
+    subY: 40
+    files:
+      0: Resources/Aliens/MINOTAUR_SHEET.png
+  - type: MR_SCORPOID.PCK
+    width: 512
+    height: 680
+    subX: 32
+    subY: 40
+    files:
+      0: Resources/Aliens/SCORPOID_SHEET.png
+  - type: MR_SENTINEL.PCK
+    width: 512
+    height: 280
+    subX: 32
+    subY: 40
+    files:
+      0: Resources/Aliens/SENTINEL_SHEET.png
+  - type: MR_MARS_CRAWLER.PCK
+    width: 256
+    height: 840
+    subX: 32
+    subY: 40
+    files:
+      0: Resources/Aliens/MARS_CRAWLER_SHEET.png
+  - type: MARS_PHARAOH_INV
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/PHARAOH_INV.png
+  - type: MARS_SCORPOID_INV
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/SCORPOID_INV.png
   - type: MARSTEX.DAT          # the Mars globe textures, made by tools/tftd_import.py
     width: 32
     height: 32
@@ -3891,6 +4583,9 @@ extraSounds:
       208: SOUND/MARS_TRISCENE_BITE.wav
       209: SOUND/MARS_TENTACULAT_TOUCH.wav
       210: SOUND/MARS_BIODRONE_FIRE.wav
+      211: SOUND/MARS_SCORPOID_DEATH.wav
+      212: SOUND/MARS_PHARAOH_DEATH.wav
+      213: SOUND/MARS_MINOTAUR_AGGRO.wav
 
 extraStrings:
   - type: en-US
@@ -3902,7 +4597,7 @@ extraStrings:
       STR_MARTIAN_PYRAMID_DETECTED: "A STEP PYRAMID,{NEWLINE}STILL GUARDED"
       STR_MARTIAN_PYRAMID_BRIEFING: "A step pyramid, the largest building of the old colony. Even the invaders keep out of it: the guards its builders left behind are still at their posts. There is no need to fight them all: the way down to the vault is inside the pyramid. Get the team to it and click on the 'Abort Mission' icon; whoever stands there goes down. If we fail, the pyramid will still be here."
       STR_MARTIAN_PYRAMID_VAULT: "The Vault"
-      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. The builders of the colony never left it, and neither did the things they made to keep watch. A keystone, the key to Cydonia, is lying somewhere down here. Find it and carry it back to the room we came in by, then click on the 'Abort Mission' icon: whoever stands there gets out. The guards can keep the rest. If we leave without the keystone, we can come back for it."
+      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. The builders of the colony never left it, and neither did the things they made to keep watch. The keystone, the key to Cydonia, is down here, close to their ruler. Find it and carry it back to the room we came in by, then click on the 'Abort Mission' icon: whoever stands there gets out. The guards can keep the rest. If we leave without the keystone, we can come back for it."
       STR_MARS_RUINS_MU: "MARTIAN RUINS"
       STR_MARS_RUINS_ATLAN: "MARTIAN RUINS"
       STR_MARS_PYRAMID_P1: "MARTIAN PYRAMID"
@@ -3987,6 +4682,7 @@ extraStrings:
       STR_MARGARITIFER_TERRA: "Margaritifer Terra"
       STR_LIVE_SEER: "Seer"
       STR_LIVE_HIGH_GUARD: "High Guard"
+      STR_LIVE_RULER: "Ruler"
       STR_AQUATOID: "Aquatoid"
       STR_AQUATOID_SOLDIER: "Aquatoid Soldier"
       STR_AQUATOID_SEER: "Aquatoid Seer"
@@ -4000,6 +4696,16 @@ extraStrings:
       STR_TENTACULAT: "Tentaculat"
       STR_TENTACULAT_TERRORIST: "Tentaculat"
       STR_MARS_ZOMBIE: "Zombie"
+      STR_PHARAOH: "Pharaoh"
+      STR_PHARAOH_RULER: "Pharaoh"
+      STR_MINOTAUR: "Minotaur"
+      STR_MINOTAUR_TERRORIST: "Minotaur"
+      STR_SCORPOID: "Scorpoid"
+      STR_SCORPOID_GUARD: "Scorpoid Guard"
+      STR_SENTINEL: "Sentinel"
+      STR_SENTINEL_TERRORIST: "Sentinel"
+      STR_MARS_CRAWLER: "Mars Crawler"
+      STR_MARS_CRAWLER_TERRORIST: "Mars Crawler"
       STR_AQUATOID_CORPSE: "Aquatoid Corpse"
       STR_AQUATOID_AUTOPSY: "Aquatoid Autopsy"
       STR_TASOTH_CORPSE: "Tasoth Corpse"
@@ -4010,6 +4716,16 @@ extraStrings:
       STR_BIODRONE_AUTOPSY: "Bio-Drone Autopsy"
       STR_TENTACULAT_CORPSE: "Tentaculat Corpse"
       STR_TENTACULAT_AUTOPSY: "Tentaculat Autopsy"
+      STR_PHARAOH_CORPSE: "Pharaoh Corpse"
+      STR_PHARAOH_AUTOPSY: "Pharaoh Autopsy"
+      STR_MINOTAUR_CORPSE: "Minotaur Corpse"
+      STR_MINOTAUR_AUTOPSY: "Minotaur Autopsy"
+      STR_SCORPOID_CORPSE: "Scorpoid Corpse"
+      STR_SCORPOID_AUTOPSY: "Scorpoid Autopsy"
+      STR_SENTINEL_CORPSE: "Sentinel Corpse"
+      STR_SENTINEL_AUTOPSY: "Sentinel Autopsy"
+      STR_MARS_CRAWLER_CORPSE: "Mars Crawler Corpse"
+      STR_MARS_CRAWLER_AUTOPSY: "Mars Crawler Autopsy"
       STR_AQUATOID_UFOPEDIA: "The faces on the ruins are theirs. The Aquatoids built the old colony, and these few never left it. They are kin to the Sectoids, but an older branch, with skin as dry and brown as the stone around them. They speak of a second colony, sent long ago to a world covered in seas. Their seers attack the mind."
       STR_AQUATOID_AUTOPSY_UFOPEDIA: "Under the skin this is a Sectoid with older parts. The hands are webbed and there are traces of gills: the body was made for a Mars that still had seas. The implants have been repaired so many times that little of the first work is left. By our best estimate this one was several thousand years old."
       STR_TASOTH_UFOPEDIA: "Reptiles bred in vats to guard the pyramid, and the model for every serpent carved on its walls. They are fast, strong and never retreat. The high guard have some power over minds. Fire and lasers do little to them, but plasma burns them badly."
@@ -4020,6 +4736,16 @@ extraStrings:
       STR_BIODRONE_AUTOPSY_UFOPEDIA: "The brain is badly scarred: it was cut until it obeyed. Most of the brains in these machines were alien. This one is human, and older than any city on Earth."
       STR_TENTACULAT_UFOPEDIA: "The horror of the crypt: a huge brain that floats on its own and trails long tentacles. Whoever it touches becomes a mindless zombie, and when the zombie dies another Tentaculat tears its way out. Shoot it before it comes close. Explosives work best."
       STR_TENTACULAT_AUTOPSY_UFOPEDIA: "The creature is almost all brain. It has no mouth; the stomach ends in a connector, so somebody had to feed it. The tentacles inject a fluid that rebuilds the victim from the inside within seconds. The tissue is soft and tears easily from pressure waves."
+      STR_PHARAOH_UFOPEDIA: "The last ruler of the old colony, still in the red cape and tall crown its people gave it. On Earth such crowns were carved on temple walls; we know now where they were first seen. It rarely strays from the keystone, and it attacks the mind as readily as the body."
+      STR_PHARAOH_AUTOPSY_UFOPEDIA: "What wore this cape was dead long before we shot it. The body is dry as paper, held together by a web of thin wire and by the will of its owner. Most of it fell to dust on the way to the table. The crown is alien alloy under a skin of real gold."
+      STR_MINOTAUR_UFOPEDIA: "A bull that walks like a man, bred to guard the temple doors. It carries no weapon and needs none: it runs at the nearest intruder and does not stop. It is not well armoured, so keep your distance and shoot first. We wonder who took the story home to Crete."
+      STR_MINOTAUR_AUTOPSY_UFOPEDIA: "Two hearts, and muscle where most animals keep fat. The horns are its own; the ring is not. The brain is small and scarred by implants that turn every alarm into rage. Its hide dulls bullets and stun weapons a little. Everything else works."
+      STR_SCORPOID_UFOPEDIA: "The elite guard of the pyramid: an armoured scorpion that stands upright and uses plasma weapons. Its shell turns bullets, blades and claws, but it cooks in a fire. The guards hold their posts and react quickly."
+      STR_SCORPOID_AUTOPSY_UFOPEDIA: "The shell is chitin with fine threads of alien alloy grown into it. It carries heat straight to the soft body inside, which makes fire the best weapon against it. There is no trace of cloning: these creatures have bred in the desert around the pyramid for thousands of years."
+      STR_SENTINEL_UFOPEDIA: "A guard machine as old as the vault, hovering on the last of its power. Its paint is gone and its shell has rusted to the colour of the stone. It waits, sees well and fires a plasma beam from its head. Fire does almost nothing to it; explosives work best."
+      STR_SENTINEL_AUTOPSY_UFOPEDIA: "There is no living part in it. The orders are cut into a crystal plate, and we can read the first line: let no one take the stone. The arms are only for repairs, and it had been repairing itself for a very long time. Shock waves crack the plate at once."
+      STR_MARS_CRAWLER_UFOPEDIA: "The only large animal left on Mars. The crawlers nest in the old ruins, and the aliens have learned to drive one ahead of them when they move in. It is fast, its shell stops small arms, and its mandibles go through most of our armour. The belly is soft, and it fears nothing, not even fire, though it burns well."
+      STR_MARS_CRAWLER_AUTOPSY_UFOPEDIA: "The organs come in pairs and the nerves in rings, so there is no single spot to aim for. The mandibles are full of metal taken from the soil. Oils in the shell keep its water in, and they catch fire easily. It has never met anything from Earth, and its flesh is poison to us."
   - type: en-GB
     strings:
       STR_MARTIAN_RUINS: "Martian Ruins"
@@ -4029,7 +4755,7 @@ extraStrings:
       STR_MARTIAN_PYRAMID_DETECTED: "A STEP PYRAMID,{NEWLINE}STILL GUARDED"
       STR_MARTIAN_PYRAMID_BRIEFING: "A step pyramid, the largest building of the old colony. Even the invaders keep out of it: the guards its builders left behind are still at their posts. There is no need to fight them all: the way down to the vault is inside the pyramid. Get the team to it and click on the 'Abort Mission' icon; whoever stands there goes down. If we fail, the pyramid will still be here."
       STR_MARTIAN_PYRAMID_VAULT: "The Vault"
-      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. The builders of the colony never left it, and neither did the things they made to keep watch. A keystone, the key to Cydonia, is lying somewhere down here. Find it and carry it back to the room we came in by, then click on the 'Abort Mission' icon: whoever stands there gets out. The guards can keep the rest. If we leave without the keystone, we can come back for it."
+      STR_MARTIAN_PYRAMID_VAULT_BRIEFING: "The vault under the pyramid. The builders of the colony never left it, and neither did the things they made to keep watch. The keystone, the key to Cydonia, is down here, close to their ruler. Find it and carry it back to the room we came in by, then click on the 'Abort Mission' icon: whoever stands there gets out. The guards can keep the rest. If we leave without the keystone, we can come back for it."
       STR_MARS_RUINS_MU: "MARTIAN RUINS"
       STR_MARS_RUINS_ATLAN: "MARTIAN RUINS"
       STR_MARS_PYRAMID_P1: "MARTIAN PYRAMID"
@@ -4114,6 +4840,7 @@ extraStrings:
       STR_MARGARITIFER_TERRA: "Margaritifer Terra"
       STR_LIVE_SEER: "Seer"
       STR_LIVE_HIGH_GUARD: "High Guard"
+      STR_LIVE_RULER: "Ruler"
       STR_AQUATOID: "Aquatoid"
       STR_AQUATOID_SOLDIER: "Aquatoid Soldier"
       STR_AQUATOID_SEER: "Aquatoid Seer"
@@ -4127,6 +4854,16 @@ extraStrings:
       STR_TENTACULAT: "Tentaculat"
       STR_TENTACULAT_TERRORIST: "Tentaculat"
       STR_MARS_ZOMBIE: "Zombie"
+      STR_PHARAOH: "Pharaoh"
+      STR_PHARAOH_RULER: "Pharaoh"
+      STR_MINOTAUR: "Minotaur"
+      STR_MINOTAUR_TERRORIST: "Minotaur"
+      STR_SCORPOID: "Scorpoid"
+      STR_SCORPOID_GUARD: "Scorpoid Guard"
+      STR_SENTINEL: "Sentinel"
+      STR_SENTINEL_TERRORIST: "Sentinel"
+      STR_MARS_CRAWLER: "Mars Crawler"
+      STR_MARS_CRAWLER_TERRORIST: "Mars Crawler"
       STR_AQUATOID_CORPSE: "Aquatoid Corpse"
       STR_AQUATOID_AUTOPSY: "Aquatoid Autopsy"
       STR_TASOTH_CORPSE: "Tasoth Corpse"
@@ -4137,6 +4874,16 @@ extraStrings:
       STR_BIODRONE_AUTOPSY: "Bio-Drone Autopsy"
       STR_TENTACULAT_CORPSE: "Tentaculat Corpse"
       STR_TENTACULAT_AUTOPSY: "Tentaculat Autopsy"
+      STR_PHARAOH_CORPSE: "Pharaoh Corpse"
+      STR_PHARAOH_AUTOPSY: "Pharaoh Autopsy"
+      STR_MINOTAUR_CORPSE: "Minotaur Corpse"
+      STR_MINOTAUR_AUTOPSY: "Minotaur Autopsy"
+      STR_SCORPOID_CORPSE: "Scorpoid Corpse"
+      STR_SCORPOID_AUTOPSY: "Scorpoid Autopsy"
+      STR_SENTINEL_CORPSE: "Sentinel Corpse"
+      STR_SENTINEL_AUTOPSY: "Sentinel Autopsy"
+      STR_MARS_CRAWLER_CORPSE: "Mars Crawler Corpse"
+      STR_MARS_CRAWLER_AUTOPSY: "Mars Crawler Autopsy"
       STR_AQUATOID_UFOPEDIA: "The faces on the ruins are theirs. The Aquatoids built the old colony, and these few never left it. They are kin to the Sectoids, but an older branch, with skin as dry and brown as the stone around them. They speak of a second colony, sent long ago to a world covered in seas. Their seers attack the mind."
       STR_AQUATOID_AUTOPSY_UFOPEDIA: "Under the skin this is a Sectoid with older parts. The hands are webbed and there are traces of gills: the body was made for a Mars that still had seas. The implants have been repaired so many times that little of the first work is left. By our best estimate this one was several thousand years old."
       STR_TASOTH_UFOPEDIA: "Reptiles bred in vats to guard the pyramid, and the model for every serpent carved on its walls. They are fast, strong and never retreat. The high guard have some power over minds. Fire and lasers do little to them, but plasma burns them badly."
@@ -4147,3 +4894,13 @@ extraStrings:
       STR_BIODRONE_AUTOPSY_UFOPEDIA: "The brain is badly scarred: it was cut until it obeyed. Most of the brains in these machines were alien. This one is human, and older than any city on Earth."
       STR_TENTACULAT_UFOPEDIA: "The horror of the crypt: a huge brain that floats on its own and trails long tentacles. Whoever it touches becomes a mindless zombie, and when the zombie dies another Tentaculat tears its way out. Shoot it before it comes close. Explosives work best."
       STR_TENTACULAT_AUTOPSY_UFOPEDIA: "The creature is almost all brain. It has no mouth; the stomach ends in a connector, so somebody had to feed it. The tentacles inject a fluid that rebuilds the victim from the inside within seconds. The tissue is soft and tears easily from pressure waves."
+      STR_PHARAOH_UFOPEDIA: "The last ruler of the old colony, still in the red cape and tall crown its people gave it. On Earth such crowns were carved on temple walls; we know now where they were first seen. It rarely strays from the keystone, and it attacks the mind as readily as the body."
+      STR_PHARAOH_AUTOPSY_UFOPEDIA: "What wore this cape was dead long before we shot it. The body is dry as paper, held together by a web of thin wire and by the will of its owner. Most of it fell to dust on the way to the table. The crown is alien alloy under a skin of real gold."
+      STR_MINOTAUR_UFOPEDIA: "A bull that walks like a man, bred to guard the temple doors. It carries no weapon and needs none: it runs at the nearest intruder and does not stop. It is not well armoured, so keep your distance and shoot first. We wonder who took the story home to Crete."
+      STR_MINOTAUR_AUTOPSY_UFOPEDIA: "Two hearts, and muscle where most animals keep fat. The horns are its own; the ring is not. The brain is small and scarred by implants that turn every alarm into rage. Its hide dulls bullets and stun weapons a little. Everything else works."
+      STR_SCORPOID_UFOPEDIA: "The elite guard of the pyramid: an armoured scorpion that stands upright and uses plasma weapons. Its shell turns bullets, blades and claws, but it cooks in a fire. The guards hold their posts and react quickly."
+      STR_SCORPOID_AUTOPSY_UFOPEDIA: "The shell is chitin with fine threads of alien alloy grown into it. It carries heat straight to the soft body inside, which makes fire the best weapon against it. There is no trace of cloning: these creatures have bred in the desert around the pyramid for thousands of years."
+      STR_SENTINEL_UFOPEDIA: "A guard machine as old as the vault, hovering on the last of its power. Its paint is gone and its shell has rusted to the colour of the stone. It waits, sees well and fires a plasma beam from its head. Fire does almost nothing to it; explosives work best."
+      STR_SENTINEL_AUTOPSY_UFOPEDIA: "There is no living part in it. The orders are cut into a crystal plate, and we can read the first line: let no one take the stone. The arms are only for repairs, and it had been repairing itself for a very long time. Shock waves crack the plate at once."
+      STR_MARS_CRAWLER_UFOPEDIA: "The only large animal left on Mars. The crawlers nest in the old ruins, and the aliens have learned to drive one ahead of them when they move in. It is fast, its shell stops small arms, and its mandibles go through most of our armour. The belly is soft, and it fears nothing, not even fire, though it burns well."
+      STR_MARS_CRAWLER_AUTOPSY_UFOPEDIA: "The organs come in pairs and the nerves in rings, so there is no single spot to aim for. The mandibles are full of metal taken from the soil. Oils in the shell keep its water in, and they catch fire easily. It has never met anything from Earth, and its flesh is poison to us."

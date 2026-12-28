@@ -11,6 +11,8 @@ All of it is derived from TFTD's files, so none of it is in this repository.
 import os
 import sys
 
+import mars_downloaded
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PEDIA_BACKGROUND = os.path.join(HERE, '..', '..', 'OXCE', 'bin', 'standard', 'xcom1', 'Resources', 'Extended', 'Pedia',
                                 'PAL_UFOPAEDIA', 'background-ufo.png')
@@ -26,7 +28,7 @@ ALIENS = {
 SOUND_BASE = 200
 SOUNDS = [('AQUATOID_DEATH', 50), ('TASOTH_DEATH', 54), ('TRISCENE_DEATH', 58), ('TRISCENE_MOVE', 62),
           ('TENTACULAT_DEATH', 52), ('TENTACULAT_MOVE', 64), ('BIODRONE_DEATH', 57), ('BIODRONE_MOVE', 66),
-          ('TRISCENE_BITE', 44), ('TENTACULAT_TOUCH', 42), ('BIODRONE_FIRE', 36)]
+          ('TRISCENE_BITE', 44), ('TENTACULAT_TOUCH', 42), ('BIODRONE_FIRE', 36), ('SCORPOID_DEATH', 53)]  # TFTD's Lobsterman
 
 
 def sample_entry(index):
@@ -34,8 +36,12 @@ def sample_entry(index):
     return 49 + index if index < 48 else 99 + index - 48
 
 
+def all_sounds():
+    return [n for n, _ in SOUNDS] + list(mars_downloaded.SOUND_FILES)
+
+
 def sound(name):
-    return SOUND_BASE + [n for n, _ in SOUNDS].index(name)
+    return SOUND_BASE + all_sounds().index(name)
 
 
 def decode_bdy(data):
@@ -71,8 +77,8 @@ def warm(c, whole):
     return tuple(int(k * w + (1 - k) * o) for w, o in zip(rust, c))
 
 
-def run(t, tftd, ufo, mod, mappings, tftd_pal, ufo_pal):
-    """t: the tftd_import module; mappings: palette maps by tint (None, 'mars')."""
+def run(t, tftd, ufo, mod, mappings, tftd_pal, ufo_pal, downloaded):
+    """t: the tftd_import module; mappings: palette maps by tint (None, 'mars'); downloaded: see mars_downloaded.py."""
     try:
         from PIL import Image
     except ImportError:
@@ -104,6 +110,9 @@ def run(t, tftd, ufo, mod, mappings, tftd_pal, ufo_pal):
         for i, c in enumerate(decode_bdy(t.read(t.need(tftd, 'GEOGRAPH', src + '.BDY')))):
             if c:
                 px[i % 320, i // 320] = colours[c]
+        save_picture(im, name)
+
+    def save_picture(im, name):
         q = im.quantize(207, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
         pal = (q.getpalette() + [0] * 768)[:207 * 3]
         final = Image.frombytes('P', q.size, bytes(c + 1 for c in q.tobytes()))
@@ -125,3 +134,4 @@ def run(t, tftd, ufo, mod, mappings, tftd_pal, ufo_pal):
     for name, index in SOUNDS:
         t.write(os.path.join(mod, 'SOUND', 'MARS_%s.wav' % name), t.tftd_wav(cat, entries[sample_entry(index)]))
     print('Mars_Ruins: %d aliens, %d sounds' % (len(ALIENS), len(SOUNDS)))
+    mars_downloaded.run(t, downloaded, mod, ufo_pal, save_picture, back)
