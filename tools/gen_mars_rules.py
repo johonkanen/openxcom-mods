@@ -115,10 +115,10 @@ VAULT = ['    shade: 15',
          '    objectiveComplete: [STR_MARTIAN_KEYSTONE, 50]',
          briefing('STR_MARTIAN_PYRAMID_VAULT', 'STR_MARTIAN_PYRAMID_VAULT_BRIEFING')]
 
-# the ruins: UFO's terror squad (terrorists included) and a Mars Crawler, without civilians; the pyramid: the old colony's guardians
+# the ruins: UFO's terror squad (terrorists included) a Mars Crawler and Graspers, without civilians; the pyramid: the old colony's guardians
 DEPLOYMENTS = [
-    deployment('STR_MARS_RUINS_MU', mars_alien_rules.with_crawler(terror_data), 'MARS_MU', 'DEFAULT', (50, 50, 4), RUINS),
-    deployment('STR_MARS_RUINS_ATLAN', mars_alien_rules.with_crawler(terror_data), 'MARS_ATLAN', 'DEFAULT', (50, 50, 4), RUINS),
+    deployment('STR_MARS_RUINS_MU', mars_alien_rules.ruin(terror_data, 'MARS_MU'), 'MARS_MU', 'DEFAULT', (50, 50, 4), RUINS),
+    deployment('STR_MARS_RUINS_ATLAN', mars_alien_rules.ruin(terror_data, 'MARS_ATLAN'), 'MARS_ATLAN', 'DEFAULT', (50, 50, 4), RUINS),
     deployment('STR_MARS_PYRAMID_P1', mars_alien_rules.PYRAMID, 'MARS_ALART', 'ARTIFACT_P1', (50, 50, 4), PYRAMID),
     deployment('STR_MARS_PYRAMID_P2', mars_alien_rules.VAULT, 'MARS_CRYPT', 'TLETH_P2_P3', (60, 60, 2), VAULT),
 ]
@@ -164,7 +164,10 @@ CYDONIA_DEPLOYMENT = '''  - type: STR_MARS_CYDONIA_LANDING   # UFO's own final m
     markerName: STR_CYDONIA_SITE
     alert: STR_CYDONIA_LOCATED
     alertBackground: BACK03.SCR
-    duration: [100000, 100000]'''
+    duration: [100000, 100000]
+''' + mars_alien_rules.cydonia(data_block(entry(deploy_ufo, 'type', 'STR_MARS_CYDONIA_LANDING'))) + '''
+  - type: STR_MARS_THE_FINAL_ASSAULT
+''' + mars_alien_rules.final(data_block(entry(deploy_ufo, 'type', 'STR_MARS_THE_FINAL_ASSAULT')))
 ADHOC_SCRIPTS = '''  - type: cydonia
     adhocMissionScriptTags: [CYDONIA]
     missionWeights:
@@ -453,8 +456,10 @@ HEADER = """# Mars Ruins: the Mars campaign. Needs the fire-improvements OXCE bu
 #     a navigator or leader interrogated on Mars -> the pyramid is found -> a keystone
 #     a commander interrogated on Mars (alien base, or defending ours) -> a keystone, no pyramid
 #   The pyramid's garrison is the old colony's own: from TFTD Tasoth and a Triscene above, Aquatoids, Bio-Drones and
-#   Tentaculats in the vault; from other mods (download them, see tools/mars_downloaded.py) Minotaurs and Scorpoids
-#   above, two Sentinels and the Pharaoh, near the keystone, below. A Mars Crawler joins the aliens in a ruin.
+#   Tentaculats in the vault; from other mods (download them, see tools/mars_downloaded.py) Scorpoids above, two
+#   Sentinels and the Pharaoh, near the keystone, below. A Mars Crawler joins the aliens in a ruin. Graspers grow in the
+#   ruins and around the pyramid where TFTD had plants: they never move and need not be killed. In Cydonia Calcium Men
+#   replace some soldiers, and an Ethereal Grand Master one of the commanders.
 #   Cydonia is on the map once the pyramid is found or a commander talks, but shielded until the keystone is
 #   researched: UFO's own two-stage final mission. Without a ruin entered for six weeks the aliens attack the base.
 """

@@ -20,8 +20,10 @@
 #     a navigator or leader interrogated on Mars -> the pyramid is found -> a keystone
 #     a commander interrogated on Mars (alien base, or defending ours) -> a keystone, no pyramid
 #   The pyramid's garrison is the old colony's own: from TFTD Tasoth and a Triscene above, Aquatoids, Bio-Drones and
-#   Tentaculats in the vault; from other mods (download them, see tools/mars_downloaded.py) Minotaurs and Scorpoids
-#   above, two Sentinels and the Pharaoh, near the keystone, below. A Mars Crawler joins the aliens in a ruin.
+#   Tentaculats in the vault; from other mods (download them, see tools/mars_downloaded.py) Scorpoids above, two
+#   Sentinels and the Pharaoh, near the keystone, below. A Mars Crawler joins the aliens in a ruin. Graspers grow in the
+#   ruins and around the pyramid where TFTD had plants: they never move and need not be killed. In Cydonia Calcium Men
+#   replace some soldiers, and an Ethereal Grand Master one of the commanders.
 #   Cydonia is on the map once the pyramid is found or a commander talks, but shielded until the keystone is
 #   researched: UFO's own two-stage final mission. Without a ruin entered for six weeks the aliens attack the base.
 
@@ -390,6 +392,17 @@ alienDeployments:
           - []
           - []
           - []
+      - customUnitType: STR_GRASPER_TERRORIST
+        alienRank: 6
+        lowQty: 3
+        highQty: 5
+        dQty: 0
+        percentageOutsideUfo: 0
+        onObjects: {MR_MU: [16, 17]}
+        itemSets:
+          - []
+          - []
+          - []
     width: 50
     length: 50
     height: 4
@@ -544,6 +557,17 @@ alienDeployments:
           - []
           - []
           - []
+      - customUnitType: STR_GRASPER_TERRORIST
+        alienRank: 6
+        lowQty: 3
+        highQty: 5
+        dQty: 0
+        percentageOutsideUfo: 0
+        onObjects: {MR_ATLANTIS: [31, 33]}
+        itemSets:
+          - []
+          - []
+          - []
     width: 50
     length: 50
     height: 4
@@ -577,17 +601,6 @@ alienDeployments:
           - []
           - []
           - []
-      - customUnitType: STR_MINOTAUR_TERRORIST
-        alienRank: 6
-        lowQty: 2
-        highQty: 3
-        dQty: 0
-        percentageOutsideUfo: 0
-        anyNode: true
-        itemSets:
-          - []
-          - []
-          - []
       - customUnitType: STR_SCORPOID_GUARD
         alienRank: 1
         lowQty: 3
@@ -612,8 +625,8 @@ alienDeployments:
           - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
       - customUnitType: STR_TASOTH_SOLDIER
         alienRank: 5
-        lowQty: 3
-        highQty: 5
+        lowQty: 5
+        highQty: 8
         dQty: 0
         percentageOutsideUfo: 0
         anyNode: true
@@ -621,6 +634,17 @@ alienDeployments:
           - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
           - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
           - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
+      - customUnitType: STR_GRASPER_TERRORIST
+        alienRank: 6
+        lowQty: 6
+        highQty: 9
+        dQty: 0
+        percentageOutsideUfo: 0
+        onObjects: {MR_WEEDS: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+        itemSets:
+          - []
+          - []
+          - []
     width: 50
     length: 50
     height: 4
@@ -727,6 +751,232 @@ alienDeployments:
     alert: STR_CYDONIA_LOCATED
     alertBackground: BACK03.SCR
     duration: [100000, 100000]
+    data:
+      - alienRank: 5
+        lowQty: 1
+        highQty: 2
+        dQty: 0
+        percentageOutsideUfo: 60
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+      - alienRank: 1
+        lowQty: 3
+        highQty: 5
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+      - alienRank: 0
+        lowQty: 3
+        highQty: 5
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          -
+            - STR_PLASMA_PISTOL
+            - STR_PLASMA_PISTOL_CLIP
+          -
+            - STR_PLASMA_RIFLE
+            - STR_PLASMA_RIFLE_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+      - alienRank: 6
+        lowQty: 2
+        highQty: 4
+        dQty: 0
+        percentageOutsideUfo: 100
+        itemSets:
+          -
+            []
+          -
+            []
+          -
+            []
+      - customUnitType: STR_CALCIUM_MAN_SOLDIER
+        alienRank: 5
+        lowQty: 3
+        highQty: 4
+        dQty: 0
+        percentageOutsideUfo: 0
+        anyNode: true
+        itemSets:
+          - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
+          - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
+          - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
+  - type: STR_MARS_THE_FINAL_ASSAULT
+    data:
+      - alienRank: 0
+        lowQty: 1
+        highQty: 3
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 1
+        lowQty: 1
+        highQty: 3
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 2
+        lowQty: 3
+        highQty: 5
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          -
+            - STR_BLASTER_LAUNCHER
+            - STR_BLASTER_BOMB
+            - STR_BLASTER_BOMB
+            - STR_BLASTER_BOMB
+            - STR_BLASTER_BOMB
+          -
+            - STR_BLASTER_LAUNCHER
+            - STR_BLASTER_BOMB
+            - STR_BLASTER_BOMB
+            - STR_BLASTER_BOMB
+            - STR_BLASTER_BOMB
+          -
+            - STR_BLASTER_LAUNCHER
+            - STR_BLASTER_BOMB
+            - STR_BLASTER_BOMB
+            - STR_BLASTER_BOMB
+            - STR_BLASTER_BOMB
+      - alienRank: 3
+        lowQty: 3
+        highQty: 5
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 4
+        lowQty: 3
+        highQty: 5
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 5
+        lowQty: 3
+        highQty: 5
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+          -
+            - STR_HEAVY_PLASMA
+            - STR_HEAVY_PLASMA_CLIP
+            - STR_ALIEN_GRENADE
+            - STR_HEAVY_PLASMA_CLIP
+      - alienRank: 6
+        lowQty: 1
+        highQty: 4
+        dQty: 0
+        percentageOutsideUfo: 0
+        itemSets:
+          -
+            []
+          -
+            []
+          -
+            []
+      - customUnitType: STR_ETHEREAL_GRAND_MASTER
+        alienRank: 0
+        lowQty: 1
+        highQty: 1
+        dQty: 0
+        percentageOutsideUfo: 0
+        anyNode: true
+        itemSets:
+          - [STR_PLASMA_PISTOL, STR_PLASMA_PISTOL_CLIP]
+          - [STR_PLASMA_RIFLE, STR_PLASMA_RIFLE_CLIP]
+          - [STR_HEAVY_PLASMA, STR_HEAVY_PLASMA_CLIP, STR_ALIEN_GRENADE]
 
 regions:
   - type: STR_MARS_ARABIA
@@ -1672,32 +1922,6 @@ units:
     aggression: 0
     energyRecovery: 40
     fireReaction: flee
-  - type: STR_MINOTAUR_TERRORIST
-    race: STR_MINOTAUR
-    rank: STR_LIVE_TERRORIST
-    stats:
-      tu: 80
-      stamina: 120
-      health: 140
-      bravery: 100
-      reactions: 50
-      firing: 0
-      throwing: 0
-      strength: 90
-      psiStrength: 40
-      psiSkill: 0
-      melee: 80
-    armor: MINOTAUR_ARMOR0
-    standHeight: 22
-    kneelHeight: 18
-    value: 25
-    deathSound: 6
-    aggroSound: 213
-    intelligence: 2
-    aggression: 2
-    energyRecovery: 40
-    livingWeapon: true
-    fireReaction: charge
   - type: STR_SCORPOID_GUARD
     race: STR_SCORPOID
     rank: STR_LIVE_SOLDIER
@@ -1772,6 +1996,82 @@ units:
     energyRecovery: 40
     livingWeapon: true
     fireReaction: charge
+  - type: STR_GRASPER_TERRORIST
+    race: STR_GRASPER
+    rank: STR_LIVE_TERRORIST
+    stats:
+      tu: 60
+      stamina: 100
+      health: 55
+      bravery: 110
+      reactions: 80
+      firing: 0
+      throwing: 0
+      strength: 45
+      psiStrength: 110
+      psiSkill: 0
+      melee: 85
+    armor: GRASPER_ARMOR0
+    standHeight: 12
+    kneelHeight: 12
+    value: 8
+    deathSound: 204
+    intelligence: 1
+    aggression: 0
+    energyRecovery: 60
+    livingWeapon: true
+    rooted: true
+    canPanic: false
+    canBeMindControlled: false
+  - type: STR_CALCIUM_MAN_SOLDIER
+    race: STR_CALCIUM_MAN
+    rank: STR_LIVE_SOLDIER
+    stats:
+      tu: 60
+      stamina: 100
+      health: 95
+      bravery: 90
+      reactions: 62
+      firing: 62
+      throwing: 60
+      strength: 75
+      psiStrength: 45
+      psiSkill: 0
+      melee: 80
+    armor: CALCIUM_MAN_ARMOR0
+    standHeight: 22
+    kneelHeight: 22
+    value: 22
+    deathSound: 6
+    intelligence: 4
+    aggression: 2
+    energyRecovery: 40
+    capturable: false
+  - type: STR_ETHEREAL_GRAND_MASTER
+    race: STR_GRAND_MASTER
+    rank: STR_LIVE_RULER
+    stats:
+      tu: 74
+      stamina: 110
+      health: 95
+      bravery: 110
+      reactions: 90
+      firing: 85
+      throwing: 80
+      strength: 60
+      psiStrength: 100
+      psiSkill: 70
+      melee: 85
+    armor: GRAND_MASTER_ARMOR0
+    standHeight: 20
+    kneelHeight: 15
+    value: 80
+    deathSound: 9
+    intelligence: 8
+    aggression: 1
+    energyRecovery: 40
+    fireReaction: flee
+    capturable: false
 
 armors:
   - type: AQUATOID_ARMOR0
@@ -1869,19 +2169,6 @@ armors:
     loftempsSet: [2]
     spriteInv: MARS_PHARAOH_INV
     deathFrames: 16
-  - type: MINOTAUR_ARMOR0
-    spriteSheet: MR_MINOTAUR.PCK
-    drawingRoutine: 10
-    size: 1
-    corpseBattle: [STR_MINOTAUR_CORPSE]
-    corpseGeo: STR_MINOTAUR_CORPSE
-    frontArmor: 22
-    sideArmor: 20
-    rearArmor: 18
-    underArmor: 10
-    damageModifier: [1.0, 0.8, 0.9, 1.0, 1.0, 0.9, 0.8, 0.9, 1.0, 0.0]
-    loftempsSet: [3]
-    allowInv: false
   - type: SCORPOID_ARMOR0
     spriteSheet: MR_SCORPOID.PCK
     drawingRoutine: 0
@@ -1923,6 +2210,49 @@ armors:
     damageModifier: [1.0, 0.8, 1.2, 1.0, 0.8, 1.0, 1.0, 0.8, 1.0, 0.0]
     loftempsSet: [92, 89, 90, 91]
     allowInv: false
+  - type: GRASPER_ARMOR0
+    spriteSheet: MR_GRASPER.PCK
+    drawingRoutine: 9
+    size: 1
+    corpseBattle: [STR_GRASPER_CORPSE]
+    corpseGeo: STR_GRASPER_CORPSE
+    frontArmor: 8
+    sideArmor: 8
+    rearArmor: 8
+    underArmor: 0
+    damageModifier: [1.0, 0.7, 1.7, 1.1, 1.0, 1.0, 1.0, 1.2, 1.3, 0.0]
+    loftempsSet: [3]
+    allowInv: false
+    deathFrames: 13
+    constantAnimation: true
+    allowsMoving: false
+  - type: CALCIUM_MAN_ARMOR0
+    spriteSheet: MR_CALCIUM_MAN.PCK
+    drawingRoutine: 0
+    size: 1
+    corpseBattle: [STR_CALCIUM_MAN_CORPSE]
+    corpseGeo: STR_CALCIUM_MAN_CORPSE
+    frontArmor: 30
+    sideArmor: 26
+    rearArmor: 22
+    underArmor: 12
+    damageModifier: [1.0, 0.7, 0.5, 1.4, 0.8, 0.9, 0.8, 1.3, 1.3, 0.0]
+    loftempsSet: [3]
+    allowsKneeling: false
+  - type: GRAND_MASTER_ARMOR0
+    spriteSheet: MR_GRAND_MASTER.PCK
+    drawingRoutine: 4
+    size: 1
+    corpseBattle: [STR_GRAND_MASTER_CORPSE]
+    corpseGeo: STR_GRAND_MASTER_CORPSE
+    frontArmor: 60
+    sideArmor: 55
+    rearArmor: 50
+    underArmor: 45
+    damageModifier: [1.0, 0.9, 0.6, 0.9, 0.9, 0.9, 0.7, 1.0, 1.0, 0.0]
+    loftempsSet: [3]
+    spriteInv: MARS_GRAND_MASTER_INV
+    movementType: 1
 
 items:
   - type: STR_MARTIAN_GLYPH_TABLET
@@ -2029,7 +2359,7 @@ items:
     recoveryPoints: 5
     battleType: 11
     armor: 26
-  - type: STR_MINOTAUR_CORPSE
+  - type: STR_SCORPOID_CORPSE
     size: 0.4
     costSell: 20000
     weight: 40
@@ -2040,23 +2370,12 @@ items:
     recoveryPoints: 5
     battleType: 11
     armor: 26
-  - type: STR_SCORPOID_CORPSE
-    size: 0.4
-    costSell: 20000
-    weight: 40
-    bigSprite: 107
-    floorSprite: 112
-    invWidth: 2
-    invHeight: 3
-    recoveryPoints: 5
-    battleType: 11
-    armor: 26
   - type: STR_SENTINEL_CORPSE
     size: 0.4
     costSell: 20000
     weight: 30
-    bigSprite: 108
-    floorSprite: 113
+    bigSprite: 107
+    floorSprite: 112
     invWidth: 2
     invHeight: 3
     recoveryPoints: 5
@@ -2067,30 +2386,63 @@ items:
     costSell: 20000
     battleType: 11
   - type: MARS_CRAWLER_CORPSE_1
-    floorSprite: 114
+    floorSprite: 113
     invWidth: 0
     invHeight: 0
     battleType: 11
     name: STR_MARS_CRAWLER_CORPSE
     recoveryPoints: 3
   - type: MARS_CRAWLER_CORPSE_2
-    floorSprite: 115
+    floorSprite: 114
     invWidth: 0
     invHeight: 0
     battleType: 11
     recover: false
   - type: MARS_CRAWLER_CORPSE_3
-    floorSprite: 116
+    floorSprite: 115
     invWidth: 0
     invHeight: 0
     battleType: 11
     recover: false
   - type: MARS_CRAWLER_CORPSE_4
-    floorSprite: 117
+    floorSprite: 116
     invWidth: 0
     invHeight: 0
     battleType: 11
     recover: false
+  - type: STR_GRASPER_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 40
+    bigSprite: 108
+    floorSprite: 117
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
+  - type: STR_CALCIUM_MAN_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 40
+    bigSprite: 109
+    floorSprite: 118
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
+  - type: STR_GRAND_MASTER_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 40
+    bigSprite: 111
+    floorSprite: 119
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
   - type: MARS_TRISCENE_BITE
     weight: 3
     bigSprite: 60
@@ -2182,22 +2534,6 @@ items:
     tuMelee: 15
     battleType: 3
     meleeSound: 209
-  - type: MINOTAUR_WEAPON
-    weight: 3
-    bigSprite: 60
-    floorSprite: 31
-    handSprite: 104
-    clipSize: -1
-    fixedWeapon: true
-    invWidth: 2
-    invHeight: 3
-    recover: false
-    strengthApplied: true
-    damageType: 7
-    accuracyMelee: 100
-    tuMelee: 15
-    battleType: 3
-    meleeSound: 208
   - type: MARS_CRAWLER_WEAPON
     weight: 3
     bigSprite: 60
@@ -2214,6 +2550,22 @@ items:
     tuMelee: 15
     battleType: 3
     meleeSound: 208
+  - type: GRASPER_WEAPON
+    weight: 3
+    bigSprite: 60
+    floorSprite: 31
+    handSprite: 104
+    clipSize: -1
+    fixedWeapon: true
+    invWidth: 2
+    invHeight: 3
+    recover: false
+    strengthApplied: true
+    damageType: 7
+    accuracyMelee: 100
+    tuMelee: 30
+    battleType: 3
+    meleeSound: 209
   - type: SENTINEL_WEAPON
     weight: 3
     bigSprite: 60
@@ -2275,11 +2627,6 @@ items:
     recover: true
     liveAlien: true
     costSell: 60000
-  - type: STR_MINOTAUR_TERRORIST
-    size: 0.0
-    recover: true
-    liveAlien: true
-    costSell: 60000
   - type: STR_SCORPOID_GUARD
     size: 0.0
     recover: true
@@ -2291,6 +2638,11 @@ items:
     liveAlien: true
     costSell: 60000
   - type: STR_MARS_CRAWLER_TERRORIST
+    size: 0.0
+    recover: true
+    liveAlien: true
+    costSell: 60000
+  - type: STR_GRASPER_TERRORIST
     size: 0.0
     recover: true
     liveAlien: true
@@ -2435,23 +2787,6 @@ research:
   - name: STR_PHARAOH
     points: 50
     needItem: true
-  - name: STR_MINOTAUR_CORPSE
-    cost: 180
-    points: 50
-    needItem: true
-    lookup: STR_MINOTAUR_AUTOPSY
-  - name: STR_MINOTAUR_TERRORIST
-    cost: 190
-    points: 50
-    needItem: true
-    lookup: STR_MINOTAUR
-    destroyItem: true
-  - name: STR_MINOTAUR_AUTOPSY
-    points: 50
-    needItem: true
-  - name: STR_MINOTAUR
-    points: 50
-    needItem: true
   - name: STR_SCORPOID_CORPSE
     cost: 180
     points: 50
@@ -2501,6 +2836,23 @@ research:
     points: 50
     needItem: true
   - name: STR_MARS_CRAWLER
+    points: 50
+    needItem: true
+  - name: STR_GRASPER_CORPSE
+    cost: 180
+    points: 50
+    needItem: true
+    lookup: STR_GRASPER_AUTOPSY
+  - name: STR_GRASPER_TERRORIST
+    cost: 190
+    points: 50
+    needItem: true
+    lookup: STR_GRASPER
+    destroyItem: true
+  - name: STR_GRASPER_AUTOPSY
+    points: 50
+    needItem: true
+  - name: STR_GRASPER
     points: 50
     needItem: true
 
@@ -2610,20 +2962,6 @@ ufopaedia:
       - STR_PHARAOH_AUTOPSY
     image_id: MARS_PHARAOH_AUTOPSY_CPAL
     text: STR_PHARAOH_AUTOPSY_UFOPEDIA
-  - id: STR_MINOTAUR
-    type_id: 10
-    section: STR_ALIEN_LIFE_FORMS
-    requires:
-      - STR_MINOTAUR
-    image_id: MARS_MINOTAUR_CPAL
-    text: STR_MINOTAUR_UFOPEDIA
-  - id: STR_MINOTAUR_AUTOPSY
-    type_id: 10
-    section: STR_ALIEN_LIFE_FORMS
-    requires:
-      - STR_MINOTAUR_AUTOPSY
-    image_id: MARS_MINOTAUR_AUTOPSY_CPAL
-    text: STR_MINOTAUR_AUTOPSY_UFOPEDIA
   - id: STR_SCORPOID
     type_id: 10
     section: STR_ALIEN_LIFE_FORMS
@@ -2666,6 +3004,34 @@ ufopaedia:
       - STR_MARS_CRAWLER_AUTOPSY
     image_id: MARS_MARS_CRAWLER_AUTOPSY_CPAL
     text: STR_MARS_CRAWLER_AUTOPSY_UFOPEDIA
+  - id: STR_GRASPER
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_GRASPER
+    image_id: MARS_GRASPER_CPAL
+    text: STR_GRASPER_UFOPEDIA
+  - id: STR_GRASPER_AUTOPSY
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_GRASPER_AUTOPSY
+    image_id: MARS_GRASPER_AUTOPSY_CPAL
+    text: STR_GRASPER_AUTOPSY_UFOPEDIA
+  - id: STR_CALCIUM_MAN
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_MARTIAN_KEYSTONE
+    image_id: MARS_CALCIUM_MAN_CPAL
+    text: STR_CALCIUM_MAN_UFOPEDIA
+  - id: STR_GRAND_MASTER
+    type_id: 10
+    section: STR_ALIEN_LIFE_FORMS
+    requires:
+      - STR_MARTIAN_KEYSTONE
+    image_id: MARS_GRAND_MASTER_CPAL
+    text: STR_GRAND_MASTER_UFOPEDIA
 
 exodus:
   research: STR_MARS_EXODUS
@@ -4350,9 +4716,11 @@ extraSprites:
       103: Resources/Aliens/TENTACULAT_BIG.png
       104: Resources/Aliens/BIODRONE_BIG.png
       105: Resources/Aliens/PHARAOH_BIG.png
-      106: Resources/Aliens/MINOTAUR_BIG.png
-      107: Resources/Aliens/SCORPOID_BIG.png
-      108: Resources/Aliens/SENTINEL_BIG.png
+      106: Resources/Aliens/SCORPOID_BIG.png
+      107: Resources/Aliens/SENTINEL_BIG.png
+      108: Resources/Aliens/GRASPER_BIG.png
+      109: Resources/Aliens/CALCIUM_MAN_BIG.png
+      111: Resources/Aliens/GRAND_MASTER_BIG.png
       110: Sprites/KEYSTONE_BIG.png
   - type: FLOOROB.PCK
     width: 32
@@ -4368,13 +4736,15 @@ extraSprites:
       107: Resources/Aliens/TENTACULAT_FLOOR.png
       108: Resources/Aliens/BIODRONE_FLOOR.png
       109: Resources/Aliens/PHARAOH_FLOOR.png
-      111: Resources/Aliens/MINOTAUR_FLOOR.png
-      112: Resources/Aliens/SCORPOID_FLOOR.png
-      113: Resources/Aliens/SENTINEL_FLOOR.png
-      114: Resources/Aliens/MARS_CRAWLER_FLOOR1.png
-      115: Resources/Aliens/MARS_CRAWLER_FLOOR2.png
-      116: Resources/Aliens/MARS_CRAWLER_FLOOR3.png
-      117: Resources/Aliens/MARS_CRAWLER_FLOOR4.png
+      111: Resources/Aliens/SCORPOID_FLOOR.png
+      112: Resources/Aliens/SENTINEL_FLOOR.png
+      113: Resources/Aliens/MARS_CRAWLER_FLOOR1.png
+      114: Resources/Aliens/MARS_CRAWLER_FLOOR2.png
+      115: Resources/Aliens/MARS_CRAWLER_FLOOR3.png
+      116: Resources/Aliens/MARS_CRAWLER_FLOOR4.png
+      117: Resources/Aliens/GRASPER_FLOOR.png
+      118: Resources/Aliens/CALCIUM_MAN_FLOOR.png
+      119: Resources/Aliens/GRAND_MASTER_FLOOR.png
       110: Sprites/KEYSTONE_FLOOR.png
   - type: MARS_AQUATOID_CPAL
     width: 320
@@ -4448,18 +4818,6 @@ extraSprites:
     singleImage: true
     files:
       0: Resources/Aliens/PHARAOH_AUTOPSY_CPAL.png
-  - type: MARS_MINOTAUR_CPAL
-    width: 320
-    height: 200
-    singleImage: true
-    files:
-      0: Resources/Aliens/MINOTAUR_CPAL.png
-  - type: MARS_MINOTAUR_AUTOPSY_CPAL
-    width: 320
-    height: 200
-    singleImage: true
-    files:
-      0: Resources/Aliens/MINOTAUR_AUTOPSY_CPAL.png
   - type: MARS_SCORPOID_CPAL
     width: 320
     height: 200
@@ -4496,6 +4854,30 @@ extraSprites:
     singleImage: true
     files:
       0: Resources/Aliens/MARS_CRAWLER_AUTOPSY_CPAL.png
+  - type: MARS_GRASPER_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/GRASPER_CPAL.png
+  - type: MARS_GRASPER_AUTOPSY_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/GRASPER_AUTOPSY_CPAL.png
+  - type: MARS_CALCIUM_MAN_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/CALCIUM_MAN_CPAL.png
+  - type: MARS_GRAND_MASTER_CPAL
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/GRAND_MASTER_CPAL.png
   - type: MR_PHARAOH.PCK
     width: 512
     height: 720
@@ -4503,13 +4885,6 @@ extraSprites:
     subY: 40
     files:
       0: Resources/Aliens/PHARAOH_SHEET.png
-  - type: MR_MINOTAUR.PCK
-    width: 512
-    height: 680
-    subX: 32
-    subY: 40
-    files:
-      0: Resources/Aliens/MINOTAUR_SHEET.png
   - type: MR_SCORPOID.PCK
     width: 512
     height: 680
@@ -4531,6 +4906,27 @@ extraSprites:
     subY: 40
     files:
       0: Resources/Aliens/MARS_CRAWLER_SHEET.png
+  - type: MR_GRASPER.PCK
+    width: 256
+    height: 200
+    subX: 32
+    subY: 40
+    files:
+      0: Resources/Aliens/GRASPER_SHEET.png
+  - type: MR_CALCIUM_MAN.PCK
+    width: 512
+    height: 680
+    subX: 32
+    subY: 40
+    files:
+      0: Resources/Aliens/CALCIUM_MAN_SHEET.png
+  - type: MR_GRAND_MASTER.PCK
+    width: 512
+    height: 200
+    subX: 32
+    subY: 40
+    files:
+      0: Resources/Aliens/GRAND_MASTER_SHEET.png
   - type: MARS_PHARAOH_INV
     width: 320
     height: 200
@@ -4543,6 +4939,12 @@ extraSprites:
     singleImage: true
     files:
       0: Resources/Aliens/SCORPOID_INV.png
+  - type: MARS_GRAND_MASTER_INV
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/GRAND_MASTER_INV.png
   - type: MARSTEX.DAT          # the Mars globe textures, made by tools/tftd_import.py
     width: 32
     height: 32
@@ -4585,7 +4987,6 @@ extraSounds:
       210: SOUND/MARS_BIODRONE_FIRE.wav
       211: SOUND/MARS_SCORPOID_DEATH.wav
       212: SOUND/MARS_PHARAOH_DEATH.wav
-      213: SOUND/MARS_MINOTAUR_AGGRO.wav
 
 extraStrings:
   - type: en-US
@@ -4698,14 +5099,18 @@ extraStrings:
       STR_MARS_ZOMBIE: "Zombie"
       STR_PHARAOH: "Pharaoh"
       STR_PHARAOH_RULER: "Pharaoh"
-      STR_MINOTAUR: "Minotaur"
-      STR_MINOTAUR_TERRORIST: "Minotaur"
       STR_SCORPOID: "Scorpoid"
       STR_SCORPOID_GUARD: "Scorpoid Guard"
       STR_SENTINEL: "Sentinel"
       STR_SENTINEL_TERRORIST: "Sentinel"
       STR_MARS_CRAWLER: "Mars Crawler"
       STR_MARS_CRAWLER_TERRORIST: "Mars Crawler"
+      STR_GRASPER: "Grasper"
+      STR_GRASPER_TERRORIST: "Grasper"
+      STR_CALCIUM_MAN: "Calcium Man"
+      STR_CALCIUM_MAN_SOLDIER: "Calcium Man"
+      STR_GRAND_MASTER: "Ethereal Grand Master"
+      STR_ETHEREAL_GRAND_MASTER: "Ethereal Grand Master"
       STR_AQUATOID_CORPSE: "Aquatoid Corpse"
       STR_AQUATOID_AUTOPSY: "Aquatoid Autopsy"
       STR_TASOTH_CORPSE: "Tasoth Corpse"
@@ -4718,14 +5123,16 @@ extraStrings:
       STR_TENTACULAT_AUTOPSY: "Tentaculat Autopsy"
       STR_PHARAOH_CORPSE: "Pharaoh Corpse"
       STR_PHARAOH_AUTOPSY: "Pharaoh Autopsy"
-      STR_MINOTAUR_CORPSE: "Minotaur Corpse"
-      STR_MINOTAUR_AUTOPSY: "Minotaur Autopsy"
       STR_SCORPOID_CORPSE: "Scorpoid Corpse"
       STR_SCORPOID_AUTOPSY: "Scorpoid Autopsy"
       STR_SENTINEL_CORPSE: "Sentinel Corpse"
       STR_SENTINEL_AUTOPSY: "Sentinel Autopsy"
       STR_MARS_CRAWLER_CORPSE: "Mars Crawler Corpse"
       STR_MARS_CRAWLER_AUTOPSY: "Mars Crawler Autopsy"
+      STR_GRASPER_CORPSE: "Grasper Corpse"
+      STR_GRASPER_AUTOPSY: "Grasper Autopsy"
+      STR_CALCIUM_MAN_CORPSE: "Calcium Man Corpse"
+      STR_GRAND_MASTER_CORPSE: "Ethereal Grand Master Corpse"
       STR_AQUATOID_UFOPEDIA: "The faces on the ruins are theirs. The Aquatoids built the old colony, and these few never left it. They are kin to the Sectoids, but an older branch, with skin as dry and brown as the stone around them. They speak of a second colony, sent long ago to a world covered in seas. Their seers attack the mind."
       STR_AQUATOID_AUTOPSY_UFOPEDIA: "Under the skin this is a Sectoid with older parts. The hands are webbed and there are traces of gills: the body was made for a Mars that still had seas. The implants have been repaired so many times that little of the first work is left. By our best estimate this one was several thousand years old."
       STR_TASOTH_UFOPEDIA: "Reptiles bred in vats to guard the pyramid, and the model for every serpent carved on its walls. They are fast, strong and never retreat. The high guard have some power over minds. Fire and lasers do little to them, but plasma burns them badly."
@@ -4738,14 +5145,16 @@ extraStrings:
       STR_TENTACULAT_AUTOPSY_UFOPEDIA: "The creature is almost all brain. It has no mouth; the stomach ends in a connector, so somebody had to feed it. The tentacles inject a fluid that rebuilds the victim from the inside within seconds. The tissue is soft and tears easily from pressure waves."
       STR_PHARAOH_UFOPEDIA: "The last ruler of the old colony, still in the red cape and tall crown its people gave it. On Earth such crowns were carved on temple walls; we know now where they were first seen. It rarely strays from the keystone, and it attacks the mind as readily as the body."
       STR_PHARAOH_AUTOPSY_UFOPEDIA: "What wore this cape was dead long before we shot it. The body is dry as paper, held together by a web of thin wire and by the will of its owner. Most of it fell to dust on the way to the table. The crown is alien alloy under a skin of real gold."
-      STR_MINOTAUR_UFOPEDIA: "A bull that walks like a man, bred to guard the temple doors. It carries no weapon and needs none: it runs at the nearest intruder and does not stop. It is not well armoured, so keep your distance and shoot first. We wonder who took the story home to Crete."
-      STR_MINOTAUR_AUTOPSY_UFOPEDIA: "Two hearts, and muscle where most animals keep fat. The horns are its own; the ring is not. The brain is small and scarred by implants that turn every alarm into rage. Its hide dulls bullets and stun weapons a little. Everything else works."
       STR_SCORPOID_UFOPEDIA: "The elite guard of the pyramid: an armoured scorpion that stands upright and uses plasma weapons. Its shell turns bullets, blades and claws, but it cooks in a fire. The guards hold their posts and react quickly."
       STR_SCORPOID_AUTOPSY_UFOPEDIA: "The shell is chitin with fine threads of alien alloy grown into it. It carries heat straight to the soft body inside, which makes fire the best weapon against it. There is no trace of cloning: these creatures have bred in the desert around the pyramid for thousands of years."
       STR_SENTINEL_UFOPEDIA: "A guard machine as old as the vault, hovering on the last of its power. Its paint is gone and its shell has rusted to the colour of the stone. It waits, sees well and fires a plasma beam from its head. Fire does almost nothing to it; explosives work best."
       STR_SENTINEL_AUTOPSY_UFOPEDIA: "There is no living part in it. The orders are cut into a crystal plate, and we can read the first line: let no one take the stone. The arms are only for repairs, and it had been repairing itself for a very long time. Shock waves crack the plate at once."
       STR_MARS_CRAWLER_UFOPEDIA: "The only large animal left on Mars. The crawlers nest in the old ruins, and the aliens have learned to drive one ahead of them when they move in. It is fast, its shell stops small arms, and its mandibles go through most of our armour. The belly is soft, and it fears nothing, not even fire, though it burns well."
       STR_MARS_CRAWLER_AUTOPSY_UFOPEDIA: "The organs come in pairs and the nerves in rings, so there is no single spot to aim for. The mandibles are full of metal taken from the soil. Oils in the shell keep its water in, and they catch fire easily. It has never met anything from Earth, and its flesh is poison to us."
+      STR_GRASPER_UFOPEDIA: "It looks like a plant and grows like one, wherever there was once water: around the pyramid and in the old ruins. It cannot move and it cannot shoot, but it feels every step nearby and strikes at whoever walks next to it, on any side. Keep a tile away, or burn it."
+      STR_GRASPER_AUTOPSY_UFOPEDIA: "Half animal, half root. The foot goes metres down, to the last of the water. There are no eyes: fine hairs around the rim feel footsteps through the ground. The body is mostly dry fibre and burns like paper. There is no mind in it to frighten or to control."
+      STR_CALCIUM_MAN_UFOPEDIA: "The keystone's records describe the first soldiers of Cydonia, grown from living bone before the aliens learned to make Mutons. They need no armour: bullets and lasers only chip them, and fire hardly marks them. But bone is brittle. Explosives and heavy blows break them."
+      STR_GRAND_MASTER_UFOPEDIA: "The keystone's records name one Ethereal older than all the others, the voice through which the brain of Cydonia speaks. No mind we have met is stronger. It waits in the last halls and will turn our own soldiers against us. Send in those with the strongest will, and kill it early."
   - type: en-GB
     strings:
       STR_MARTIAN_RUINS: "Martian Ruins"
@@ -4856,14 +5265,18 @@ extraStrings:
       STR_MARS_ZOMBIE: "Zombie"
       STR_PHARAOH: "Pharaoh"
       STR_PHARAOH_RULER: "Pharaoh"
-      STR_MINOTAUR: "Minotaur"
-      STR_MINOTAUR_TERRORIST: "Minotaur"
       STR_SCORPOID: "Scorpoid"
       STR_SCORPOID_GUARD: "Scorpoid Guard"
       STR_SENTINEL: "Sentinel"
       STR_SENTINEL_TERRORIST: "Sentinel"
       STR_MARS_CRAWLER: "Mars Crawler"
       STR_MARS_CRAWLER_TERRORIST: "Mars Crawler"
+      STR_GRASPER: "Grasper"
+      STR_GRASPER_TERRORIST: "Grasper"
+      STR_CALCIUM_MAN: "Calcium Man"
+      STR_CALCIUM_MAN_SOLDIER: "Calcium Man"
+      STR_GRAND_MASTER: "Ethereal Grand Master"
+      STR_ETHEREAL_GRAND_MASTER: "Ethereal Grand Master"
       STR_AQUATOID_CORPSE: "Aquatoid Corpse"
       STR_AQUATOID_AUTOPSY: "Aquatoid Autopsy"
       STR_TASOTH_CORPSE: "Tasoth Corpse"
@@ -4876,14 +5289,16 @@ extraStrings:
       STR_TENTACULAT_AUTOPSY: "Tentaculat Autopsy"
       STR_PHARAOH_CORPSE: "Pharaoh Corpse"
       STR_PHARAOH_AUTOPSY: "Pharaoh Autopsy"
-      STR_MINOTAUR_CORPSE: "Minotaur Corpse"
-      STR_MINOTAUR_AUTOPSY: "Minotaur Autopsy"
       STR_SCORPOID_CORPSE: "Scorpoid Corpse"
       STR_SCORPOID_AUTOPSY: "Scorpoid Autopsy"
       STR_SENTINEL_CORPSE: "Sentinel Corpse"
       STR_SENTINEL_AUTOPSY: "Sentinel Autopsy"
       STR_MARS_CRAWLER_CORPSE: "Mars Crawler Corpse"
       STR_MARS_CRAWLER_AUTOPSY: "Mars Crawler Autopsy"
+      STR_GRASPER_CORPSE: "Grasper Corpse"
+      STR_GRASPER_AUTOPSY: "Grasper Autopsy"
+      STR_CALCIUM_MAN_CORPSE: "Calcium Man Corpse"
+      STR_GRAND_MASTER_CORPSE: "Ethereal Grand Master Corpse"
       STR_AQUATOID_UFOPEDIA: "The faces on the ruins are theirs. The Aquatoids built the old colony, and these few never left it. They are kin to the Sectoids, but an older branch, with skin as dry and brown as the stone around them. They speak of a second colony, sent long ago to a world covered in seas. Their seers attack the mind."
       STR_AQUATOID_AUTOPSY_UFOPEDIA: "Under the skin this is a Sectoid with older parts. The hands are webbed and there are traces of gills: the body was made for a Mars that still had seas. The implants have been repaired so many times that little of the first work is left. By our best estimate this one was several thousand years old."
       STR_TASOTH_UFOPEDIA: "Reptiles bred in vats to guard the pyramid, and the model for every serpent carved on its walls. They are fast, strong and never retreat. The high guard have some power over minds. Fire and lasers do little to them, but plasma burns them badly."
@@ -4896,11 +5311,13 @@ extraStrings:
       STR_TENTACULAT_AUTOPSY_UFOPEDIA: "The creature is almost all brain. It has no mouth; the stomach ends in a connector, so somebody had to feed it. The tentacles inject a fluid that rebuilds the victim from the inside within seconds. The tissue is soft and tears easily from pressure waves."
       STR_PHARAOH_UFOPEDIA: "The last ruler of the old colony, still in the red cape and tall crown its people gave it. On Earth such crowns were carved on temple walls; we know now where they were first seen. It rarely strays from the keystone, and it attacks the mind as readily as the body."
       STR_PHARAOH_AUTOPSY_UFOPEDIA: "What wore this cape was dead long before we shot it. The body is dry as paper, held together by a web of thin wire and by the will of its owner. Most of it fell to dust on the way to the table. The crown is alien alloy under a skin of real gold."
-      STR_MINOTAUR_UFOPEDIA: "A bull that walks like a man, bred to guard the temple doors. It carries no weapon and needs none: it runs at the nearest intruder and does not stop. It is not well armoured, so keep your distance and shoot first. We wonder who took the story home to Crete."
-      STR_MINOTAUR_AUTOPSY_UFOPEDIA: "Two hearts, and muscle where most animals keep fat. The horns are its own; the ring is not. The brain is small and scarred by implants that turn every alarm into rage. Its hide dulls bullets and stun weapons a little. Everything else works."
       STR_SCORPOID_UFOPEDIA: "The elite guard of the pyramid: an armoured scorpion that stands upright and uses plasma weapons. Its shell turns bullets, blades and claws, but it cooks in a fire. The guards hold their posts and react quickly."
       STR_SCORPOID_AUTOPSY_UFOPEDIA: "The shell is chitin with fine threads of alien alloy grown into it. It carries heat straight to the soft body inside, which makes fire the best weapon against it. There is no trace of cloning: these creatures have bred in the desert around the pyramid for thousands of years."
       STR_SENTINEL_UFOPEDIA: "A guard machine as old as the vault, hovering on the last of its power. Its paint is gone and its shell has rusted to the colour of the stone. It waits, sees well and fires a plasma beam from its head. Fire does almost nothing to it; explosives work best."
       STR_SENTINEL_AUTOPSY_UFOPEDIA: "There is no living part in it. The orders are cut into a crystal plate, and we can read the first line: let no one take the stone. The arms are only for repairs, and it had been repairing itself for a very long time. Shock waves crack the plate at once."
       STR_MARS_CRAWLER_UFOPEDIA: "The only large animal left on Mars. The crawlers nest in the old ruins, and the aliens have learned to drive one ahead of them when they move in. It is fast, its shell stops small arms, and its mandibles go through most of our armour. The belly is soft, and it fears nothing, not even fire, though it burns well."
       STR_MARS_CRAWLER_AUTOPSY_UFOPEDIA: "The organs come in pairs and the nerves in rings, so there is no single spot to aim for. The mandibles are full of metal taken from the soil. Oils in the shell keep its water in, and they catch fire easily. It has never met anything from Earth, and its flesh is poison to us."
+      STR_GRASPER_UFOPEDIA: "It looks like a plant and grows like one, wherever there was once water: around the pyramid and in the old ruins. It cannot move and it cannot shoot, but it feels every step nearby and strikes at whoever walks next to it, on any side. Keep a tile away, or burn it."
+      STR_GRASPER_AUTOPSY_UFOPEDIA: "Half animal, half root. The foot goes metres down, to the last of the water. There are no eyes: fine hairs around the rim feel footsteps through the ground. The body is mostly dry fibre and burns like paper. There is no mind in it to frighten or to control."
+      STR_CALCIUM_MAN_UFOPEDIA: "The keystone's records describe the first soldiers of Cydonia, grown from living bone before the aliens learned to make Mutons. They need no armour: bullets and lasers only chip them, and fire hardly marks them. But bone is brittle. Explosives and heavy blows break them."
+      STR_GRAND_MASTER_UFOPEDIA: "The keystone's records name one Ethereal older than all the others, the voice through which the brain of Cydonia speaks. No mind we have met is stronger. It waits in the last halls and will turn our own soldiers against us. Send in those with the strongest will, and kill it early."

@@ -1,33 +1,40 @@
-"""Five more aliens for Mars_Ruins, from sprites other OpenXcom modders made (called by tftd_import.py).
+"""Seven more aliens for Mars_Ruins, from sprites other OpenXcom modders made (called by tftd_import.py).
 
 The sprites are their authors' work, so they are not in this repository: download them (SOURCES below) into one
 folder, in any layout, and give it with --sprites. This makes, inside the mod's ignored folders:
-  - Resources/Aliens/*_SHEET.png: the unit sprites (the Sentinel's green turned into the ruins' rust)
-  - Resources/Aliens/*_BIG.png, *_FLOOR.png: the corpses; the Pharaoh, who has none, lies in his cape
+  - Resources/Aliens/*_SHEET.png: the unit sprites (the Sentinel's green and the Grasper's pink turned into rust and dusty red)
+  - Resources/Aliens/*_BIG.png, *_FLOOR.png: the corpses; the Pharaoh and the Calcium Man have none and get one
+    from their other pictures
   - Resources/Aliens/*_CPAL.png, *_INV.png: the Ufopaedia and inventory pictures
-  - SOUND/MARS_PHARAOH_DEATH.wav, MARS_MINOTAUR_AGGRO.wav
+  - SOUND/MARS_PHARAOH_DEATH.wav
 """
 import os
 import sys
 
-SOURCES = """  Pharaoh, Minotaur, Scorpoid: The X-Com Files by Solarius Scorch and its contributors, CC BY-NC
+SOURCES = """  Pharaoh, Scorpoid, Ethereal Grand Master (Brain_322, Finnik): The X-Com Files by Solarius Scorch and its contributors, CC BY-NC
     https://github.com/SolariusScorch/XComFiles
   Mars Crawler: X-Mars / Mars-com by Nord
     https://openxcom.org/forum/index.php?topic=12255.0 , https://mod.io/g/openxcom/m/mars-com
   Sentinel: The Martian, arms by Duke_Falcon and Robin
-    https://openxcom.org/forum/index.php?topic=9337.0"""
+    https://openxcom.org/forum/index.php?topic=9337.0
+  Grasper: The Martian; Calcium Man: Gifty, converted by The Martian
+    https://openxcom.org/forum/index.php?topic=4960.0"""
 
 # name: (unit sheet, inventory corpse, floor corpse(s), figure for the Ufopaedia, ready-made autopsy picture)
 ALIENS = {
     'PHARAOH': ('PHARAOH.png', None, None, 'inventory_PHARAOH.png', None),
-    'MINOTAUR': ('MINOTAUR.png', 'bigob_MINOTAUR.png', 'floorob_MINOTAUR.png', 'inventory_MINOTAUR.png', 'ufopedia_MINOTAUR_AUTOPSY.png'),
     'SCORPOID': ('SCORPOID.png', 'bigob_SCORPOID.png', 'floorob_SCORPOID.png', 'inventory_SCORPOID.png', None),
     'SENTINEL': ('Unit_Sentinel.png', 'BigOb_Sentinel.png', 'FloorOb_Sentinel.png', None, None),
     'MARS_CRAWLER': ('crawler_sheet.png', None, 'floorobs_crawler.png', 'up_crawler.png', 'up_crawler.png'),
+    'GRASPER': ('Unit_Grasper.png', 'BigOb_Grasper.png', 'FloorOb_Grasper.png', 'Inventory_Grasper.png', None),
+    'CALCIUM_MAN': ('54466_Calcium_Man_16Rows.png', None, None, None, None),
+    'GRAND_MASTER': ('ETHEREAL_GRAND_MASTER.png', 'bigob_ETHEREAL_GRAND_MASTER.png', 'floorob_ETHEREAL_GRAND_MASTER.png',
+                     'inventory_ETHEREAL_GRAND_MASTER.png', None),
 }
-SOUND_FILES = {'PHARAOH_DEATH': 'PharaohDeath.wav', 'MINOTAUR_AGGRO': 'Minotaur_aggro.wav'}
-SIZES = {'PHARAOH': (512, 720), 'MINOTAUR': (512, 680), 'SCORPOID': (512, 680), 'SENTINEL': (512, 280), 'MARS_CRAWLER': (256, 840)}
-HAS_INVENTORY = ('PHARAOH', 'SCORPOID')
+SOUND_FILES = {'PHARAOH_DEATH': 'PharaohDeath.wav'}
+SIZES = {'PHARAOH': (512, 720), 'SCORPOID': (512, 680), 'SENTINEL': (512, 280), 'MARS_CRAWLER': (256, 840),
+         'GRASPER': (256, 200), 'CALCIUM_MAN': (512, 680), 'GRAND_MASTER': (512, 200)}
+HAS_INVENTORY = ('PHARAOH', 'SCORPOID', 'GRAND_MASTER')
 RUST_BANDS = (1, 5, 6, 10)   # UFO's browns, oranges and sandstone, as in tftd_import.py
 
 
@@ -45,6 +52,16 @@ def find_all(folder):
         sys.exit('Mars_Ruins: %s not found under %s.\nDownload the sprites and give their folder with --sprites:\n%s'
                  % (', '.join(missing), os.path.abspath(folder), SOURCES))
     return found
+
+
+def dusty_red(pal):
+    """Colour map for the Grasper: its pink flesh in UFO's darker reds, its tentacles and blood brown."""
+    out = list(range(256))
+    for i, (r, g, b) in enumerate(pal[:240]):
+        if i:
+            flesh = r >= max(g, b)
+            out[i] = 2 * 16 + min(15, (i & 15) + 4) if flesh else 5 * 16 + max(8, i & 15)
+    return out
 
 
 def rust(pal):
@@ -65,7 +82,8 @@ def run(t, folder, mod, pal, save_picture, back):
     src = find_all(folder)
     out = os.path.join(mod, 'Resources', 'Aliens')
     flat = [v for c in pal for v in c]
-    same, rusty = list(range(256)), rust(pal)
+    same = list(range(256))
+    colours = {'SENTINEL': rust(pal), 'GRASPER': dusty_red(pal)}
 
     def indexed(name, mapping=same):
         im = Image.open(src[name])
@@ -154,7 +172,7 @@ def run(t, folder, mod, pal, save_picture, back):
         return im
 
     for name, (sheet, big, floor, figure, autopsy) in ALIENS.items():
-        mapping = rusty if name == 'SENTINEL' else same
+        mapping = colours.get(name, same)
         units = indexed(sheet, mapping)
         if units.size != SIZES[name]:
             sys.exit('%s: %dx%d, expected %dx%d' % ((sheet,) + units.size + SIZES[name]))
@@ -165,20 +183,25 @@ def run(t, folder, mod, pal, save_picture, back):
             return units.crop((x, y, x + 32, y + 40))
         if name == 'SENTINEL':          # facing the reader; its arms are part of the body
             figure = cut(double(double(rgba(frame(16 + 3)))))
+        elif name == 'CALCIUM_MAN':     # legs, right arm, body, left arm
+            figure = rgba(frame(16 + 3))
+            for part in (8 + 3, 32 + 3, 0 + 3):
+                figure.alpha_composite(rgba(frame(part)))
+            figure = cut(double(double(figure)))
         else:
-            figure = Image.open(src[figure]).convert('RGBA')
+            figure = Image.open(src[figure]).convert('RGBA') if name == 'MARS_CRAWLER' else rgba(indexed(figure, mapping))
             if name == 'MARS_CRAWLER':  # without the notes of the autopsy picture
                 figure.putdata([(r, g, b, 0 if g > r and g > b + 40 else a) for r, g, b, a in figure.getdata()])
             if name in HAS_INVENTORY:
                 save(indexed(ALIENS[name][3]), name + '_INV')
             figure = cut(figure)
-        if name == 'PHARAOH':           # no corpse of his own: the figure of the inventory, and it fallen over
-            save(to_battle(figure.copy(), (32, 46)).crop((0, -2, 32, 46)), 'PHARAOH_BIG')
+        if big is None and floor is None:   # no corpse of its own: the figure standing, and fallen over
+            save(to_battle(figure.copy(), (32, 46)).crop((0, -2, 32, 46)), name + '_BIG')
             fallen = Image.new('P', (32, 40), 0)
             fallen.putpalette(flat)
             body = frame(264).crop(rgba(frame(264)).getbbox()).rotate(90, expand=True)
             fallen.paste(body, ((32 - body.width) // 2, 39 - body.height))
-            save(fallen, 'PHARAOH_FLOOR')
+            save(fallen, name + '_FLOOR')
         elif name == 'MARS_CRAWLER':
             strip = indexed(floor)
             for i in range(4):
@@ -187,19 +210,17 @@ def run(t, folder, mod, pal, save_picture, back):
             save(indexed(big, mapping), name + '_BIG')
             save(indexed(floor, mapping), name + '_FLOOR')
         save_picture(article(figure, False), name)
-        if name == 'MINOTAUR':
-            body = Image.open(src[autopsy]).convert('RGBA')
-            body = cut(body).convert('RGB')
-            body = body.resize((body.width * (Y1 - Y0) // body.height, Y1 - Y0), Image.Resampling.LANCZOS)
-            left = (body.width - (X1 - X0)) * 2 // 3     # the trunk and one arm
-            save_picture(page(body.crop((left, 0, left + X1 - X0, Y1 - Y0))), name + '_AUTOPSY')
-        else:
-            body = figure.rotate(180) if name == 'SCORPOID' else figure
-            if name == 'SENTINEL':
-                body = cut(double(double(rgba(indexed(floor, mapping)))))
-            elif name == 'MARS_CRAWLER':
-                body = cut(Image.open(src[autopsy]).convert('RGBA'))
-            save_picture(article(body, True), name + '_AUTOPSY')
+        if name in ('CALCIUM_MAN', 'GRAND_MASTER'):     # met only in the last mission: no autopsies
+            continue
+        body = figure.rotate(180) if name == 'SCORPOID' else figure
+        if name == 'SENTINEL':
+            body = cut(double(double(rgba(indexed(floor, mapping)))))
+        elif name == 'GRASPER':
+            body = cut(double(double(rgba(indexed(big, mapping)))))
+            body.thumbnail((116, 150), Image.Resampling.LANCZOS)
+        elif name == 'MARS_CRAWLER':
+            body = cut(Image.open(src[autopsy]).convert('RGBA'))
+        save_picture(article(body, True), name + '_AUTOPSY')
     for name, f in SOUND_FILES.items():
         t.write(os.path.join(mod, 'SOUND', 'MARS_%s.wav' % name), t.read(src[f]))
     print('Mars_Ruins: %d aliens from other mods. Credits:\n%s' % (len(ALIENS), SOURCES))
