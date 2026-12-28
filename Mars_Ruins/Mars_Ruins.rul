@@ -826,8 +826,8 @@ alienDeployments:
   - type: STR_MARS_THE_FINAL_ASSAULT
     data:
       - alienRank: 0
-        lowQty: 1
-        highQty: 3
+        lowQty: 2
+        highQty: 4
         dQty: 0
         percentageOutsideUfo: 0
         itemSets:
@@ -868,8 +868,9 @@ alienDeployments:
             - STR_ALIEN_GRENADE
             - STR_HEAVY_PLASMA_CLIP
       - alienRank: 2
-        lowQty: 3
-        highQty: 5
+        customUnitType: STR_ETHEREAL_LEGATE
+        lowQty: 2
+        highQty: 4
         dQty: 0
         percentageOutsideUfo: 0
         itemSets:
@@ -2072,6 +2073,30 @@ units:
     energyRecovery: 40
     fireReaction: flee
     capturable: false
+  - type: STR_ETHEREAL_LEGATE
+    race: STR_ETHEREAL
+    rank: STR_LIVE_COMMANDER
+    stats:
+      tu: 68
+      stamina: 96
+      health: 55
+      bravery: 80
+      reactions: 75
+      firing: 74
+      throwing: 80
+      strength: 48
+      psiStrength: 65
+      psiSkill: 50
+      melee: 85
+    armor: ETHEREAL_LEGATE_ARMOR
+    standHeight: 20
+    kneelHeight: 15
+    value: 40
+    deathSound: 9
+    intelligence: 8
+    aggression: 1
+    energyRecovery: 40
+    capturable: false
 
 armors:
   - type: AQUATOID_ARMOR0
@@ -2252,6 +2277,20 @@ armors:
     damageModifier: [1.0, 0.9, 0.6, 0.9, 0.9, 0.9, 0.7, 1.0, 1.0, 0.0]
     loftempsSet: [3]
     spriteInv: MARS_GRAND_MASTER_INV
+    movementType: 1
+  - type: ETHEREAL_LEGATE_ARMOR
+    spriteSheet: MR_LEGATE.PCK
+    drawingRoutine: 4
+    size: 1
+    corpseBattle: [STR_LEGATE_CORPSE]
+    corpseGeo: STR_LEGATE_CORPSE
+    frontArmor: 45
+    sideArmor: 45
+    rearArmor: 45
+    underArmor: 45
+    damageModifier: [1.0, 1.0, 0.7, 1.0, 1.0, 1.0, 0.8, 1.0, 1.0, 0.0]
+    loftempsSet: [3]
+    spriteInv: MARS_LEGATE_INV
     movementType: 1
 
 items:
@@ -2438,6 +2477,17 @@ items:
     weight: 40
     bigSprite: 111
     floorSprite: 119
+    invWidth: 2
+    invHeight: 3
+    recoveryPoints: 5
+    battleType: 11
+    armor: 26
+  - type: STR_LEGATE_CORPSE
+    size: 0.4
+    costSell: 20000
+    weight: 40
+    bigSprite: 112
+    floorSprite: 120
     invWidth: 2
     invHeight: 3
     recoveryPoints: 5
@@ -4721,6 +4771,7 @@ extraSprites:
       108: Resources/Aliens/GRASPER_BIG.png
       109: Resources/Aliens/CALCIUM_MAN_BIG.png
       111: Resources/Aliens/GRAND_MASTER_BIG.png
+      112: Resources/Aliens/LEGATE_BIG.png
       110: Sprites/KEYSTONE_BIG.png
   - type: FLOOROB.PCK
     width: 32
@@ -4745,6 +4796,7 @@ extraSprites:
       117: Resources/Aliens/GRASPER_FLOOR.png
       118: Resources/Aliens/CALCIUM_MAN_FLOOR.png
       119: Resources/Aliens/GRAND_MASTER_FLOOR.png
+      120: Resources/Aliens/LEGATE_FLOOR.png
       110: Sprites/KEYSTONE_FLOOR.png
   - type: MARS_AQUATOID_CPAL
     width: 320
@@ -4927,6 +4979,13 @@ extraSprites:
     subY: 40
     files:
       0: Resources/Aliens/GRAND_MASTER_SHEET.png
+  - type: MR_LEGATE.PCK
+    width: 512
+    height: 200
+    subX: 32
+    subY: 40
+    files:
+      0: Resources/Aliens/LEGATE_SHEET.png
   - type: MARS_PHARAOH_INV
     width: 320
     height: 200
@@ -4945,6 +5004,12 @@ extraSprites:
     singleImage: true
     files:
       0: Resources/Aliens/GRAND_MASTER_INV.png
+  - type: MARS_LEGATE_INV
+    width: 320
+    height: 200
+    singleImage: true
+    files:
+      0: Resources/Aliens/LEGATE_INV.png
   - type: MARSTEX.DAT          # the Mars globe textures, made by tools/tftd_import.py
     width: 32
     height: 32
@@ -5111,6 +5176,8 @@ extraStrings:
       STR_CALCIUM_MAN_SOLDIER: "Calcium Man"
       STR_GRAND_MASTER: "Ethereal Grand Master"
       STR_ETHEREAL_GRAND_MASTER: "Ethereal Grand Master"
+      STR_ETHEREAL_LEGATE: "Ethereal Commander"
+      STR_LEGATE_CORPSE: "Ethereal Corpse"
       STR_AQUATOID_CORPSE: "Aquatoid Corpse"
       STR_AQUATOID_AUTOPSY: "Aquatoid Autopsy"
       STR_TASOTH_CORPSE: "Tasoth Corpse"
@@ -5277,6 +5344,8 @@ extraStrings:
       STR_CALCIUM_MAN_SOLDIER: "Calcium Man"
       STR_GRAND_MASTER: "Ethereal Grand Master"
       STR_ETHEREAL_GRAND_MASTER: "Ethereal Grand Master"
+      STR_ETHEREAL_LEGATE: "Ethereal Commander"
+      STR_LEGATE_CORPSE: "Ethereal Corpse"
       STR_AQUATOID_CORPSE: "Aquatoid Corpse"
       STR_AQUATOID_AUTOPSY: "Aquatoid Autopsy"
       STR_TASOTH_CORPSE: "Tasoth Corpse"

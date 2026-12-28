@@ -1,4 +1,4 @@
-"""Seven more aliens for Mars_Ruins, from sprites other OpenXcom modders made (called by tftd_import.py).
+"""Eight more aliens for Mars_Ruins, from sprites other OpenXcom modders made (called by tftd_import.py).
 
 The sprites are their authors' work, so they are not in this repository: download them (SOURCES below) into one
 folder, in any layout, and give it with --sprites. This makes, inside the mod's ignored folders:
@@ -11,7 +11,7 @@ folder, in any layout, and give it with --sprites. This makes, inside the mod's 
 import os
 import sys
 
-SOURCES = """  Pharaoh, Scorpoid, Ethereal Grand Master (Brain_322, Finnik): The X-Com Files by Solarius Scorch and its contributors, CC BY-NC
+SOURCES = """  Pharaoh, Scorpoid, Ethereal Legate and Grand Master (Brain_322, Finnik): The X-Com Files by Solarius Scorch and its contributors, CC BY-NC
     https://github.com/SolariusScorch/XComFiles
   Mars Crawler: X-Mars / Mars-com by Nord
     https://openxcom.org/forum/index.php?topic=12255.0 , https://mod.io/g/openxcom/m/mars-com
@@ -30,11 +30,12 @@ ALIENS = {
     'CALCIUM_MAN': ('54466_Calcium_Man_16Rows.png', None, None, None, None),
     'GRAND_MASTER': ('ETHEREAL_GRAND_MASTER.png', 'bigob_ETHEREAL_GRAND_MASTER.png', 'floorob_ETHEREAL_GRAND_MASTER.png',
                      'inventory_ETHEREAL_GRAND_MASTER.png', None),
+    'LEGATE': ('ETHEREAL_LEGATE.png', 'bigob_ETHEREAL_LEGATE.png', 'floorob_ETHEREAL_LEGATE.png', 'inventory_ETHEREAL_LEGATE.png', None),
 }
 SOUND_FILES = {'PHARAOH_DEATH': 'PharaohDeath.wav'}
 SIZES = {'PHARAOH': (512, 720), 'SCORPOID': (512, 680), 'SENTINEL': (512, 280), 'MARS_CRAWLER': (256, 840),
-         'GRASPER': (256, 200), 'CALCIUM_MAN': (512, 680), 'GRAND_MASTER': (512, 200)}
-HAS_INVENTORY = ('PHARAOH', 'SCORPOID', 'GRAND_MASTER')
+         'GRASPER': (256, 200), 'CALCIUM_MAN': (512, 680), 'GRAND_MASTER': (512, 200), 'LEGATE': (512, 200)}
+HAS_INVENTORY = ('PHARAOH', 'SCORPOID', 'GRAND_MASTER', 'LEGATE')
 RUST_BANDS = (1, 5, 6, 10)   # UFO's browns, oranges and sandstone, as in tftd_import.py
 
 
@@ -83,7 +84,9 @@ def run(t, folder, mod, pal, save_picture, back):
     out = os.path.join(mod, 'Resources', 'Aliens')
     flat = [v for c in pal for v in c]
     same = list(range(256))
-    colours = {'SENTINEL': rust(pal), 'GRASPER': dusty_red(pal)}
+    # the Legate's body on the floor is still golden: as white as its robe
+    white = [5 * 16 + (c & 15) if c >> 4 == 9 else c for c in same]
+    colours = {'SENTINEL': rust(pal), 'GRASPER': dusty_red(pal), 'LEGATE': white}
 
     def indexed(name, mapping=same):
         im = Image.open(src[name])
@@ -209,6 +212,8 @@ def run(t, folder, mod, pal, save_picture, back):
         else:
             save(indexed(big, mapping), name + '_BIG')
             save(indexed(floor, mapping), name + '_FLOOR')
+        if name == 'LEGATE':            # no pages of its own
+            continue
         save_picture(article(figure, False), name)
         if name in ('CALCIUM_MAN', 'GRAND_MASTER'):     # met only in the last mission: no autopsies
             continue

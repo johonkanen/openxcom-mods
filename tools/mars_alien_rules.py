@@ -57,6 +57,9 @@ UNITS = [
      dict(standHeight=22, kneelHeight=22, value=22, deathSound=6, intelligence=4, aggression=2, energyRecovery=40, capturable='false')),
     ('STR_ETHEREAL_GRAND_MASTER', 'GRAND_MASTER', 'STR_LIVE_RULER', (74, 110, 95, 110, 90, 85, 80, 60, 100, 70, 85), 'GRAND_MASTER_ARMOR0',
      dict(standHeight=20, kneelHeight=15, value=80, deathSound=9, intelligence=8, aggression=1, energyRecovery=40, fireReaction='flee', capturable='false')),
+    # UFO's Ethereal Commander in a white robe, for Cydonia's last stage
+    ('STR_ETHEREAL_LEGATE', 'ETHEREAL', 'STR_LIVE_COMMANDER', (68, 96, 55, 80, 75, 74, 80, 48, 65, 50, 85), 'ETHEREAL_LEGATE_ARMOR',
+     dict(standHeight=20, kneelHeight=15, value=40, deathSound=9, intelligence=8, aggression=1, energyRecovery=40, capturable='false')),
 ]
 # damage taken: none, bullets, fire, explosives, laser, plasma, stun, melee, acid, smoke
 ARMORS = [
@@ -86,6 +89,9 @@ ARMORS = [
      dict(allowsKneeling='false')),
     ('GRAND_MASTER_ARMOR0', 'MR_GRAND_MASTER.PCK', 4, 1, (60, 55, 50, 45), '[1.0, 0.9, 0.6, 0.9, 0.9, 0.9, 0.7, 1.0, 1.0, 0.0]', '[3]', 'GRAND_MASTER',
      dict(spriteInv='MARS_GRAND_MASTER_INV', movementType=1)),
+    # as UFO's ETHEREAL_ARMOR2
+    ('ETHEREAL_LEGATE_ARMOR', 'MR_LEGATE.PCK', 4, 1, (45, 45, 45, 45), '[1.0, 1.0, 0.7, 1.0, 1.0, 1.0, 0.8, 1.0, 1.0, 0.0]', '[3]', 'LEGATE',
+     dict(spriteInv='MARS_LEGATE_INV', movementType=1)),
 ]
 
 
@@ -112,7 +118,7 @@ def armors():
 
 
 # met only in Cydonia, where the game ends: nothing to interrogate or cut open. The keystone's records describe them.
-CYDONIA_ONLY = ('CALCIUM_MAN', 'GRAND_MASTER')
+CYDONIA_ONLY = ('CALCIUM_MAN', 'GRAND_MASTER', 'LEGATE')
 # sprite numbers in this mod: 100 is the tablet, 110 the keystone
 _free = [i for i in range(101, 140) if i != 110]
 BIG = dict(zip((n for n in ALIENS if ALIENS[n][0]), _free))
@@ -120,6 +126,8 @@ FLOOR = dict(zip(((n, i) for n in ALIENS for i in range(ALIENS[n][1])), _free))
 
 
 def pages(n):
+    if n == 'LEGATE':       # an Ethereal Commander: UFO's own page tells about it
+        return ()
     return (n,) if n in CYDONIA_ONLY else (n, n + '_AUTOPSY')
 
 
@@ -260,8 +268,11 @@ def cydonia(data):
 
 
 def final(data):
-    """The last stage: the Grand Master in place of one of the commanders."""
-    return also(fewer(data, 0, 1, 3), garrison(('STR_ETHEREAL_GRAND_MASTER', 0, 1, 1, True)))
+    """The last stage: the commanders in white, and the Grand Master in place of one of them. Its race, STR_MIXED, counts from the
+    lowest: 0 Ethereal soldiers, 1 leaders, 2 commanders, then the terrorists."""
+    data = fewer(data, 2, 2, 4).replace('- alienRank: 2\n', '- alienRank: 2\n        customUnitType: STR_ETHEREAL_LEGATE\n')
+    assert data.count('STR_ETHEREAL_LEGATE') == 1
+    return also(data, garrison(('STR_ETHEREAL_GRAND_MASTER', 0, 1, 1, True)))
 
 
 STRINGS = {
@@ -279,6 +290,7 @@ STRINGS = {
     'STR_GRASPER': 'Grasper', 'STR_GRASPER_TERRORIST': 'Grasper',
     'STR_CALCIUM_MAN': 'Calcium Man', 'STR_CALCIUM_MAN_SOLDIER': 'Calcium Man',
     'STR_GRAND_MASTER': 'Ethereal Grand Master', 'STR_ETHEREAL_GRAND_MASTER': 'Ethereal Grand Master',
+    'STR_ETHEREAL_LEGATE': 'Ethereal Commander', 'STR_LEGATE_CORPSE': 'Ethereal Corpse',
 }
 for _n, _name in (('AQUATOID', 'Aquatoid'), ('TASOTH', 'Tasoth'), ('TRISCENE', 'Triscene'), ('BIODRONE', 'Bio-Drone'), ('TENTACULAT', 'Tentaculat'),
                    ('PHARAOH', 'Pharaoh'), ('SCORPOID', 'Scorpoid'), ('SENTINEL', 'Sentinel'), ('MARS_CRAWLER', 'Mars Crawler'),
