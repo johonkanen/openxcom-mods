@@ -110,7 +110,7 @@ PYRAMID = ['    markerName: STR_MARTIAN_PYRAMID',
            briefing('STR_MARTIAN_PYRAMID', 'STR_MARTIAN_PYRAMID_BRIEFING')]
 VAULT = ['    shade: 15',
          '    placedItems: {STR_MARTIAN_KEYSTONE: 1} # lies somewhere in the vault; carried out through the way in, the pyramid is done',
-         '    placedItemsNear: STR_REGENT_RULER',
+         '    placedItemsNear: STR_REGENT_ROBED',
          '    missionCompleteText: STR_KEYSTONE_RECOVERED',
          '    objectiveComplete: [STR_MARTIAN_KEYSTONE, 50]',
          briefing('STR_MARTIAN_PYRAMID_VAULT', 'STR_MARTIAN_PYRAMID_VAULT_BRIEFING')]

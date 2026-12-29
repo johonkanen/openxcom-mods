@@ -39,8 +39,12 @@ UNITS = [
      dict(standHeight=18, kneelHeight=18, value=18, intelligence=3, aggression=2, energyRecovery=20,
           spawnUnit='STR_TENTACULAT_TERRORIST', livingWeapon='true')),
     # from other mods (mars_downloaded.py), with stats of our own
-    ('STR_REGENT_RULER', 'REGENT', 'STR_LIVE_RULER', (66, 110, 120, 110, 75, 75, 60, 50, 80, 55, 80), 'REGENT_ARMOR0',
-     dict(standHeight=22, kneelHeight=22, value=50, deathSound=9, intelligence=8, aggression=0, energyRecovery=40, fireReaction='flee')),
+    # two fights: cut down (or stunned) in its robe, the Regent steps out of it as the second unit, unhurt
+    ('STR_REGENT_ROBED', 'ETHEREAL', 'STR_LIVE_RULER', (66, 110, 90, 110, 75, 75, 60, 50, 80, 55, 80), 'REGENT_ARMOR_ROBE',
+     dict(standHeight=22, kneelHeight=22, value=25, deathSound=9, intelligence=8, aggression=0, energyRecovery=40, fireReaction='flee',
+          spawnUnit='STR_REGENT_RULER')),
+    ('STR_REGENT_RULER', 'REGENT', 'STR_LIVE_RULER', (80, 120, 110, 110, 85, 80, 0, 60, 90, 65, 85), 'REGENT_ARMOR0',
+     dict(standHeight=22, kneelHeight=22, value=50, deathSound=9, intelligence=8, aggression=2, energyRecovery=50, livingWeapon='true')),
     ('STR_SCORPOID_GUARD', 'SCORPOID', 'STR_LIVE_SOLDIER', (70, 90, 80, 90, 75, 62, 55, 60, 50, 0, 78), 'SCORPOID_ARMOR0',
      dict(standHeight=22, kneelHeight=14, value=22, deathSound=sound('SCORPOID_DEATH'), intelligence=5, aggression=1, energyRecovery=40)),
     ('STR_SENTINEL_TERRORIST', 'SENTINEL', 'STR_LIVE_TERRORIST', (66, 100, 100, 110, 85, 75, 0, 80, 110, 0, 1), 'SENTINEL_ARMOR0',
@@ -74,9 +78,11 @@ ARMORS = [
     # UFO's zombie, leaving a Tentaculat's corpse
     ('MARS_ZOMBIE_ARMOR', 'ZOMBIE.PCK', 4, 1, (4, 4, 4, 4), '[1.0, 0.6, 1.0, 0.8, 0.7, 0.7, 0.0, 1.0, 1.0, 0.0]', '[3]', 'TENTACULAT',
      dict(allowInv='false', painImmune='true', deathFrames=18)),
-    # its death: the robe opens, the being in it stands up and dissolves, and a crystal is left (put together by mars_downloaded.py)
-    ('REGENT_ARMOR0', 'MR_REGENT.PCK', 4, 1, (25, 25, 20, 10), '[1.0, 0.9, 0.7, 0.9, 0.8, 0.8, 0.8, 1.0, 1.0, 0.0]', '[3]', 'REGENT',
-     dict(deathFrames=len(mars_downloaded.REGENT_DEATH))),     # does not fly: it would start on the walls, far from the keystone
+    # its death: the robe opens and the being in it stands up. overKill: not even the largest blast skips the second fight
+    ('REGENT_ARMOR_ROBE', 'MR_REGENT_ROBED.PCK', 4, 1, (25, 25, 20, 10), '[1.0, 0.9, 0.7, 0.9, 0.8, 0.8, 0.8, 1.0, 1.0, 0.0]', '[3]', 'REGENT',
+     dict(deathFrames=mars_downloaded.REGENT_DEATHS[0], overKill=100)),     # does not fly: it would start on the walls, far from the keystone
+    ('REGENT_ARMOR0', 'MR_REGENT.PCK', 4, 1, (18, 16, 14, 14), '[1.0, 0.9, 0.7, 0.9, 0.9, 0.7, 0.8, 1.1, 1.0, 0.0]', '[3]', 'REGENT',
+     dict(allowInv='false', movementType=1, deathFrames=mars_downloaded.REGENT_DEATHS[1])),
     ('SCORPOID_ARMOR0', 'MR_SCORPOID.PCK', 0, 1, (35, 32, 28, 15), '[1.0, 0.8, 1.2, 0.9, 0.9, 0.9, 1.0, 0.8, 0.8, 0.0]', '[3]', 'SCORPOID',
      dict(spriteInv='MARS_SCORPOID_INV', deathFrames=4)),
     ('SENTINEL_ARMOR0', 'MR_SENTINEL.PCK', 1, 1, (40, 35, 30, 20), '[1.0, 0.8, 0.2, 1.1, 0.7, 1.0, 0.8, 1.0, 1.0, 0.0]', '[3]', 'SENTINEL',
@@ -182,6 +188,7 @@ def items():
     item('MARS_CRAWLER_WEAPON', **dict(FIXED, **TOUCH), meleeSound=sound('TRISCENE_BITE'))
     item('GRASPER_WEAPON', **dict(FIXED, **dict(TOUCH, tuMelee=30)), meleeSound=sound('TENTACULAT_TOUCH'))
     item('SENTINEL_WEAPON', **dict(FIXED, **RAY), power=75, fireSound=sound('BIODRONE_FIRE'))
+    item('REGENT_WEAPON', **dict(FIXED, **RAY), power=90, fireSound=18)
     for name, race, *_ in UNITS:
         if race in ALIENS and race not in CYDONIA_ONLY:
             item(name, size=0.0, recover='true', liveAlien='true', costSell=40000 if name.endswith('_SOLDIER') else 60000)
@@ -240,7 +247,7 @@ PYRAMID = garrison(('STR_TRISCENE_TERRORIST', 6, 1, 1, False),      # first, whi
                    ('STR_SCORPOID_GUARD', 1, 3, 4, True),
                    ('STR_TASOTH_HIGH_GUARD', 1, 2, 2, True), ('STR_TASOTH_SOLDIER', 5, 5, 8, True),
                    ('STR_GRASPER_TERRORIST', 6, 6, 9, False, PLANTS['MARS_ALART']))
-VAULT = garrison(('STR_REGENT_RULER', 0, 1, 1, True), ('STR_SENTINEL_TERRORIST', 6, 2, 2, False),
+VAULT = garrison(('STR_REGENT_ROBED', 0, 1, 1, True), ('STR_SENTINEL_TERRORIST', 6, 2, 2, False),
                  ('STR_BIODRONE_TERRORIST', 6, 1, 2, False), ('STR_TENTACULAT_TERRORIST', 6, 1, 2, False),
                  ('STR_AQUATOID_SEER', 1, 2, 2, True), ('STR_AQUATOID_SOLDIER', 5, 5, 8, True))
 
@@ -284,7 +291,7 @@ STRINGS = {
     'STR_BIODRONE': 'Bio-Drone', 'STR_BIODRONE_TERRORIST': 'Bio-Drone',
     'STR_TENTACULAT': 'Tentaculat', 'STR_TENTACULAT_TERRORIST': 'Tentaculat',
     'STR_MARS_ZOMBIE': 'Zombie',
-    'STR_REGENT': 'Ethereal Regent', 'STR_REGENT_RULER': 'Ethereal Regent',
+    'STR_REGENT': 'Ethereal Regent', 'STR_REGENT_ROBED': 'Ethereal Regent', 'STR_REGENT_RULER': 'Ethereal Regent',
     'STR_SCORPOID': 'Scorpoid', 'STR_SCORPOID_GUARD': 'Scorpoid Guard',
     'STR_SENTINEL': 'Sentinel', 'STR_SENTINEL_TERRORIST': 'Sentinel',
     'STR_MARS_CRAWLER': 'Mars Crawler', 'STR_MARS_CRAWLER_TERRORIST': 'Mars Crawler',
@@ -310,8 +317,8 @@ STRINGS.update({
     'STR_BIODRONE_AUTOPSY_UFOPEDIA': "The brain is badly scarred: it was cut until it obeyed. Most of the brains in these machines were alien. This one is human, and older than any city on Earth.",
     'STR_TENTACULAT_UFOPEDIA': "The horror of the crypt: a huge brain that floats on its own and trails long tentacles. Whoever it touches becomes a mindless zombie, and when the zombie dies another Tentaculat tears its way out. Shoot it before it comes close. Explosives work best.",
     'STR_TENTACULAT_AUTOPSY_UFOPEDIA': "The creature is almost all brain. It has no mouth; the stomach ends in a connector, so somebody had to feed it. The tentacles inject a fluid that rebuilds the victim from the inside within seconds. The tissue is soft and tears easily from pressure waves.",
-    'STR_REGENT_UFOPEDIA': "An Ethereal in red and gold, left behind to rule the old colony when the others went to Cydonia. The first people of Earth may have seen it: robes and crowns like these are carved on temple walls. It rarely strays from the keystone, and it attacks the mind as readily as the body.",
-    'STR_REGENT_AUTOPSY_UFOPEDIA': "The robe burst and something with six limbs stood up in it, then burned away to this crystal. Under our instruments the shape is still there, folded up small. We think all Ethereals looked like this once, and that the crystal could have grown the body again.",
+    'STR_REGENT_UFOPEDIA': "An Ethereal in red and gold, left behind to rule the old colony when the others went to Cydonia. It rarely strays from the keystone, and it attacks the mind as readily as the body. Bringing it down is half the fight: the robe bursts and what it held steps out unhurt, faster than before and with a plasma beam of its own.",
+    'STR_REGENT_AUTOPSY_UFOPEDIA': "Six limbs, a skull too heavy for its neck, and a ring of light that went out when it died. The robe did not protect this body; it held it in. We think all Ethereals looked like this once, and that the frail ones we know are what thousands of years in such robes have left of them.",
     'STR_SCORPOID_UFOPEDIA': "The elite guard of the pyramid: an armoured scorpion that stands upright and uses plasma weapons. Its shell turns bullets, blades and claws, but it cooks in a fire. The guards hold their posts and react quickly.",
     'STR_SCORPOID_AUTOPSY_UFOPEDIA': "The shell is chitin with fine threads of alien alloy grown into it. It carries heat straight to the soft body inside, which makes fire the best weapon against it. There is no trace of cloning: these creatures have bred in the desert around the pyramid for thousands of years.",
     'STR_SENTINEL_UFOPEDIA': "A guard machine as old as the vault, hovering on the last of its power. Its paint is gone and its shell has rusted to the colour of the stone. It waits, sees well and fires a plasma beam from its head. Fire does almost nothing to it; explosives work best.",

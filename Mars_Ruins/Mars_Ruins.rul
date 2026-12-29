@@ -664,7 +664,7 @@ alienDeployments:
       music: GMNEWMAR
   - type: STR_MARS_PYRAMID_P2
     data:                      # fixed units, whatever race the site has
-      - customUnitType: STR_REGENT_RULER
+      - customUnitType: STR_REGENT_ROBED
         alienRank: 0
         lowQty: 1
         highQty: 1
@@ -738,7 +738,7 @@ alienDeployments:
     script: MARS_TLETH_P2_P3
     shade: 15
     placedItems: {STR_MARTIAN_KEYSTONE: 1} # lies somewhere in the vault; carried out through the way in, the pyramid is done
-    placedItemsNear: STR_REGENT_RULER
+    placedItemsNear: STR_REGENT_ROBED
     missionCompleteText: STR_KEYSTONE_RECOVERED
     objectiveComplete: [STR_MARTIAN_KEYSTONE, 50]
     briefing:
@@ -1900,13 +1900,13 @@ units:
     energyRecovery: 20
     spawnUnit: STR_TENTACULAT_TERRORIST
     livingWeapon: true
-  - type: STR_REGENT_RULER
-    race: STR_REGENT
+  - type: STR_REGENT_ROBED
+    race: STR_ETHEREAL
     rank: STR_LIVE_RULER
     stats:
       tu: 66
       stamina: 110
-      health: 120
+      health: 90
       bravery: 110
       reactions: 75
       firing: 75
@@ -1915,15 +1915,40 @@ units:
       psiStrength: 80
       psiSkill: 55
       melee: 80
+    armor: REGENT_ARMOR_ROBE
+    standHeight: 22
+    kneelHeight: 22
+    value: 25
+    deathSound: 9
+    intelligence: 8
+    aggression: 0
+    energyRecovery: 40
+    fireReaction: flee
+    spawnUnit: STR_REGENT_RULER
+  - type: STR_REGENT_RULER
+    race: STR_REGENT
+    rank: STR_LIVE_RULER
+    stats:
+      tu: 80
+      stamina: 120
+      health: 110
+      bravery: 110
+      reactions: 85
+      firing: 80
+      throwing: 0
+      strength: 60
+      psiStrength: 90
+      psiSkill: 65
+      melee: 85
     armor: REGENT_ARMOR0
     standHeight: 22
     kneelHeight: 22
     value: 50
     deathSound: 9
     intelligence: 8
-    aggression: 0
-    energyRecovery: 40
-    fireReaction: flee
+    aggression: 2
+    energyRecovery: 50
+    livingWeapon: true
   - type: STR_SCORPOID_GUARD
     race: STR_SCORPOID
     rank: STR_LIVE_SOLDIER
@@ -2181,8 +2206,8 @@ armors:
     allowInv: false
     painImmune: true
     deathFrames: 18
-  - type: REGENT_ARMOR0
-    spriteSheet: MR_REGENT.PCK
+  - type: REGENT_ARMOR_ROBE
+    spriteSheet: MR_REGENT_ROBED.PCK
     drawingRoutine: 4
     size: 1
     corpseBattle: [STR_REGENT_CORPSE]
@@ -2193,7 +2218,23 @@ armors:
     underArmor: 10
     damageModifier: [1.0, 0.9, 0.7, 0.9, 0.8, 0.8, 0.8, 1.0, 1.0, 0.0]
     loftempsSet: [3]
-    deathFrames: 27
+    deathFrames: 18
+    overKill: 100
+  - type: REGENT_ARMOR0
+    spriteSheet: MR_REGENT.PCK
+    drawingRoutine: 4
+    size: 1
+    corpseBattle: [STR_REGENT_CORPSE]
+    corpseGeo: STR_REGENT_CORPSE
+    frontArmor: 18
+    sideArmor: 16
+    rearArmor: 14
+    underArmor: 14
+    damageModifier: [1.0, 0.9, 0.7, 0.9, 0.9, 0.7, 0.8, 1.1, 1.0, 0.0]
+    loftempsSet: [3]
+    allowInv: false
+    movementType: 1
+    deathFrames: 8
   - type: SCORPOID_ARMOR0
     spriteSheet: MR_SCORPOID.PCK
     drawingRoutine: 0
@@ -2637,6 +2678,27 @@ items:
     battleType: 1
     power: 75
     fireSound: 210
+  - type: REGENT_WEAPON
+    weight: 3
+    bigSprite: 60
+    floorSprite: 31
+    handSprite: 104
+    clipSize: -1
+    fixedWeapon: true
+    invWidth: 2
+    invHeight: 3
+    recover: false
+    bulletSprite: 8
+    hitSound: 19
+    hitAnimation: 46
+    damageType: 5
+    accuracySnap: 75
+    accuracyAimed: 100
+    tuSnap: 30
+    tuAimed: 60
+    battleType: 1
+    power: 90
+    fireSound: 18
   - type: STR_AQUATOID_SOLDIER
     size: 0.0
     recover: true
@@ -4931,9 +4993,16 @@ extraSprites:
     singleImage: true
     files:
       0: Resources/Aliens/GRAND_MASTER_CPAL.png
+  - type: MR_REGENT_ROBED.PCK
+    width: 256
+    height: 480
+    subX: 32
+    subY: 40
+    files:
+      0: Resources/Aliens/REGENT_ROBED_SHEET.png
   - type: MR_REGENT.PCK
     width: 256
-    height: 520
+    height: 400
     subX: 32
     subY: 40
     files:
@@ -5158,6 +5227,7 @@ extraStrings:
       STR_TENTACULAT_TERRORIST: "Tentaculat"
       STR_MARS_ZOMBIE: "Zombie"
       STR_REGENT: "Ethereal Regent"
+      STR_REGENT_ROBED: "Ethereal Regent"
       STR_REGENT_RULER: "Ethereal Regent"
       STR_SCORPOID: "Scorpoid"
       STR_SCORPOID_GUARD: "Scorpoid Guard"
@@ -5205,8 +5275,8 @@ extraStrings:
       STR_BIODRONE_AUTOPSY_UFOPEDIA: "The brain is badly scarred: it was cut until it obeyed. Most of the brains in these machines were alien. This one is human, and older than any city on Earth."
       STR_TENTACULAT_UFOPEDIA: "The horror of the crypt: a huge brain that floats on its own and trails long tentacles. Whoever it touches becomes a mindless zombie, and when the zombie dies another Tentaculat tears its way out. Shoot it before it comes close. Explosives work best."
       STR_TENTACULAT_AUTOPSY_UFOPEDIA: "The creature is almost all brain. It has no mouth; the stomach ends in a connector, so somebody had to feed it. The tentacles inject a fluid that rebuilds the victim from the inside within seconds. The tissue is soft and tears easily from pressure waves."
-      STR_REGENT_UFOPEDIA: "An Ethereal in red and gold, left behind to rule the old colony when the others went to Cydonia. The first people of Earth may have seen it: robes and crowns like these are carved on temple walls. It rarely strays from the keystone, and it attacks the mind as readily as the body."
-      STR_REGENT_AUTOPSY_UFOPEDIA: "The robe burst and something with six limbs stood up in it, then burned away to this crystal. Under our instruments the shape is still there, folded up small. We think all Ethereals looked like this once, and that the crystal could have grown the body again."
+      STR_REGENT_UFOPEDIA: "An Ethereal in red and gold, left behind to rule the old colony when the others went to Cydonia. It rarely strays from the keystone, and it attacks the mind as readily as the body. Bringing it down is half the fight: the robe bursts and what it held steps out unhurt, faster than before and with a plasma beam of its own."
+      STR_REGENT_AUTOPSY_UFOPEDIA: "Six limbs, a skull too heavy for its neck, and a ring of light that went out when it died. The robe did not protect this body; it held it in. We think all Ethereals looked like this once, and that the frail ones we know are what thousands of years in such robes have left of them."
       STR_SCORPOID_UFOPEDIA: "The elite guard of the pyramid: an armoured scorpion that stands upright and uses plasma weapons. Its shell turns bullets, blades and claws, but it cooks in a fire. The guards hold their posts and react quickly."
       STR_SCORPOID_AUTOPSY_UFOPEDIA: "The shell is chitin with fine threads of alien alloy grown into it. It carries heat straight to the soft body inside, which makes fire the best weapon against it. There is no trace of cloning: these creatures have bred in the desert around the pyramid for thousands of years."
       STR_SENTINEL_UFOPEDIA: "A guard machine as old as the vault, hovering on the last of its power. Its paint is gone and its shell has rusted to the colour of the stone. It waits, sees well and fires a plasma beam from its head. Fire does almost nothing to it; explosives work best."
@@ -5327,6 +5397,7 @@ extraStrings:
       STR_TENTACULAT_TERRORIST: "Tentaculat"
       STR_MARS_ZOMBIE: "Zombie"
       STR_REGENT: "Ethereal Regent"
+      STR_REGENT_ROBED: "Ethereal Regent"
       STR_REGENT_RULER: "Ethereal Regent"
       STR_SCORPOID: "Scorpoid"
       STR_SCORPOID_GUARD: "Scorpoid Guard"
@@ -5374,8 +5445,8 @@ extraStrings:
       STR_BIODRONE_AUTOPSY_UFOPEDIA: "The brain is badly scarred: it was cut until it obeyed. Most of the brains in these machines were alien. This one is human, and older than any city on Earth."
       STR_TENTACULAT_UFOPEDIA: "The horror of the crypt: a huge brain that floats on its own and trails long tentacles. Whoever it touches becomes a mindless zombie, and when the zombie dies another Tentaculat tears its way out. Shoot it before it comes close. Explosives work best."
       STR_TENTACULAT_AUTOPSY_UFOPEDIA: "The creature is almost all brain. It has no mouth; the stomach ends in a connector, so somebody had to feed it. The tentacles inject a fluid that rebuilds the victim from the inside within seconds. The tissue is soft and tears easily from pressure waves."
-      STR_REGENT_UFOPEDIA: "An Ethereal in red and gold, left behind to rule the old colony when the others went to Cydonia. The first people of Earth may have seen it: robes and crowns like these are carved on temple walls. It rarely strays from the keystone, and it attacks the mind as readily as the body."
-      STR_REGENT_AUTOPSY_UFOPEDIA: "The robe burst and something with six limbs stood up in it, then burned away to this crystal. Under our instruments the shape is still there, folded up small. We think all Ethereals looked like this once, and that the crystal could have grown the body again."
+      STR_REGENT_UFOPEDIA: "An Ethereal in red and gold, left behind to rule the old colony when the others went to Cydonia. It rarely strays from the keystone, and it attacks the mind as readily as the body. Bringing it down is half the fight: the robe bursts and what it held steps out unhurt, faster than before and with a plasma beam of its own."
+      STR_REGENT_AUTOPSY_UFOPEDIA: "Six limbs, a skull too heavy for its neck, and a ring of light that went out when it died. The robe did not protect this body; it held it in. We think all Ethereals looked like this once, and that the frail ones we know are what thousands of years in such robes have left of them."
       STR_SCORPOID_UFOPEDIA: "The elite guard of the pyramid: an armoured scorpion that stands upright and uses plasma weapons. Its shell turns bullets, blades and claws, but it cooks in a fire. The guards hold their posts and react quickly."
       STR_SCORPOID_AUTOPSY_UFOPEDIA: "The shell is chitin with fine threads of alien alloy grown into it. It carries heat straight to the soft body inside, which makes fire the best weapon against it. There is no trace of cloning: these creatures have bred in the desert around the pyramid for thousands of years."
       STR_SENTINEL_UFOPEDIA: "A guard machine as old as the vault, hovering on the last of its power. Its paint is gone and its shell has rusted to the colour of the stone. It waits, sees well and fires a plasma beam from its head. Fire does almost nothing to it; explosives work best."
