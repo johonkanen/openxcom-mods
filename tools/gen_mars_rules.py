@@ -286,7 +286,7 @@ ITEMS = '''  - type: STR_MARTIAN_GLYPH_TABLET
     armor: 1000                # no explosion destroys it
     recoveryPoints: 50'''
 
-RESEARCH = '''  - name: STR_MARS_EXODUS        # finishing it starts the exodus (see exodus: below)
+RESEARCH = '''  - name: STR_MARS_EXODUS        # opens the exodus to whoever has an Avenger (see exodus: below)
     cost: 450
     points: 50
     dependencies:
@@ -342,10 +342,11 @@ STRINGS = {
     'STR_MARTIAN_GLYPH_TABLET_UFOPEDIA': 'The tablet is far older than any human city. The face carved on it is not human, and below it the same glyphs are on the oldest stones of our own pyramids. Read together, the glyphs are a map. They point to a step pyramid, the largest building of the colony, and to something sealed in the vault beneath it.',
     'STR_MARTIAN_KEYSTONE_UFOPEDIA': 'The keystone is a lattice of crystal and metal that still holds a charge after thousands of years. Its pattern repeats in the shield around Cydonia: the builders sealed the place, and this stone is one of its keys. With it aboard, our craft can pass the shield and land at the alien stronghold.',
     'STR_MARS_EXODUS': 'Exodus to Mars',
-    'STR_MARS_EXODUS_UFOPEDIA': 'The war on Earth cannot be won from Earth. The Council has agreed to the last plan left: X-COM leaves. Every soldier, scientist and engineer, every craft and every crate in our stores goes to Mars, to a base within reach of the alien stronghold, while Earth holds the line as long as it can. There is no coming back: the bases on Earth are abandoned.',
+    'STR_MARS_EXODUS_UFOPEDIA': 'The war on Earth cannot be won from Earth. The Council has agreed to the last plan left: X-COM leaves. Every soldier, scientist and engineer, every craft and every crate in our stores goes to Mars, to a base within reach of the alien stronghold, while Earth holds the line as long as it can. There is no coming back: the bases on Earth are abandoned.{NEWLINE}{NEWLINE}Only an Avenger can lead the ships there. When we have one, with full tanks, choose it on the Geoscape and press MARS instead of picking a target.',
     'STR_EXODUS': 'EXODUS TO MARS',
-    'STR_EXODUS_DESCRIPTION': 'The ships are ready. Every soldier, scientist and engineer, every craft and all our stores go to Mars; the bases on Earth are abandoned, and research and production under way are lost. Without X-COM, Earth will hold out for about {0} days. Choose the site of our base on Mars.',
+    'STR_EXODUS_DESCRIPTION': 'The Avenger is ready to lead us. Every soldier, scientist and engineer, every craft and all our stores go to Mars; the bases on Earth are abandoned, and research and production under way are lost. Without X-COM, Earth will hold out for about {0} days. Choose the site of our base on Mars.',
     'STR_EXODUS_LAUNCH': 'LAUNCH',
+    'STR_EXODUS_BUTTON': 'MARS',
     'STR_EXODUS_BASE': 'Mars Base',
     'STR_EARTH_FALLS_SOON': 'EARTH IS FALLING',
     'STR_EARTH_FALLS_SOON_DESCRIPTION': 'Reports from Earth grow desperate. The Council estimates that Earth can hold out for {0} more days.',
@@ -375,6 +376,7 @@ STRINGS.update(mars_globe.SPOT_STRINGS)
 
 EXODUS = '\n'.join([
     '  research: STR_MARS_EXODUS',
+    '  needsSpacecraft: true       # launched from a fully fuelled Avenger, as Cydonia is in UFO',
     '  earthDays: 180              # Earth holds out this long with every country still on X-COM\'s side...',
     '  earthDaysMin: 30            # ...proportionally less with fewer, never less than this',
     '  finalSiteResearch: STR_CYDONIA_OR_BUST # granted by finding the pyramid or interrogating a commander on Mars',
@@ -444,7 +446,8 @@ HEADER = """# Mars Ruins: the Mars campaign. Needs the fire-improvements OXCE bu
 # not this file.
 #
 # The campaign:
-#   The Martian Solution -> Exodus to Mars (research). When it is done X-COM leaves Earth: every base is
+#   The Martian Solution -> Exodus to Mars (research). With it and a fully fuelled Avenger (the MARS button where UFO
+#   has Cydonia's, on the craft's destination screen) X-COM leaves Earth: every base is
 #   abandoned, everyone and everything moves to one new base on Mars (placed like the first base), and Earth
 #   holds out for 180 days (less if countries have already left X-COM); when it falls, the game is lost.
 #   The Earth Council funds X-COM on Mars, as Earth's countries did.
